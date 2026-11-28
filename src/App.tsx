@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } from 'react';
 import { HiddenSpot, SecretCategory, SecretLevel, UserTripCalendar, TimeSlot } from './types';
 import { INITIAL_HIDDEN_SPOTS } from './data/hiddenSpots';
 import { filterSpots } from './lib/filter';
@@ -12,6 +12,7 @@ import { HomePage } from './components/HomePage';
 import { FilterBar } from './components/FilterBar';
 import { MapExplorer } from './components/MapExplorer';
 import { SpotCard } from './components/SpotCard';
+import { FavoritesView } from './components/FavoritesView';
 import { GalleryView } from './components/GalleryView';
 import { VisitorPhotosView } from './components/VisitorPhotosView';
 import { AddVisitorPhotoModal } from './components/AddVisitorPhotoModal';
@@ -21,12 +22,14 @@ import { SpotDetailModal } from './components/SpotDetailModal';
 import { AddSpotModal } from './components/AddSpotModal';
 import { ServicesView } from './components/ServicesView';
 import { ContactView } from './components/ContactView';
+import { AboutView } from './components/AboutView';
+import { WhereToGoView } from './components/WhereToGoView';
 import { AdminPanel } from './components/AdminPanel';
 import { NavigationModal } from './components/NavigationModal';
-import { PhotoCreditsModal } from './components/PhotoCreditsModal';
-import { AGENCY_CONTACT, AGENCY_PHONE_HREF } from './data/contact';
-import { FEATURED_DESTINATIONS } from './data/destinations';
-import { Sparkles, Bookmark, Calendar, Compass, Search, Loader2, ArrowLeft, Mail, MapPin, Phone } from 'lucide-react';
+import { Footer } from './components/Footer';
+import { LegalView, LegalTab } from './components/LegalView';
+import { Sparkles, Calendar, Compass, Search, Loader2, ArrowLeft } from 'lucide-react';
+import { useLanguage } from './i18n/LanguageContext';
 
 const APP_VERSION = '2.1';
 
@@ -41,12 +44,13 @@ function migrateStorage() {
 }
 
 export default function App() {
+  const { tx } = useLanguage();
   migrateStorage();
   // Navigation tab state
-  const [activeTab, setActiveTab] = useState<'home' | 'map' | 'gallery' | 'souvenirs' | 'calendar' | 'addSpot' | 'favorites' | 'services' | 'contact' | 'admin'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'map' | 'gallery' | 'souvenirs' | 'calendar' | 'addSpot' | 'favorites' | 'services' | 'contact' | 'about' | 'whereToGo' | 'admin'>('home');
   const [calendarView, setCalendarView] = useState<'planner' | 'itinerary'>('planner');
   const [viewMode, setViewMode] = useState<'map' | 'grid'>('grid');
-  const [creditsOpen, setCreditsOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [visibleCount, setVisibleCount] = useState(24);
 
   // Spots dataset
@@ -82,13 +86,13 @@ export default function App() {
       try { return JSON.parse(saved); } catch (e) {}
     }
     return {
-      title: "Mon Escapade aux Secrets du Bénin",
-      destinationCity: "Bénin (Cotonou & Ouidah)",
+      title: tx("Mon Escapade aux Secrets du Bénin"),
+      destinationCity: tx("Bénin (Cotonou & Ouidah)"),
       startDate: new Date().toISOString().split('T')[0],
       days: [
         {
           dayNumber: 1,
-          title: "Jour 1: Cotonou & Secrets Urbains",
+          title: tx("Jour 1: Cotonou & Secrets Urbains"),
           items: [
             {
               id: "item-init-1",
@@ -108,7 +112,7 @@ export default function App() {
         },
         {
           dayNumber: 2,
-          title: "Jour 2: Ouidah, Pythons & Mémoire",
+          title: tx("Jour 2: Ouidah, Pythons & Mémoire"),
           items: [
             {
               id: "item-init-3",
@@ -126,6 +130,8 @@ export default function App() {
   // Selected spot modal & toast state
   const [selectedSpot, setSelectedSpot] = useState<HiddenSpot | null>(null);
   const [selectedSpotModal, setSelectedSpotModal] = useState<HiddenSpot | null>(null);
+  /** Fiche affichée comme page dédiée, comme sur le portail officiel. */
+  const [detailSpotPage, setDetailSpotPage] = useState<HiddenSpot | null>(null);
   const [isAddSpotModalOpen, setIsAddSpotModalOpen] = useState<boolean>(false);
   const [navigationSpot, setNavigationSpot] = useState<HiddenSpot | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -134,6 +140,16 @@ export default function App() {
   const [visitorPhotoModalOpen, setVisitorPhotoModalOpen] = useState<boolean>(false);
   const [visitorPhotoInitialSpot, setVisitorPhotoInitialSpot] = useState<string | null>(null);
   const [souvenirsRefreshKey, setSouvenirsRefreshKey] = useState<number>(0);
+
+  /**
+   * Chaque changement de vue — et surtout l'ouverture d'une fiche lieu —
+   * repart du haut : le hero plein écran doit toujours être visible, même si
+   * la page précédente était défilée (sinon l'image de fond semble absente).
+   */
+  useLayoutEffect(() => {
+    // `instant` est indispensable : le site applique `scroll-behavior: smooth`.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [activeTab, detailSpotPage?.id]);
 
   const openAddVisitorPhoto = useCallback((spotId?: string | null) => {
     setVisitorPhotoInitialSpot(spotId ?? null);
@@ -213,15 +229,15 @@ export default function App() {
       return { ...prev, days };
     });
 
-    showToast(`📍 ${spot.title} ajouté à votre calendrier !`);
-    trackAction('calendar_add', `${spot.title} ajouté au planning`, spot.id);
+    showToast(`📍 ${tx(spot.title)} ${tx('ajouté à votre calendrier !')}`);
+    trackAction('calendar_add', `${tx(spot.title)} ${tx('ajouté au planning')}`, spot.id);
   };
 
   // Handle new user spot submission
   const handleAddUserSpot = (newSpot: HiddenSpot) => {
     setSpots(prev => [newSpot, ...prev]);
-    showToast(`✨ Nouveau lieu secret publié !`);
-    trackAction('spot_proposal', `Nouveau lieu proposé: ${newSpot.title}`, newSpot.id);
+    showToast(`✨ ${tx('Nouveau lieu secret publié !')}`);
+    trackAction('spot_proposal', `${tx('Nouveau lieu proposé:')} ${tx(newSpot.title)}`, newSpot.id);
   };
 
   // Toast notification trigger
@@ -242,7 +258,7 @@ export default function App() {
   // Track page view on mount
   useEffect(() => {
     fetch('/api/track/pageview', { method: 'POST' }).catch(() => {});
-    trackAction('visit', 'Nouveau visiteur sur le site');
+    trackAction('visit', tx('Nouveau visiteur sur le site'));
   }, [trackAction]);
 
   // Track tab navigation
@@ -272,7 +288,7 @@ export default function App() {
     if (searchQuery.length >= 2) {
       clearTimeout(searchDebounce.current);
       searchDebounce.current = setTimeout(() => {
-        trackAction('search', `Recherche: "${searchQuery}"`);
+        trackAction('search', `${tx('Recherche:')} "${searchQuery}"`);
       }, 1500);
     }
     return () => clearTimeout(searchDebounce.current);
@@ -282,7 +298,7 @@ export default function App() {
   const prevCity = useRef(selectedCity);
   useEffect(() => {
     if (prevCity.current !== selectedCity) {
-      trackAction('filter_city', `Filtre ville: ${selectedCity === 'ALL' ? 'Toutes' : selectedCity}`);
+      trackAction('filter_city', `${tx('Filtre ville:')} ${selectedCity === 'ALL' ? tx('Toutes') : tx(selectedCity)}`);
       prevCity.current = selectedCity;
     }
   }, [selectedCity, trackAction]);
@@ -290,7 +306,7 @@ export default function App() {
   const prevCategory = useRef(selectedCategory);
   useEffect(() => {
     if (prevCategory.current !== selectedCategory) {
-      trackAction('filter_category', `Filtre catégorie: ${selectedCategory === 'ALL' ? 'Toutes' : selectedCategory}`);
+      trackAction('filter_category', `${tx('Filtre catégorie:')} ${selectedCategory === 'ALL' ? tx('Toutes') : tx(selectedCategory)}`);
       prevCategory.current = selectedCategory;
     }
   }, [selectedCategory, trackAction]);
@@ -298,7 +314,7 @@ export default function App() {
   const prevSecretLevel = useRef(selectedSecretLevel);
   useEffect(() => {
     if (prevSecretLevel.current !== selectedSecretLevel) {
-      trackAction('filter_secret', `Filtre secret: ${selectedSecretLevel === 'ALL' ? 'Tous' : selectedSecretLevel}`);
+      trackAction('filter_secret', `${tx('Filtre secret:')} ${selectedSecretLevel === 'ALL' ? tx('Tous') : tx(selectedSecretLevel)}`);
       prevSecretLevel.current = selectedSecretLevel;
     }
   }, [selectedSecretLevel, trackAction]);
@@ -307,7 +323,7 @@ export default function App() {
   const prevViewMode = useRef(viewMode);
   useEffect(() => {
     if (prevViewMode.current !== viewMode) {
-      trackAction('view_mode', `Mode d'affichage: ${viewMode}`);
+      trackAction('view_mode', `${tx("Mode d'affichage:")} ${viewMode}`);
       prevViewMode.current = viewMode;
     }
   }, [viewMode, trackAction]);
@@ -320,7 +336,7 @@ export default function App() {
       body: JSON.stringify({ spotId }),
     }).catch(() => {});
     const spot = spots.find(s => s.id === spotId);
-    trackAction('spot_view', spot ? `Consultation: ${spot.title}` : `Consultation: ${spotId}`, spotId);
+    trackAction('spot_view', spot ? `${tx('Consultation:')} ${tx(spot.title)}` : `${tx('Consultation:')} ${spotId}`, spotId);
   }, [spots, trackAction]);
 
   // Track spot modal opens
@@ -335,10 +351,10 @@ export default function App() {
     const wasFavorite = favorites.includes(spot.id);
     setFavorites(prev => {
       if (prev.includes(spot.id)) {
-        showToast(`Retiré des favoris: ${spot.title}`);
+        showToast(`${tx('Retiré des favoris:')} ${tx(spot.title)}`);
         return prev.filter(id => id !== spot.id);
       } else {
-        showToast(`Ajouté aux favoris: ${spot.title}`);
+        showToast(`${tx('Ajouté aux favoris:')} ${tx(spot.title)}`);
         return [...prev, spot.id];
       }
     });
@@ -347,13 +363,13 @@ export default function App() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ spotId: spot.id, action: wasFavorite ? 'remove' : 'add' }),
     }).catch(() => {});
-    trackAction(wasFavorite ? 'favorite_remove' : 'favorite_add', `${wasFavorite ? 'Retiré des favoris' : 'Ajouté aux favoris'}: ${spot.title}`, spot.id);
+    trackAction(wasFavorite ? 'favorite_remove' : 'favorite_add', `${wasFavorite ? tx('Retiré des favoris') : tx('Ajouté aux favoris')}: ${tx(spot.title)}`, spot.id);
   }, [favorites, trackAction]);
 
   const calendarItemsCount = calendar.days.reduce((acc, d) => acc + d.items.length, 0);
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-[#F6F3EE] text-stone-900 flex flex-col font-sans overflow-x-hidden">
       
       {/* Toast Floating Notification */}
       {toastMessage && (
@@ -365,6 +381,7 @@ export default function App() {
 
       {/* Header */}
       <Header
+        forceOverHero={Boolean(detailSpotPage)}
         activeTab={activeTab}
         setActiveTab={(tab) => {
           if (tab === 'addSpot') {
@@ -372,27 +389,50 @@ export default function App() {
           } else if (tab === 'admin') {
             setActiveTab('admin');
           } else {
+            setDetailSpotPage(null);
             if (tab === 'souvenirs') setVisitorPhotoInitialSpot(null);
             if (tab === 'calendar') setCalendarView('planner');
             setActiveTab(tab);
           }
         }}
-        calendarItemsCount={calendarItemsCount}
-        favoritesCount={favorites.length}
-        selectedCity={selectedCity}
-        setSelectedCity={setSelectedCity}
-        cities={cities}
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
       />
 
+      {/* Page destination dédiée, comme sur benintourisme.bj */}
+      {detailSpotPage && (
+        <SpotDetailModal
+          key={`page-${detailSpotPage.id}`}
+          mode="page"
+          spot={detailSpotPage}
+          allSpots={spots}
+          onOpenSpot={(nextSpot) => setDetailSpotPage(nextSpot)}
+          onClose={() => setDetailSpotPage(null)}
+          onBack={() => {
+            setDetailSpotPage(null);
+            setActiveTab('whereToGo');
+          }}
+          onBook={() => {
+            setDetailSpotPage(null);
+            setActiveTab('contact');
+          }}
+          onAddToCalendar={(spot) => handleAddToCalendar(spot)}
+          onToggleFavorite={handleToggleFavorite}
+          onAddPhoto={(spot) => openAddVisitorPhoto(spot.id)}
+          onViewAllPhotos={(spot) => {
+            setVisitorPhotoInitialSpot(spot.id);
+            setDetailSpotPage(null);
+            setActiveTab('souvenirs');
+          }}
+          isFavorite={favorites.includes(detailSpotPage.id)}
+        />
+      )}
+
       {/* Main View Area */}
-      <main className="flex-1 flex flex-col">
+      <main className={detailSpotPage ? 'hidden' : 'flex-1 flex flex-col'}>
         {/* Home / Landing Page */}
         {activeTab === 'home' && (
           <HomePage
             onNavigate={(tab) => {
-              trackAction('homepage_click', `Clic homepage: ${tab}`);
+              trackAction('homepage_click', `${tx('Clic homepage:')} ${tab}`);
               if (tab === 'map') {
                 setViewMode('map');
               }
@@ -402,19 +442,19 @@ export default function App() {
               setActiveTab(tab as any);
             }}
             onNavigateToCategory={(category) => {
-              trackAction('category_click', `Clic catégorie homepage: ${category}`);
+              trackAction('category_click', `${tx('Clic catégorie homepage:')} ${tx(category)}`);
               setSelectedCategory(category as any);
               setActiveTab('map');
             }}
             onNavigateToCity={(city) => {
-              trackAction('homepage_city', `Navigation ville: ${city}`);
+              trackAction('homepage_city', `${tx('Navigation ville:')} ${tx(city)}`);
               setSelectedCity(city);
               setActiveTab('map');
             }}
             onOpenSpot={(spotId) => {
               const spot = INITIAL_HIDDEN_SPOTS.find((s) => s.id === spotId);
               if (!spot) return;
-              trackAction('spot_preview', `Aperçu lieu: ${spot.title}`, spot.id);
+              trackAction('spot_preview', `${tx('Aperçu lieu:')} ${tx(spot.title)}`, spot.id);
               setSelectedSpotModal(spot);
             }}
           />
@@ -430,6 +470,11 @@ export default function App() {
               viewMode={viewMode}
               setViewMode={setViewMode}
               totalSpotsCount={filteredSpots.length}
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+              selectedCity={selectedCity}
+              setSelectedCity={setSelectedCity}
+              cities={cities}
             />
 
             {viewMode === 'map' ? (
@@ -441,22 +486,22 @@ export default function App() {
                 onClosePanel={() => setSelectedSpot(null)}
                 onAddToCalendar={(spot) => handleAddToCalendar(spot)}
                 onToggleFavorite={handleToggleFavorite}
-                onNavigate={(spot) => { setNavigationSpot(spot); trackAction('navigate_to', `Navigation vers: ${spot.title}`, spot.id); }}
+                onNavigate={(spot) => { setNavigationSpot(spot); trackAction('navigate_to', `${tx('Navigation vers:')} ${tx(spot.title)}`, spot.id); }}
                 favorites={favorites}
               />
             ) : (
               /* Grid / Catalog View */
               <div className="relative flex-1 w-full min-h-[70vh]">
                 <div className="absolute inset-0">
-                  <img src="/images/localized/fond-catalogue-c4f213.jpg" alt="Fond catalogue" className="w-full h-full object-cover" />
+                  <img src="/images/localized/fond-catalogue-c4f213.jpg" alt={tx('Fond catalogue')} className="w-full h-full object-cover" />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-b from-[#0b1b2b]/15 via-transparent to-[#0b1b2b]/25" />
                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
                   {filteredSpots.length === 0 ? (
                     <div className="text-center py-20 bg-white/95 backdrop-blur-sm rounded-3xl border border-white/20 p-8 space-y-4 shadow-2xl">
                       <Compass className="w-12 h-12 text-stone-300 mx-auto" />
-                      <h3 className="font-display font-bold text-lg text-stone-800">Aucun lieu secret ne correspond à vos filtres</h3>
-                      <p className="text-stone-500 text-xs">Essayez d'élargir votre recherche.</p>
+                      <h3 className="font-display font-bold text-lg text-stone-800">{tx('Aucun lieu secret ne correspond à vos filtres')}</h3>
+                      <p className="text-stone-500 text-xs">{tx("Essayez d'élargir votre recherche.")}</p>
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -478,7 +523,7 @@ export default function App() {
                         onClick={() => setVisibleCount((count) => count + 24)}
                         className="px-6 py-3 rounded-xl bg-white/95 hover:bg-white text-stone-800 text-sm font-semibold shadow-lg transition-colors"
                       >
-                        Afficher {Math.min(24, filteredSpots.length - visibleCount)} lieux de plus
+                        {tx('Afficher')} {Math.min(24, filteredSpots.length - visibleCount)} {tx('lieux de plus')}
                         <span className="ml-2 text-stone-500 font-normal">
                           ({visibleCount}/{filteredSpots.length})
                         </span>
@@ -503,6 +548,7 @@ export default function App() {
             spots={spots}
             initialSpotId={visitorPhotoInitialSpot}
             onAddPhoto={(spotId) => openAddVisitorPhoto(spotId)}
+            onExploreDestinations={() => setActiveTab('map')}
           />
         )}
 
@@ -514,7 +560,7 @@ export default function App() {
               <TravelPlannerView
                 itineraryCount={calendarItemsCount}
                 onOpenItinerary={() => {
-                  trackAction('open_itinerary', 'Ouverture du carnet d’escapade');
+                  trackAction('open_itinerary', tx('Ouverture du carnet d’escapade'));
                   setCalendarView('itinerary');
                 }}
               />
@@ -529,7 +575,7 @@ export default function App() {
                     className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#E7E2D8] bg-white px-4 py-2 text-[13px] font-semibold text-[#0b1b2b] shadow-sm transition-colors hover:border-[#D97706] hover:text-[#B45309]"
                   >
                     <ArrowLeft className="h-4 w-4 text-[#D97706]" />
-                    Retour au planificateur
+                    {tx('Retour au planificateur')}
                   </button>
                 </div>
                 <CalendarItineraryView
@@ -545,42 +591,20 @@ export default function App() {
 
         {/* Favorites View */}
         {activeTab === 'favorites' && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-6">
-            <div className="border-b border-stone-200 pb-4">
-              <h1 className="font-display font-bold text-2xl text-stone-900 flex items-center gap-2">
-                <Bookmark className="w-6 h-6 text-rose-500 fill-current" />
-                <span>Mes Lieux Secrets Favoris ({favorites.length})</span>
-              </h1>
-              <p className="text-stone-500 text-xs mt-1">Vos pépites sauvegardées à garder précieusement.</p>
-            </div>
-
-            {favorites.length === 0 ? (
-              <div className="text-center py-20 bg-white rounded-3xl border border-stone-200 p-8 space-y-3">
-                <Bookmark className="w-10 h-10 text-stone-300 mx-auto" />
-                <h3 className="font-display font-bold text-base text-stone-800">Aucun favori pour le moment</h3>
-                <p className="text-stone-500 text-xs">Cliquez sur l'icône marque-page sur un lieu secret pour le retrouver ici.</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {spots.filter(s => favorites.includes(s.id)).map(spot => (
-                  <SpotCard
-                    key={spot.id}
-                    spot={spot}
-                    onSelectSpot={(s) => setSelectedSpotModal(s)}
-                    onAddToCalendar={(s) => handleAddToCalendar(s)}
-                    onToggleFavorite={handleToggleFavorite}
-                    isFavorite={true}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          <FavoritesView
+            spots={spots}
+            favorites={favorites}
+            onSelectSpot={(s) => setSelectedSpotModal(s)}
+            onAddToCalendar={(s) => handleAddToCalendar(s)}
+            onToggleFavorite={handleToggleFavorite}
+            onExplore={() => setActiveTab('map')}
+          />
         )}
 
         {/* Services View */}
         {activeTab === 'services' && (
           <ServicesView onNavigateToContact={() => {
-            trackAction('services_to_contact', 'Navigation services → contact');
+            trackAction('services_to_contact', tx('Navigation services → contact'));
             setActiveTab('contact');
           }} />
         )}
@@ -589,12 +613,29 @@ export default function App() {
         {activeTab === 'contact' && (
           <ContactView />
         )}
+
+        {/* About View */}
+        {activeTab === 'about' && (
+          <AboutView onNavigateToContact={() => setActiveTab('contact')} />
+        )}
+
+        {/* Where to go View */}
+        {activeTab === 'whereToGo' && (
+          <WhereToGoView
+            onOpenSpot={(spotId) => {
+              const spot = spots.find((item) => item.id === spotId);
+              if (spot) setDetailSpotPage(spot);
+            }}
+          />
+        )}
       </main>
 
       {/* Spot Detail Modal */}
       <SpotDetailModal
         key={`spot-${selectedSpotModal?.id}-${souvenirsRefreshKey}`}
         spot={selectedSpotModal}
+        allSpots={spots}
+        onOpenSpot={(nextSpot) => setSelectedSpotModal(nextSpot)}
         onClose={() => setSelectedSpotModal(null)}
         onAddToCalendar={(spot) => handleAddToCalendar(spot)}
         onToggleFavorite={handleToggleFavorite}
@@ -629,7 +670,7 @@ export default function App() {
             setVisitorPhotoModalOpen(false);
             setVisitorPhotoInitialSpot(null);
             setSouvenirsRefreshKey(k => k + 1);
-            showToast('Photo publiée dans la galerie des souvenirs !');
+            showToast(tx('Photo publiée dans la galerie des souvenirs !'));
           }}
         />
 
@@ -639,136 +680,15 @@ export default function App() {
         )}
 
       {/* Footer */}
-      <footer className="bg-stone-900 border-t border-stone-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-            {/* Marque */}
-            <div className="lg:col-span-4 space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-stone-900">
-                  <Compass className="w-5 h-5 stroke-[2.2]" />
-                </div>
-                <div>
-                  <span className="font-display text-lg font-bold text-stone-100 block leading-none">
-                    Secret<span className="text-amber-400">Scape</span>
-                  </span>
-                  <span className="text-[10px] text-stone-500 font-medium tracking-wider uppercase block mt-0.5">
-                    Lieux Cachés & Itinéraires
-                  </span>
-                </div>
-              </div>
-              <p className="text-stone-400 text-xs leading-relaxed max-w-xs">
-                Les lieux secrets du Bénin, racontés par ceux qui y vivent. Des adresses vérifiées,
-                des itinéraires modulables et des guides locaux rémunérés.
-              </p>
-              <p className="text-stone-600 text-[11px] leading-relaxed">
-                Cotonou, Bénin · Agence locale
-              </p>
-            </div>
+      <Footer onLegal={(tab) => setLegalTab(tab)} />
 
-            {/* Destinations */}
-            <nav className="lg:col-span-3" aria-label="Destinations">
-              <h3 className="text-[10px] font-bold tracking-[0.28em] uppercase text-amber-400/90 mb-4">
-                Destinations
-              </h3>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                {FEATURED_DESTINATIONS.map((city) => (
-                  <li key={city}>
-                    <button
-                      onClick={() => {
-                        setSelectedCity(city);
-                        setActiveTab('map');
-                      }}
-                      className="text-xs text-stone-400 hover:text-amber-400 transition-colors text-left"
-                    >
-                      {city}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            {/* Préparer */}
-            <nav className="lg:col-span-2" aria-label="Préparer son voyage">
-              <h3 className="text-[10px] font-bold tracking-[0.28em] uppercase text-amber-400/90 mb-4">
-                Préparer
-              </h3>
-              <ul className="space-y-2.5">
-                <li>
-                  <button onClick={() => { setCalendarView('planner'); setActiveTab('calendar'); }} className="text-xs text-stone-400 hover:text-amber-400 transition-colors">
-                    Circuits sur mesure
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => { setViewMode('grid'); setActiveTab('map'); }} className="text-xs text-stone-400 hover:text-amber-400 transition-colors">
-                    Excursions
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => { setSelectedCategory('hotels'); setActiveTab('map'); }} className="text-xs text-stone-400 hover:text-amber-400 transition-colors">
-                    Hébergements
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => setActiveTab('gallery')} className="text-xs text-stone-400 hover:text-amber-400 transition-colors">
-                    Agenda culturel
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => setActiveTab('services')} className="text-xs text-stone-400 hover:text-amber-400 transition-colors">
-                    Nos services
-                  </button>
-                </li>
-              </ul>
-            </nav>
-
-            {/* Contact */}
-            <div className="lg:col-span-3">
-              <h3 className="text-[10px] font-bold tracking-[0.28em] uppercase text-amber-400/90 mb-4">
-                Nous joindre
-              </h3>
-              <ul className="space-y-3">
-                <li>
-                  <a href={AGENCY_PHONE_HREF} className="group flex items-center gap-2.5 text-xs text-stone-400 hover:text-amber-400 transition-colors">
-                    <Phone className="w-3.5 h-3.5 text-stone-500 group-hover:text-amber-400 transition-colors" />
-                    {AGENCY_CONTACT.phone}
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${AGENCY_CONTACT.email}`} className="group flex items-center gap-2.5 text-xs text-stone-400 hover:text-amber-400 transition-colors break-all">
-                    <Mail className="w-3.5 h-3.5 shrink-0 text-stone-500 group-hover:text-amber-400 transition-colors" />
-                    {AGENCY_CONTACT.email}
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5 text-xs text-stone-400">
-                  <MapPin className="w-3.5 h-3.5 shrink-0 text-stone-500" />
-                  {AGENCY_CONTACT.address}
-                </li>
-                <li className="text-[11px] text-stone-600 leading-relaxed pl-6">
-                  {AGENCY_CONTACT.hours}
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 pt-6 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-stone-600">
-            <span>&copy; {new Date().getFullYear()} SecretScape. Tous droits réservés.</span>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <button onClick={() => setActiveTab('contact')} className="hover:text-amber-400 transition-colors font-medium">Contact</button>
-              <span className="text-stone-800">•</span>
-              <button onClick={() => setActiveTab('addSpot')} className="hover:text-amber-400 transition-colors font-medium">Proposer un lieu</button>
-              <span className="text-stone-800">•</span>
-              <button onClick={() => setCreditsOpen(true)} className="hover:text-amber-400 transition-colors font-medium">Crédits photos</button>
-            </div>
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              Site opérationnel
-            </span>
-          </div>
-        </div>
-      </footer>
-
-      <PhotoCreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
+      {legalTab && (
+        <LegalView
+          tab={legalTab}
+          onTabChange={setLegalTab}
+          onClose={() => setLegalTab(null)}
+        />
+      )}
 
     </div>
   );

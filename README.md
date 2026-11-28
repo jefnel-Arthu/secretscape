@@ -2,7 +2,7 @@
 <img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
 </div>
 
-# SecretScape — Guide & Calendrier des Lieux Cachés
+# Cap Bénin — Guide & Calendrier des Lieux à Découvrir
 
 Plateforme touristique interactive pour découvrir des lieux cachés, insolites et méconnus, composer un calendrier de voyage sur mesure et le générer par IA.
 

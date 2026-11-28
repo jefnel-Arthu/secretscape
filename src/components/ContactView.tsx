@@ -14,6 +14,7 @@ import {
   Heart,
 } from 'lucide-react';
 import { AGENCY_CONTACT, FORMSPREE_ENDPOINT } from '../data/contact';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const initialForm = {
   name: '',
@@ -35,6 +36,7 @@ const initialForm = {
 };
 
 export const ContactView: React.FC = () => {
+  const { tx } = useLanguage();
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
 
@@ -93,26 +95,25 @@ export const ContactView: React.FC = () => {
             </div>
 
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-stone-100 leading-tight">
-              Parlons de votre voyage
+              {tx('Parlons de votre voyage')}
             </h1>
 
             <p className="text-stone-400 text-sm sm:text-base leading-relaxed max-w-lg mx-auto">
-              Repondez-nous avec les details de votre projet et un membre de notre
-              equipe vous recontacte sous 24 heures.
+              {tx('Repondez-nous avec les details de votre projet et un membre de notre equipe vous recontacte sous 24 heures.')}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <span className="inline-flex items-center gap-2 bg-stone-800/80 border border-stone-700/50 rounded-full px-4 py-2 text-xs text-stone-300">
                 <Clock className="w-3.5 h-3.5 text-amber-400" />
-                Reponse sous 24h
+                {tx('Reponse sous 24h')}
               </span>
               <span className="inline-flex items-center gap-2 bg-stone-800/80 border border-stone-700/50 rounded-full px-4 py-2 text-xs text-stone-300">
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                Conseils gratuits
+                {tx('Conseils gratuits')}
               </span>
               <span className="inline-flex items-center gap-2 bg-stone-800/80 border border-stone-700/50 rounded-full px-4 py-2 text-xs text-stone-300">
                 <Shield className="w-3.5 h-3.5 text-amber-400" />
-                Sur mesure
+                {tx('Sur mesure')}
               </span>
             </div>
           </div>
@@ -138,11 +139,10 @@ export const ContactView: React.FC = () => {
 
               <div className="relative space-y-2">
                 <h2 className="font-display font-bold text-2xl text-stone-900">
-                  Message bien recu !
+                  {tx('Message bien recu !')}
                 </h2>
                 <p className="text-stone-500 text-sm max-w-sm mx-auto">
-                  Merci {form.name || 'pour votre message'}. Nous avons bien note votre demande et
-                  nous reviendrons vers vous tres vite.
+                  {tx('Merci')} {tx(form.name || 'pour votre message')}. {tx('Nous avons bien note votre demande et nous reviendrons vers vous tres vite.')}
                 </p>
               </div>
 
@@ -152,14 +152,14 @@ export const ContactView: React.FC = () => {
                   className="bg-stone-900 hover:bg-stone-800 text-amber-300 font-bold px-6 py-3 rounded-xl text-sm flex items-center gap-2 transition-all duration-200"
                 >
                   <Send className="w-4 h-4" />
-                  Envoyer un autre message
+                  {tx('Envoyer un autre message')}
                 </button>
                 <button
                   onClick={resetForm}
                   className="bg-white hover:bg-stone-50 text-stone-600 border border-stone-200 font-semibold px-6 py-3 rounded-xl text-sm flex items-center gap-2 transition-all duration-200"
                 >
                   <Phone className="w-4 h-4" />
-                  Nous appeler directement
+                  {tx('Nous appeler directement')}
                 </button>
               </div>
             </div>
@@ -177,8 +177,8 @@ export const ContactView: React.FC = () => {
                   <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center mb-4">
                     <Headphones className="w-6 h-6 text-amber-600" />
                   </div>
-                  <h2 className="font-display font-bold text-base text-stone-900">Nos coordonnees</h2>
-                  <p className="text-stone-400 text-xs mt-1">Une equipe dediee, toujours disponible</p>
+                  <h2 className="font-display font-bold text-base text-stone-900">{tx('Nos coordonnees')}</h2>
+                  <p className="text-stone-400 text-xs mt-1">{tx('Une equipe dediee, toujours disponible')}</p>
                 </div>
 
                 <div className="relative space-y-3.5">
@@ -190,9 +190,9 @@ export const ContactView: React.FC = () => {
                       <Phone className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <p className="text-xs text-stone-400">Telephone</p>
+                      <p className="text-xs text-stone-400">{tx('Telephone')}</p>
                       <p className="text-sm font-semibold text-stone-800 group-hover:text-amber-700 transition-colors">
-                        {AGENCY_CONTACT.phone}
+                        {tx(AGENCY_CONTACT.phone)}
                       </p>
                     </div>
                   </a>
@@ -207,7 +207,7 @@ export const ContactView: React.FC = () => {
                     <div>
                       <p className="text-xs text-stone-400">Email</p>
                       <p className="text-sm font-semibold text-stone-800 group-hover:text-amber-700 transition-colors">
-                        {AGENCY_CONTACT.email}
+                        {tx(AGENCY_CONTACT.email)}
                       </p>
                     </div>
                   </a>
@@ -217,8 +217,8 @@ export const ContactView: React.FC = () => {
                       <MapPin className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <p className="text-xs text-stone-400">Adresse</p>
-                      <p className="text-sm font-semibold text-stone-800">{AGENCY_CONTACT.address}</p>
+                      <p className="text-xs text-stone-400">{tx('Adresse')}</p>
+                      <p className="text-sm font-semibold text-stone-800">{tx(AGENCY_CONTACT.address)}</p>
                     </div>
                   </div>
 
@@ -227,8 +227,8 @@ export const ContactView: React.FC = () => {
                       <Clock className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <p className="text-xs text-stone-400">Horaires</p>
-                      <p className="text-sm font-semibold text-stone-800">{AGENCY_CONTACT.hours}</p>
+                      <p className="text-xs text-stone-400">{tx('Horaires')}</p>
+                      <p className="text-sm font-semibold text-stone-800">{tx(AGENCY_CONTACT.hours)}</p>
                     </div>
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export const ContactView: React.FC = () => {
                     className="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold px-4 py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition-all duration-200"
                   >
                     <Phone className="w-4 h-4" />
-                    Appeler maintenant
+                    {tx('Appeler maintenant')}
                   </a>
                 </div>
               </div>
@@ -250,12 +250,10 @@ export const ContactView: React.FC = () => {
 
                 <div className="relative flex items-center gap-2">
                   <Heart className="w-4 h-4 text-amber-600" />
-                  <p className="font-display font-bold text-sm text-stone-900">Pourquoi nous ecrire ?</p>
+                  <p className="font-display font-bold text-sm text-stone-900">{tx('Pourquoi nous ecrire ?')}</p>
                 </div>
                 <p className="relative text-xs text-stone-600 leading-relaxed">
-                  Reservations, circuits personnalises, conseils de voyage ou tout autre
-                  besoin : un membre de notre equipe vous repond en personne, avec des
-                  recommandations adaptees a votre projet.
+                  {tx('Reservations, circuits personnalises, conseils de voyage ou tout autre besoin : un membre de notre equipe vous repond en personne, avec des recommandations adaptees a votre projet.')}
                 </p>
               </div>
             </div>
@@ -273,16 +271,16 @@ export const ContactView: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-sm text-stone-900">
-                      Vos informations
+                      {tx('Vos informations')}
                     </h3>
-                    <p className="text-xs text-stone-400">Coordinateurs et sujet</p>
+                    <p className="text-xs text-stone-400">{tx('Coordinateurs et sujet')}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Nom complet *
+                      {tx('Nom complet *')}
                     </label>
                     <input
                       required
@@ -290,13 +288,13 @@ export const ContactView: React.FC = () => {
                       name="name"
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="Votre nom et prenom"
+                      placeholder={tx('Votre nom et prenom')}
                       className={inputBase}
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Telephone
+                      {tx('Telephone')}
                     </label>
                     <input
                       type="tel"
@@ -309,7 +307,7 @@ export const ContactView: React.FC = () => {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Email *
+                      {tx('Email *')}
                     </label>
                     <input
                       required
@@ -323,14 +321,14 @@ export const ContactView: React.FC = () => {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Ville
+                      {tx('Ville')}
                     </label>
                     <input
                       type="text"
                       name="city"
                       value={form.city}
                       onChange={handleChange}
-                      placeholder="Cotonou, Ouidah..."
+                      placeholder={tx('Cotonou, Ouidah...')}
                       className={inputBase}
                     />
                   </div>
@@ -338,7 +336,7 @@ export const ContactView: React.FC = () => {
 
                 <div className="mt-4">
                   <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                    Sujet *
+                    {tx('Sujet *')}
                   </label>
                   <select
                     required
@@ -348,14 +346,14 @@ export const ContactView: React.FC = () => {
                     className={inputBase}
                   >
                     <option value="" disabled>
-                      Choisissez un sujet
+                      {tx('Choisissez un sujet')}
                     </option>
-                    <option>Reservation d'un service</option>
-                    <option>Demande de voyage / circuit</option>
-                    <option>Circuit ou excursion</option>
-                    <option>Hebergement</option>
-                    <option>Transport</option>
-                    <option>Autre demande</option>
+                    <option>{tx("Reservation d'un service")}</option>
+                    <option>{tx('Demande de voyage / circuit')}</option>
+                    <option>{tx('Circuit ou excursion')}</option>
+                    <option>{tx('Hebergement')}</option>
+                    <option>{tx('Transport')}</option>
+                    <option>{tx('Autre demande')}</option>
                   </select>
                 </div>
               </div>
@@ -368,16 +366,16 @@ export const ContactView: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-sm text-stone-900">
-                      Details de votre voyage
+                      {tx('Details de votre voyage')}
                     </h3>
-                    <p className="text-xs text-stone-400">Optionnel mais tres utile</p>
+                    <p className="text-xs text-stone-400">{tx('Optionnel mais tres utile')}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Date d'arrivee
+                      {tx("Date d'arrivee")}
                     </label>
                     <input
                       type="date"
@@ -389,7 +387,7 @@ export const ContactView: React.FC = () => {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Duree du sejour
+                      {tx('Duree du sejour')}
                     </label>
                     <input
                       type="number"
@@ -397,13 +395,13 @@ export const ContactView: React.FC = () => {
                       name="tripDuration"
                       value={form.tripDuration}
                       onChange={handleChange}
-                      placeholder="Nombre de jours"
+                      placeholder={tx('Nombre de jours')}
                       className={inputBase}
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Nombre d'adultes
+                      {tx("Nombre d'adultes")}
                     </label>
                     <input
                       type="number"
@@ -411,13 +409,13 @@ export const ContactView: React.FC = () => {
                       name="adults"
                       value={form.adults}
                       onChange={handleChange}
-                      placeholder="Ex. 2"
+                      placeholder={tx('Ex. 2')}
                       className={inputBase}
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Nombre d'enfants
+                      {tx("Nombre d'enfants")}
                     </label>
                     <input
                       type="number"
@@ -425,26 +423,26 @@ export const ContactView: React.FC = () => {
                       name="children"
                       value={form.children}
                       onChange={handleChange}
-                      placeholder="Ex. 1"
+                      placeholder={tx('Ex. 1')}
                       className={inputBase}
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Budget indicatif (FCFA)
+                      {tx('Budget indicatif (FCFA)')}
                     </label>
                     <input
                       type="text"
                       name="budget"
                       value={form.budget}
                       onChange={handleChange}
-                      placeholder="Ex. 200 000"
+                      placeholder={tx('Ex. 200 000')}
                       className={inputBase}
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Type de voyage
+                      {tx('Type de voyage')}
                     </label>
                     <select
                       name="tripType"
@@ -452,19 +450,19 @@ export const ContactView: React.FC = () => {
                       onChange={handleChange}
                       className={inputBase}
                     >
-                      <option value="">Choisir...</option>
-                      <option>Detente</option>
-                      <option>Culture & histoire</option>
-                      <option>Nature & decouverte</option>
-                      <option>Spiritualite</option>
-                      <option>Gastronomie</option>
-                      <option>Affaires</option>
-                      <option>Autre</option>
+                      <option value="">{tx('Choisir...')}</option>
+                      <option>{tx('Detente')}</option>
+                      <option>{tx('Culture & histoire')}</option>
+                      <option>{tx('Nature & decouverte')}</option>
+                      <option>{tx('Spiritualite')}</option>
+                      <option>{tx('Gastronomie')}</option>
+                      <option>{tx('Affaires')}</option>
+                      <option>{tx('Autre')}</option>
                     </select>
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Hebergement souhaite
+                      {tx('Hebergement souhaite')}
                     </label>
                     <select
                       name="accommodation"
@@ -472,16 +470,16 @@ export const ContactView: React.FC = () => {
                       onChange={handleChange}
                       className={inputBase}
                     >
-                      <option value="">Choisir...</option>
-                      <option>Hotel</option>
-                      <option>Ecolodge</option>
-                      <option>Chez l'habitant</option>
-                      <option>Peu importe</option>
+                      <option value="">{tx('Choisir...')}</option>
+                      <option>{tx('Hotel')}</option>
+                      <option>{tx('Ecolodge')}</option>
+                      <option>{tx("Chez l'habitant")}</option>
+                      <option>{tx('Peu importe')}</option>
                     </select>
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Transport
+                      {tx('Transport')}
                     </label>
                     <select
                       name="transport"
@@ -489,15 +487,15 @@ export const ContactView: React.FC = () => {
                       onChange={handleChange}
                       className={inputBase}
                     >
-                      <option value="">Choisir...</option>
-                      <option>Gozem</option>
-                      <option>Yango</option>
-                      <option>Pas besoin</option>
+                      <option value="">{tx('Choisir...')}</option>
+                      <option>{tx('Gozem')}</option>
+                      <option>{tx('Yango')}</option>
+                      <option>{tx('Pas besoin')}</option>
                     </select>
                   </div>
                   <div className="sm:col-span-2">
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Guide local
+                      {tx('Guide local')}
                     </label>
                     <select
                       name="guide"
@@ -505,23 +503,23 @@ export const ContactView: React.FC = () => {
                       onChange={handleChange}
                       className={inputBase}
                     >
-                      <option value="">Choisir...</option>
-                      <option>Oui, je veux un guide</option>
-                      <option>Non, je prefere en autonomie</option>
+                      <option value="">{tx('Choisir...')}</option>
+                      <option>{tx('Oui, je veux un guide')}</option>
+                      <option>{tx('Non, je prefere en autonomie')}</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="mt-4">
                   <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                    Preferences alimentaires ou besoins particuliers
+                    {tx('Preferences alimentaires ou besoins particuliers')}
                   </label>
                   <input
                     type="text"
                     name="foodPreferences"
                     value={form.foodPreferences}
                     onChange={handleChange}
-                    placeholder="Vegetarien, allergie, accessibilite..."
+                    placeholder={tx('Vegetarien, allergie, accessibilite...')}
                     className={inputBase}
                   />
                 </div>
@@ -530,7 +528,7 @@ export const ContactView: React.FC = () => {
               {/* Message */}
               <div className="border-t border-stone-100 pt-6">
                 <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                  Message *
+                  {tx('Message *')}
                 </label>
                 <textarea
                   required
@@ -538,7 +536,7 @@ export const ContactView: React.FC = () => {
                   value={form.message}
                   onChange={handleChange}
                   rows={5}
-                  placeholder="Decrivez votre besoin, vos envies, votre budget approximatif..."
+                  placeholder={tx('Decrivez votre besoin, vos envies, votre budget approximatif...')}
                   className={`${inputBase} resize-none`}
                 />
               </div>
@@ -546,14 +544,14 @@ export const ContactView: React.FC = () => {
               {/* Submit */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
                 <p className="text-xs text-stone-400">
-                  * champs obligatoires. Vos donnees ne sont jamais partagees.
+                  {tx('* champs obligatoires. Vos donnees ne sont jamais partagees.')}
                 </p>
                 <button
                   type="submit"
                   className="bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold px-8 py-3.5 rounded-xl text-sm flex items-center gap-2 transition-all duration-200 shadow-sm shadow-amber-500/20 hover:shadow-md hover:shadow-amber-500/30 shrink-0"
                 >
                   <Send className="w-4 h-4" />
-                  Envoyer le message
+                  {tx('Envoyer le message')}
                 </button>
               </div>
             </form>

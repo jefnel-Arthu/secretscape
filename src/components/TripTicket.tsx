@@ -4,6 +4,7 @@ import { FlightTicketData, DayCalendar, ScheduleItem } from './FlightTicketTypes
 import { FlightTicketCalendar } from './FlightTicketCalendar';
 import { CATEGORY_LABELS } from '../data/hiddenSpots';
 import { X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface TripTicketProps {
   calendar: UserTripCalendar;
@@ -18,7 +19,10 @@ const TIME_SLOT_LABELS: Record<string, string> = {
   evening: 'Soirée',
 };
 
-function mapCalendarToTicketData(calendar: UserTripCalendar): FlightTicketData {
+function mapCalendarToTicketData(
+  calendar: UserTripCalendar,
+  tx: (text: string) => string
+): FlightTicketData {
   const firstDate = calendar.days[0]?.dateString;
   const lastDate = calendar.days[calendar.days.length - 1]?.dateString;
 
@@ -28,7 +32,7 @@ function mapCalendarToTicketData(calendar: UserTripCalendar): FlightTicketData {
 
   const days: DayCalendar[] = calendar.days.map((day) => ({
     dayNumber: day.dayNumber,
-    title: day.title || `Jour ${day.dayNumber}`,
+    title: day.title ? tx(day.title) : `${tx('Jour')} ${day.dayNumber}`,
     dateString: day.dateString
       ? new Date(day.dateString).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })
       : undefined,
@@ -36,11 +40,11 @@ function mapCalendarToTicketData(calendar: UserTripCalendar): FlightTicketData {
       (item): ScheduleItem => ({
         id: item.id,
         timeString: item.arrivalTime || item.timeString || '09:00',
-        slotLabel: TIME_SLOT_LABELS[item.timeSlot] || item.timeSlot,
-        title: item.spot.title,
-        subtitle: CATEGORY_LABELS[item.spot.category]?.name || item.spot.category,
-        location: item.spot.city,
-        accessHint: item.spot.secretAccessHint,
+        slotLabel: tx(TIME_SLOT_LABELS[item.timeSlot] || item.timeSlot),
+        title: tx(item.spot.title),
+        subtitle: tx(CATEGORY_LABELS[item.spot.category]?.name || item.spot.category),
+        location: tx(item.spot.city),
+        accessHint: item.spot.secretAccessHint ? tx(item.spot.secretAccessHint) : undefined,
         durationMinutes: item.spot.estimatedDurationMinutes,
         isCompleted: false,
       })
@@ -50,11 +54,11 @@ function mapCalendarToTicketData(calendar: UserTripCalendar): FlightTicketData {
   return {
     airlineName: 'SECRETSCAPE',
     flightNumber: ticketCode,
-    passengerName: 'TOURISTE',
+    passengerName: tx('TOURISTE'),
     originCode: 'BJI',
     originName: 'Bénin International',
     destCode: calendar.destinationCity.slice(0, 3).toUpperCase(),
-    destName: calendar.destinationCity,
+    destName: tx(calendar.destinationCity),
     seat: 'A1',
     gate: '1',
     boardingZone: '1',
@@ -64,7 +68,8 @@ function mapCalendarToTicketData(calendar: UserTripCalendar): FlightTicketData {
 }
 
 export const TripTicket: React.FC<TripTicketProps> = ({ calendar, onClose }) => {
-  const ticketData = React.useMemo(() => mapCalendarToTicketData(calendar), [calendar]);
+  const { tx } = useLanguage();
+  const ticketData = React.useMemo(() => mapCalendarToTicketData(calendar, tx), [calendar, tx]);
 
   return (
     <div className="fixed inset-0 z-[700] bg-black/70 flex items-start justify-center overflow-y-auto py-8 px-4" onClick={onClose}>
@@ -73,7 +78,7 @@ export const TripTicket: React.FC<TripTicketProps> = ({ calendar, onClose }) => 
           <button
             onClick={onClose}
             className="bg-stone-800 hover:bg-stone-700 text-stone-300 p-2 rounded-xl transition-colors"
-            title="Fermer"
+            title={tx('Fermer')}
           >
             <X className="w-5 h-5" />
           </button>

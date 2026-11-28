@@ -1,8 +1,9 @@
 import React from 'react';
 import { HiddenSpot } from '../types';
-import { CATEGORY_LABELS, SECRET_LEVEL_LABELS } from '../data/hiddenSpots';
-import { CalendarPlus, Bookmark, MapPin, Clock, Eye, Sparkles, Star, Footprints, ExternalLink, Navigation } from 'lucide-react';
+import { CATEGORY_LABELS } from '../data/hiddenSpots';
+import { CalendarPlus, Bookmark, MapPin, Eye, Sparkles, Star, Footprints, ExternalLink, Navigation } from 'lucide-react';
 import { openInGoogleMaps } from '../lib/googleMaps';
+import { useLanguage } from '../i18n/LanguageContext';
 import { OptimizedImage } from './OptimizedImage';
 
 interface SpotCardProps {
@@ -13,6 +14,12 @@ interface SpotCardProps {
   isFavorite: boolean;
 }
 
+const LEVEL_STYLE: Record<string, string> = {
+  facile: 'bg-[#11382E]/90 text-white',
+  moyen: 'bg-[#D9A441] text-stone-950',
+  insider: 'bg-[#7A3B34]/90 text-white',
+};
+
 export const SpotCard: React.FC<SpotCardProps> = ({
   spot,
   onSelectSpot,
@@ -20,122 +27,119 @@ export const SpotCard: React.FC<SpotCardProps> = ({
   onToggleFavorite,
   isFavorite,
 }) => {
+  const { tx } = useLanguage();
   const categoryInfo = CATEGORY_LABELS[spot.category] || {
-    name: 'Lieu secret',
-    color: 'text-stone-700',
-    bg: 'bg-stone-100',
-  };
-
-  const secretInfo = SECRET_LEVEL_LABELS[spot.secretLevel] || {
-    label: 'Caché',
-    badgeClass: 'bg-stone-100 text-stone-700 border-stone-200',
+    name: tx('Lieu secret'),
   };
 
   return (
-    <div 
-      className="group bg-white rounded-3xl border border-stone-200/60 shadow-sm hover:shadow-2xl hover:shadow-amber-500/8 hover:-translate-y-1 transition-all duration-500 flex flex-col overflow-hidden cursor-pointer"
+    <div
+      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#EDE7DA] bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#D9A441]/50 hover:shadow-xl hover:shadow-[#11382E]/10"
       onClick={() => onSelectSpot(spot)}
     >
-      {/* Card Image */}
-      <div className="relative h-52 bg-stone-100 overflow-hidden shrink-0">
+      {/* Filet doré révélé au survol */}
+      <span
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#D9A441] via-[#D9A441]/60 to-transparent transition-transform duration-500 group-hover:scale-x-100"
+        aria-hidden="true"
+      />
+
+      {/* Image */}
+      <div className="relative h-52 shrink-0 overflow-hidden bg-[#E7E2D8]">
         <OptimizedImage
           src={spot.imageUrl}
-          alt={spot.title}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+          alt={tx(spot.title)}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           loading="lazy"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/10 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-500/0 via-transparent to-amber-600/10 group-hover:from-amber-500/10 transition-all duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b2b]/85 via-[#0b1b2b]/10 to-transparent" />
 
-        {/* Top Badges */}
-        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-          <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border backdrop-blur-md shadow-lg ${secretInfo.badgeClass}`}>
-            {secretInfo.label}
+        {/* Badges */}
+        <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between">
+          <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold shadow-sm ${LEVEL_STYLE[spot.secretLevel] || 'bg-white/90 text-[#11382E]'}`}>
+            {spot.secretLevel === 'facile'
+              ? tx('Accessible')
+              : spot.secretLevel === 'moyen'
+                ? tx('Bien caché')
+                : tx('Secret d’initié')}
           </span>
-
           <button
             onClick={(e) => {
               e.stopPropagation();
               onToggleFavorite(spot);
             }}
-            className={`p-2.5 rounded-full backdrop-blur-md transition-all duration-300 ${
+            className={`rounded-full p-2.5 shadow-sm transition-all ${
               isFavorite
-                ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/40 scale-110'
-                : 'bg-stone-900/40 text-stone-200 hover:bg-rose-500/80 hover:text-white hover:scale-110'
+                ? 'scale-110 bg-[#D9A441] text-stone-950'
+                : 'bg-white/85 text-[#11382E] hover:scale-110 hover:bg-[#D9A441] hover:text-stone-950'
             }`}
-            title="Favoris"
+            title={tx('Favoris')}
           >
-            <Bookmark className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
+            <Bookmark className={`h-3.5 w-3.5 ${isFavorite ? 'fill-current' : ''}`} />
           </button>
         </div>
 
-        {/* Bottom City & Rating */}
-        <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white text-xs">
-          <div className="flex items-center gap-1.5 font-medium text-white text-[11px] bg-stone-900/50 backdrop-blur-sm px-2.5 py-1 rounded-full">
-            <MapPin className="w-3 h-3 text-amber-400" />
-            <span>{spot.city}</span>
-          </div>
-          <div className="flex items-center gap-1 bg-stone-900/50 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-semibold">
-            <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-            <span className="text-white">{spot.rating}</span>
-            <span className="text-stone-400 text-[10px]">({spot.reviewCount})</span>
-          </div>
+        {/* Ville et note */}
+        <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
+          <span className="flex items-center gap-1.5 rounded-full bg-[#11382E]/85 px-2.5 py-1 text-[11px] font-medium backdrop-blur-sm">
+            <MapPin className="h-3 w-3 text-[#D9A441]" />
+            {tx(spot.city)}
+          </span>
+          <span className="flex items-center gap-1 rounded-full bg-[#11382E]/85 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">
+            <Star className="h-3 w-3 fill-[#D9A441] text-[#D9A441]" />
+            {spot.rating}
+            <span className="text-[10px] text-white/50">({spot.reviewCount})</span>
+          </span>
         </div>
       </div>
 
-      {/* Card Body */}
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+      {/* Corps */}
+      <div className="flex flex-1 flex-col justify-between space-y-3 p-5">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg ${categoryInfo.bg} ${categoryInfo.color}`}>
-              {categoryInfo.name}
+            <span className="rounded-lg bg-[#D9A441]/12 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#B07A1E]">
+              {tx(categoryInfo.name)}
             </span>
-            <span className="text-[10px] text-stone-400 flex items-center gap-1">
-              <Footprints className="w-3 h-3" />
-              ~{spot.estimatedDurationMinutes} min
+            <span className="flex items-center gap-1 text-[10px] text-[#8A8578]">
+              <Footprints className="h-3 w-3" />~{spot.estimatedDurationMinutes} min
             </span>
           </div>
 
-          <h3 className="font-display font-bold text-stone-900 text-lg group-hover:text-amber-700 transition-colors leading-snug">
-            {spot.title}
+          <h3 className="font-display text-lg leading-snug text-[#11382E] transition-colors group-hover:text-[#B07A1E]">
+            {tx(spot.title)}
           </h3>
 
-          <p className="text-stone-500 text-xs line-clamp-2 leading-relaxed">
-            {spot.subtitle || spot.description}
+          <p className="line-clamp-2 text-xs leading-relaxed text-[#8A8578]">
+            {tx(spot.subtitle || spot.description)}
           </p>
         </div>
 
-        {/* Secret Hint Preview */}
-        <div className="bg-gradient-to-br from-amber-50 to-amber-100/50 rounded-2xl p-3 border border-amber-200/60 text-[11px] text-amber-900 line-clamp-2">
-          <span className="font-bold text-amber-950 flex items-center gap-1 mb-1">
-            <Sparkles className="w-3 h-3 text-amber-500" />
-            Secret
+        {/* Le secret */}
+        <div className="line-clamp-2 rounded-xl border border-[#E7E2D8] bg-[#F6F3EE] p-3 text-[11px] leading-relaxed text-[#5C5548]">
+          <span className="mb-1 flex items-center gap-1 font-bold text-[#B07A1E]">
+            <Sparkles className="h-3 w-3" />
+            {tx('Le secret')}
           </span>
-          {spot.secretAccessHint}
+          {tx(spot.secretAccessHint)}
         </div>
 
-        {/* Card Footer Actions */}
-        <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+        {/* Actions */}
+        <div className="flex items-center justify-between gap-2 border-t border-[#EDE7DA] pt-3">
           <div className="flex items-center gap-2">
             <button
               onClick={(e) => { e.stopPropagation(); openInGoogleMaps(spot); }}
-              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-4 rounded-xl flex items-center gap-1.5 shadow-sm transition-all active:scale-95"
-              title="Ouvrir l'itineraire dans Google Maps"
+              className="flex items-center gap-1.5 rounded-full bg-[#11382E] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0b2a23]"
+              title={tx("Ouvrir l'itinéraire dans Google Maps")}
             >
-              <Navigation className="w-3.5 h-3.5" />
-              <span>Y aller</span>
+              <Navigation className="h-3.5 w-3.5 text-[#D9A441]" />
+              {tx('Y aller')}
             </button>
             <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onAddToCalendar(spot);
-              }}
-              className="bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold py-2 px-4 rounded-xl flex items-center gap-1.5 shadow-sm shadow-amber-500/20 transition-all active:scale-95 hover:shadow-md hover:shadow-amber-500/25"
-              title="Ajouter au calendrier de voyage"
+              onClick={(e) => { e.stopPropagation(); onAddToCalendar(spot); }}
+              className="rounded-full border border-[#E7E2D8] bg-white p-2 text-[#B07A1E] transition-colors hover:border-[#D9A441] hover:bg-[#D9A441]/10"
+              title={tx('Ajouter au calendrier de voyage')}
             >
-              <CalendarPlus className="w-3.5 h-3.5" />
-              <span>+ Calendrier</span>
+              <CalendarPlus className="h-3.5 w-3.5" />
             </button>
             {spot.websiteUrl && (
               <a
@@ -150,18 +154,16 @@ export const SpotCard: React.FC<SpotCardProps> = ({
                     body: JSON.stringify({ type: 'external_link', detail: `Clic site externe: ${spot.title} → ${spot.websiteUrl}`, spotId: spot.id }),
                   }).catch(() => {});
                 }}
-                className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-bold py-2 px-4 rounded-xl flex items-center gap-1.5 shadow-sm transition-all active:scale-95 hover:shadow-md"
-                title="Visiter le site"
+                className="rounded-full border border-[#E7E2D8] bg-white p-2 text-[#B07A1E] transition-colors hover:border-[#D9A441] hover:bg-[#D9A441]/10"
+                title={tx('Visiter le site')}
               >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Site web</span>
+                <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}
           </div>
-
-          <span className="text-[10px] text-stone-400 font-medium flex items-center gap-1">
-            <Eye className="w-3 h-3" />
-            Voir détails
+          <span className="flex items-center gap-1 text-[10px] font-semibold text-[#B07A1E]">
+            <Eye className="h-3 w-3" />
+            {tx('Détails')}
           </span>
         </div>
       </div>

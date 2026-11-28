@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X, Navigation, MapPin, Clock, Footprints, Car, ExternalLink, Loader2, AlertTriangle, ChevronRight, RotateCcw, ChevronUp, ChevronDown } from 'lucide-react';
 import L from 'leaflet';
 import type { HiddenSpot } from '../types';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface NavigationModalProps {
   spot: HiddenSpot | null;
@@ -76,7 +77,8 @@ function getStepIcon(type: string, modifier?: string): string {
 
 async function fetchOSRMRoute(
   from: [number, number],
-  to: [number, number]
+  to: [number, number],
+  tx: (text: string) => string
 ): Promise<RouteData | null> {
   try {
     const url = `https://router.project-osrm.org/route/v1/foot/${from[1]},${from[0]};${to[1]},${to[0]}?overview=full&geometries=geojson&steps=true`;
@@ -95,10 +97,10 @@ async function fetchOSRMRoute(
       for (const step of leg.steps) {
         steps.push({
           instruction: step.maneuver?.type === 'arrive'
-            ? 'Arrivez a destination'
+            ? tx('Arrivez a destination')
             : step.name
-              ? `${step.maneuver?.modifier ? traduireModifier(step.maneuver.modifier) : ''} sur ${step.name}`
-              : traduireType(step.maneuver?.type || 'continue'),
+              ? `${step.maneuver?.modifier ? traduireModifier(step.maneuver.modifier, tx) : ''}${tx(' sur ')}${step.name}`
+              : traduireType(step.maneuver?.type || 'continue', tx),
           distance: step.distance,
           duration: step.duration,
           modifier: step.maneuver?.modifier,
@@ -135,7 +137,7 @@ async function fetchOSRMRouteDriving(
   }
 }
 
-function traduireType(type: string): string {
+function traduireType(type: string, tx: (text: string) => string): string {
   const map: Record<string, string> = {
     depart: 'Partez',
     arrive: 'Arrivez',
@@ -152,10 +154,10 @@ function traduireType(type: string): string {
     roundabout_turn: 'Prenez la sortie du rond-point',
     notification: 'Info',
   };
-  return map[type] || type;
+  return tx(map[type] || type);
 }
 
-function traduireModifier(modifier: string): string {
+function traduireModifier(modifier: string, tx: (text: string) => string): string {
   const map: Record<string, string> = {
     left: 'a gauche',
     right: 'a droite',
@@ -166,10 +168,11 @@ function traduireModifier(modifier: string): string {
     straight: 'tout droit',
     uturn: 'faites demi-tour',
   };
-  return map[modifier] || modifier;
+  return tx(map[modifier] || modifier);
 }
 
 export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose }) => {
+  const { tx } = useLanguage();
   const mapRef = useRef<HTMLDivElement>(null);
   const leafletMap = useRef<L.Map | null>(null);
   const userMarker = useRef<L.Marker | null>(null);
@@ -222,7 +225,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
     });
 
     destMarker.current = L.marker(destPos, { icon: destIcon }).addTo(map);
-    destMarker.current.bindPopup(`<b style="font-size:13px">${spot.title}</b><br/><span style="color:#666;font-size:11px">${spot.address}</span>`).openPopup();
+    destMarker.current.bindPopup(`<b style="font-size:13px">${tx(spot.title)}</b><br/><span style="color:#666;font-size:11px">${tx(spot.address)}</span>`).openPopup();
 
     setTimeout(() => map.invalidateSize(), 200);
 
@@ -230,14 +233,14 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
       map.remove();
       leafletMap.current = null;
     };
-  }, [spot]);
+  }, [spot, tx]);
 
   // Get user position + fetch route
   useEffect(() => {
     if (!spot) return;
 
     if (!navigator.geolocation) {
-      setError('Geolocalisation non supportee par votre navigateur');
+      setError(tx('Geolocalisation non supportee par votre navigateur'));
       setLocating(false);
       return;
     }
@@ -266,7 +269,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
             iconAnchor: [11, 11],
           });
           userMarker.current = L.marker(newPos, { icon: userIcon }).addTo(map);
-          userMarker.current.bindPopup('<b>Votre position</b>');
+          userMarker.current.bindPopup(`<b>${tx('Votre position')}</b>`);
         }
 
         // Fetch real route if position changed significantly
@@ -275,7 +278,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
           lastRouteFetch.current = key;
           setRouteLoading(true);
 
-          fetchOSRMRoute(newPos, destPos).then((data) => {
+          fetchOSRMRoute(newPos, destPos, tx).then((data) => {
             setRoute(data);
             setRouteLoading(false);
 
@@ -306,15 +309,15 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
       },
       (err) => {
         setLocating(false);
-        if (err.code === 1) setError('Permission de localisation refusee');
-        else if (err.code === 2) setError('Position inaccessible');
-        else setError('Delai de localisation depasse');
+        if (err.code === 1) setError(tx('Permission de localisation refusee'));
+        else if (err.code === 2) setError(tx('Position inaccessible'));
+        else setError(tx('Delai de localisation depasse'));
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }
     );
 
     return () => navigator.geolocation.clearWatch(watchId);
-  }, [spot]);
+  }, [spot, tx]);
 
   if (!spot) return null;
 
@@ -338,8 +341,8 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
             <X className="w-5 h-5 text-gray-500" />
           </button>
           <div className="min-w-0">
-            <h2 className="text-sm font-bold text-gray-900 truncate">{spot.title}</h2>
-            <p className="text-[10px] text-gray-400 truncate">{spot.address}, {spot.city}</p>
+            <h2 className="text-sm font-bold text-gray-900 truncate">{tx(spot.title)}</h2>
+            <p className="text-[10px] text-gray-400 truncate">{tx(spot.address)}, {tx(spot.city)}</p>
           </div>
         </div>
         <a
@@ -360,7 +363,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
       {routeLoading && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-20 bg-white rounded-full px-4 py-2 shadow-lg border border-gray-200 flex items-center gap-2">
           <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-500" />
-          <span className="text-xs text-gray-600 font-medium">Calcul de l'itineraire...</span>
+          <span className="text-xs text-gray-600 font-medium">{tx("Calcul de l'itineraire...")}</span>
         </div>
       )}
 
@@ -369,7 +372,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
         {locating && (
           <div className="flex items-center justify-center gap-2 text-gray-400 text-xs py-4">
             <Loader2 className="w-4 h-4 animate-spin" />
-            Localisation en cours...
+            {tx('Localisation en cours...')}
           </div>
         )}
 
@@ -421,7 +424,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
                   onClick={() => setStepsExpanded(!stepsExpanded)}
                   className="w-full flex items-center justify-between px-3 py-2.5 bg-gray-50 text-xs font-bold text-gray-700"
                 >
-                  <span>Directions ({steps.length} etapes)</span>
+                  <span>Directions ({steps.length} {tx('etapes')})</span>
                   {stepsExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
                 </button>
                 {stepsExpanded && (
@@ -430,7 +433,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
                       <div key={i} className={`flex items-start gap-3 px-3 py-2.5 text-xs ${i < steps.length - 1 ? 'border-b border-gray-100' : ''}`}>
                         <span className="text-base mt-0.5 shrink-0 w-6 text-center">{getStepIcon(step.type, step.modifier)}</span>
                         <div className="flex-1 min-w-0">
-                          <p className="text-gray-800 font-medium leading-tight">{step.instruction}</p>
+                          <p className="text-gray-800 font-medium leading-tight">{tx(step.instruction)}</p>
                           <div className="flex items-center gap-2 mt-0.5">
                             {step.distance > 0 && (
                               <span className="text-gray-400 text-[10px]">{formatDistance(step.distance)}</span>
@@ -448,13 +451,13 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({ spot, onClose 
             )}
 
             {!route && !routeLoading && !error && (
-              <p className="text-xs text-gray-400 text-center py-2">Activez la geolocalisation pour calculer l'itineraire</p>
+              <p className="text-xs text-gray-400 text-center py-2">{tx("Activez la geolocalisation pour calculer l'itineraire")}</p>
             )}
           </div>
         )}
 
         {!userPos && !locating && !error && (
-          <p className="text-xs text-gray-400 text-center py-4">Activez la geolocalisation pour suivre votre itineraire</p>
+          <p className="text-xs text-gray-400 text-center py-4">{tx('Activez la geolocalisation pour suivre votre itineraire')}</p>
         )}
       </div>
     </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Clock, MapPin } from 'lucide-react';
 import { EXCURSIONS } from '../../data/editorial';
+import { useLanguage } from '../../i18n/LanguageContext';
 import { OptimizedImage } from '../OptimizedImage';
 import { SectionHeading } from './SectionHeading';
 
@@ -9,19 +10,21 @@ interface ExcursionsSectionProps {
 }
 
 export const ExcursionsSection: React.FC<ExcursionsSectionProps> = ({ onNavigate }) => {
+  const { tx } = useLanguage();
+
   return (
     <section className="bg-white py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Excursions"
+          eyebrow={tx('Excursions')}
           title={
             <>
-              Une journée,
+              {tx('Une journée,')}
               <br />
-              <span className="italic text-[#D9A441]">un autre monde.</span>
+              <span className="italic text-[#D9A441]">{tx('un autre monde.')}</span>
             </>
           }
-          description="Six escapades courtes, au départ de Cotonou. Idéales pour un week-end prolongé ou pour goûter au Bénin entre deux rendez-vous."
+          description={tx('Six escapades courtes, au départ de Cotonou. Idéales pour un week-end prolongé ou pour goûter au Bénin entre deux rendez-vous.')}
           className="mb-12 sm:mb-16"
         />
 
@@ -35,7 +38,7 @@ export const ExcursionsSection: React.FC<ExcursionsSectionProps> = ({ onNavigate
               <div className="relative h-52 overflow-hidden">
                 <OptimizedImage
                   src={excursion.image}
-                  alt={`${excursion.title} — ${excursion.city}`}
+                  alt={`${tx(excursion.title)} — ${tx(excursion.city)}`}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-[1600ms] group-hover:scale-105"
@@ -43,19 +46,19 @@ export const ExcursionsSection: React.FC<ExcursionsSectionProps> = ({ onNavigate
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                 <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#11382E]">
                   <MapPin className="w-3 h-3" />
-                  {excursion.city}
+                  {tx(excursion.city)}
                 </span>
                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-stone-950/60 backdrop-blur px-3 py-1 text-[11px] font-medium text-white">
                   <Clock className="w-3 h-3 text-[#D9A441]" />
-                  {excursion.duration}
+                  {tx(excursion.duration)}
                 </span>
               </div>
 
               <div className="flex-1 flex flex-col gap-3 p-5 sm:p-6">
-                <h3 className="font-serif text-2xl text-[#11382E] leading-tight">{excursion.title}</h3>
-                <p className="text-[13px] leading-relaxed text-stone-600">{excursion.description}</p>
+                <h3 className="font-serif text-2xl text-[#11382E] leading-tight">{tx(excursion.title)}</h3>
+                <p className="text-[13px] leading-relaxed text-stone-600">{tx(excursion.description)}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-[12px] font-semibold text-[#B07A1E]">
-                  Voir les lieux de cette étape
+                  {tx('Voir les lieux de cette étape')}
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </span>
               </div>

@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import SecretScapeDashboard from './SecretScapeDashboard';
 import { VisitorPhoto } from '../types';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface AdminPanelProps {
   onClose: () => void;
@@ -51,6 +52,7 @@ const formatTripDuration = (value: string) => (/^\d+$/.test(value.trim()) ? `${v
 const formatBudget = (value: string) => (/(FCFA|€|\$)/i.test(value) ? value : `${value} FCFA`);
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
+  const { tx } = useLanguage();
   // Le token est éphémère (régénéré à chaque démarrage du serveur) : on ne le garde pas en mémoire,
   // il vit dans localStorage et le serveur en est la seule source de vérité.
   const [authed, setAuthed] = useState<boolean>(() => !!localStorage.getItem('secretscape_admin_token'));
@@ -71,7 +73,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
   const handleExpiredSession = useCallback(() => {
     localStorage.removeItem('secretscape_admin_token');
     setAuthed(false);
-    setLoginError('Session expirée : reconnectez-vous.');
+    setLoginError(tx('Session expirée : reconnectez-vous.'));
   }, []);
 
   const handleLogin = async () => {
@@ -88,10 +90,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
         localStorage.setItem('secretscape_admin_token', data.token);
         setAuthed(true);
       } else {
-        setLoginError(data.error || 'Erreur');
+        setLoginError(tx(data.error) || tx('Erreur'));
       }
     } catch {
-      setLoginError('Erreur de connexion');
+      setLoginError(tx('Erreur de connexion'));
     }
     setLoading(false);
   };
@@ -183,28 +185,28 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
             <div className="w-14 h-14 rounded-2xl bg-stone-900 text-amber-400 flex items-center justify-center mx-auto mb-3">
               <Lock className="w-7 h-7" />
             </div>
-            <h2 className="font-display font-bold text-lg text-stone-900">Espace Admin</h2>
-            <p className="text-xs text-stone-500 mt-1">Mot de passe requis</p>
+            <h2 className="font-display font-bold text-lg text-stone-900">{tx('Espace Admin')}</h2>
+            <p className="text-xs text-stone-500 mt-1">{tx('Mot de passe requis')}</p>
           </div>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-            placeholder="Mot de passe"
+            placeholder={tx('Mot de passe')}
             className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-3 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
           />
-          {loginError && <p className="text-xs text-red-500 text-center">{loginError}</p>}
+          {loginError && <p className="text-xs text-red-500 text-center">{tx(loginError)}</p>}
           <button
             onClick={handleLogin}
             disabled={loading}
             className="w-full bg-stone-900 hover:bg-stone-800 text-amber-300 font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition-colors"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-            <span>Se connecter</span>
+            <span>{tx('Se connecter')}</span>
           </button>
           <button onClick={onClose} className="w-full text-center text-xs text-stone-400 hover:text-stone-600">
-            Annuler
+            {tx('Annuler')}
           </button>
         </div>
       </div>
@@ -215,11 +217,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
 
   const tabs: { key: AdminTab; label: string; icon: React.ReactNode }[] = [
     { key: 'dashboard', label: 'Dashboard', icon: <Activity className="w-4 h-4" /> },
-    { key: 'stats', label: 'Statistiques', icon: <BarChart3 className="w-4 h-4" /> },
-    { key: 'messages', label: `Messages${stats?.unreadMessages ? ` (${stats.unreadMessages})` : ''}`, icon: <Mail className="w-4 h-4" /> },
-    { key: 'favorites', label: 'Favoris', icon: <Bookmark className="w-4 h-4" /> },
-    { key: 'spots', label: 'Lieux', icon: <Map className="w-4 h-4" /> },
-    { key: 'photos', label: `Photos${pendingPhotosCount ? ` (${pendingPhotosCount})` : ''}`, icon: <Camera className="w-4 h-4" /> },
+    { key: 'stats', label: tx('Statistiques'), icon: <BarChart3 className="w-4 h-4" /> },
+    { key: 'messages', label: `${tx('Messages')}${stats?.unreadMessages ? ` (${stats.unreadMessages})` : ''}`, icon: <Mail className="w-4 h-4" /> },
+    { key: 'favorites', label: tx('Favoris'), icon: <Bookmark className="w-4 h-4" /> },
+    { key: 'spots', label: tx('Lieux'), icon: <Map className="w-4 h-4" /> },
+    { key: 'photos', label: `${tx('Photos')}${pendingPhotosCount ? ` (${pendingPhotosCount})` : ''}`, icon: <Camera className="w-4 h-4" /> },
   ];
 
   return (
@@ -228,12 +230,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
       <div className="bg-stone-900 text-stone-100 px-4 py-3 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
           <Lock className="w-5 h-5 text-amber-400" />
-          <span className="font-display font-bold text-sm">Admin SecretScape</span>
+          <span className="font-display font-bold text-sm">{tx('Admin Cap Bénin')}</span>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => { fetchStats(); fetchMessages(); fetchPhotos(); }} className="p-2 hover:bg-stone-800 rounded-lg text-xs text-stone-300 transition-colors">Rafraîchir</button>
+          <button onClick={() => { fetchStats(); fetchMessages(); fetchPhotos(); }} className="p-2 hover:bg-stone-800 rounded-lg text-xs text-stone-300 transition-colors">{tx('Rafraîchir')}</button>
           <button onClick={logout} className="p-2 hover:bg-stone-800 rounded-lg text-xs text-stone-300 flex items-center gap-1 transition-colors">
-            <LogOut className="w-4 h-4" /> Déconnexion
+            <LogOut className="w-4 h-4" /> {tx('Déconnexion')}
           </button>
           <button onClick={onClose} className="p-2 hover:bg-stone-800 rounded-lg text-xs text-stone-300 transition-colors">✕</button>
         </div>
@@ -268,13 +270,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
         {/* ── Stats Tab ── */}
         {activeTab === 'stats' && stats && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <h2 className="font-display font-bold text-lg text-stone-900">Tableau de bord</h2>
+            <h2 className="font-display font-bold text-lg text-stone-900">{tx('Tableau de bord')}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[
-                { label: 'Visites page', value: stats.pageViews, color: 'text-blue-600 bg-blue-50 border-blue-200' },
-                { label: 'Vues lieux', value: stats.totalSpotViews, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
-                { label: 'Favoris ajoutés', value: stats.totalFavorites, color: 'text-rose-600 bg-rose-50 border-rose-200' },
-                { label: 'Messages', value: stats.totalMessages, color: 'text-amber-600 bg-amber-50 border-amber-200' },
+                { label: tx('Visites page'), value: stats.pageViews, color: 'text-blue-600 bg-blue-50 border-blue-200' },
+                { label: tx('Vues lieux'), value: stats.totalSpotViews, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
+                { label: tx('Favoris ajoutés'), value: stats.totalFavorites, color: 'text-rose-600 bg-rose-50 border-rose-200' },
+                { label: tx('Messages'), value: stats.totalMessages, color: 'text-amber-600 bg-amber-50 border-amber-200' },
               ].map(c => (
                 <div key={c.label} className={`rounded-2xl border p-4 ${c.color}`}>
                   <p className="text-2xl font-bold">{c.value}</p>
@@ -286,7 +288,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
             {stats.topSpots.length > 0 && (
               <div className="bg-white rounded-2xl border border-stone-200 p-5">
                 <h3 className="font-display font-bold text-sm text-stone-900 mb-3 flex items-center gap-2">
-                  <Eye className="w-4 h-4 text-amber-600" /> Lieux les plus vus
+                  <Eye className="w-4 h-4 text-amber-600" /> {tx('Lieux les plus vus')}
                 </h3>
                 <div className="space-y-2">
                   {stats.topSpots.map(s => (
@@ -302,7 +304,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
             {stats.topFavs.length > 0 && (
               <div className="bg-white rounded-2xl border border-stone-200 p-5">
                 <h3 className="font-display font-bold text-sm text-stone-900 mb-3 flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-rose-500" /> Favoris les plus ajoutés
+                  <Bookmark className="w-4 h-4 text-rose-500" /> {tx('Favoris les plus ajoutés')}
                 </h3>
                 <div className="space-y-2">
                   {stats.topFavs.map(s => (
@@ -320,9 +322,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
         {/* ── Messages Tab ── */}
         {activeTab === 'messages' && (
           <div className="max-w-4xl mx-auto space-y-4">
-            <h2 className="font-display font-bold text-lg text-stone-900">Messages reçus ({messages.length})</h2>
+            <h2 className="font-display font-bold text-lg text-stone-900">{tx('Messages reçus')} ({messages.length})</h2>
             {messages.length === 0 ? (
-              <p className="text-xs text-stone-400 py-10 text-center">Aucun message pour le moment.</p>
+              <p className="text-xs text-stone-400 py-10 text-center">{tx('Aucun message pour le moment.')}</p>
             ) : (
               <div className="space-y-3">
                 {messages.map(msg => (
@@ -330,44 +332,44 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-sm text-stone-900">{msg.name}</span>
-                          {!msg.read && <span className="bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">Nouveau</span>}
+                          <span className="font-bold text-sm text-stone-900">{tx(msg.name)}</span>
+                          {!msg.read && <span className="bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">{tx('Nouveau')}</span>}
                         </div>
                         <p className="text-xs text-stone-500 mt-0.5">
-                          {msg.email}{msg.phone ? ` · ${msg.phone}` : ''}{msg.city ? ` · ${msg.city}` : ''}
+                          {tx(msg.email)}{msg.phone ? ` · ${tx(msg.phone)}` : ''}{msg.city ? ` · ${tx(msg.city)}` : ''}
                         </p>
                         <p className="text-xs text-stone-400 mt-0.5">
-                          {msg.subject} · {new Date(msg.date).toLocaleDateString('fr-FR')}
+                          {tx(msg.subject)} · {new Date(msg.date).toLocaleDateString('fr-FR')}
                         </p>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         {!msg.read && (
-                          <button onClick={() => markRead(msg.id)} className="p-1.5 hover:bg-stone-100 rounded-lg transition-colors" title="Marquer lu">
+                          <button onClick={() => markRead(msg.id)} className="p-1.5 hover:bg-stone-100 rounded-lg transition-colors" title={tx('Marquer lu')}>
                             <CheckCircle className="w-4 h-4 text-emerald-500" />
                           </button>
                         )}
-                        <button onClick={() => deleteMessage(msg.id)} className="p-1.5 hover:bg-stone-100 rounded-lg transition-colors" title="Supprimer">
+                        <button onClick={() => deleteMessage(msg.id)} className="p-1.5 hover:bg-stone-100 rounded-lg transition-colors" title={tx('Supprimer')}>
                           <Trash2 className="w-4 h-4 text-red-400" />
                         </button>
                       </div>
                     </div>
 
                     {msg.message && (
-                      <p className="text-xs text-stone-600 bg-stone-50 rounded-xl p-3 whitespace-pre-wrap">{msg.message}</p>
+                      <p className="text-xs text-stone-600 bg-stone-50 rounded-xl p-3 whitespace-pre-wrap">{tx(msg.message)}</p>
                     )}
 
                     {(msg.arrivalDate || msg.tripDuration || msg.adults || msg.children || msg.budget || msg.tripType || msg.accommodation || msg.transport || msg.guide || msg.foodPreferences) && (
                       <div className="bg-stone-50 rounded-xl p-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-                        {msg.arrivalDate && <div><span className="text-stone-400">Arrivée:</span> <span className="font-medium">{msg.arrivalDate}</span></div>}
-                        {msg.tripDuration && <div><span className="text-stone-400">Durée:</span> <span className="font-medium">{formatTripDuration(msg.tripDuration)}</span></div>}
-                        {msg.adults && <div><span className="text-stone-400">Adultes:</span> <span className="font-medium">{msg.adults}</span></div>}
-                        {msg.children && <div><span className="text-stone-400">Enfants:</span> <span className="font-medium">{msg.children}</span></div>}
-                        {msg.budget && <div><span className="text-stone-400">Budget:</span> <span className="font-medium">{formatBudget(msg.budget)}</span></div>}
-                        {msg.tripType && <div><span className="text-stone-400">Type:</span> <span className="font-medium">{msg.tripType}</span></div>}
-                        {msg.accommodation && <div><span className="text-stone-400">Hébergement:</span> <span className="font-medium">{msg.accommodation}</span></div>}
-                        {msg.transport && <div><span className="text-stone-400">Transport:</span> <span className="font-medium">{msg.transport}</span></div>}
-                        {msg.guide && <div><span className="text-stone-400">Guide:</span> <span className="font-medium">{msg.guide}</span></div>}
-                        {msg.foodPreferences && <div className="col-span-full"><span className="text-stone-400">Préférences:</span> <span className="font-medium">{msg.foodPreferences}</span></div>}
+                        {msg.arrivalDate && <div><span className="text-stone-400">{tx('Arrivée:')}</span> <span className="font-medium">{tx(msg.arrivalDate)}</span></div>}
+                        {msg.tripDuration && <div><span className="text-stone-400">{tx('Durée:')}</span> <span className="font-medium">{tx(formatTripDuration(msg.tripDuration))}</span></div>}
+                        {msg.adults && <div><span className="text-stone-400">{tx('Adultes:')}</span> <span className="font-medium">{tx(msg.adults)}</span></div>}
+                        {msg.children && <div><span className="text-stone-400">{tx('Enfants:')}</span> <span className="font-medium">{tx(msg.children)}</span></div>}
+                        {msg.budget && <div><span className="text-stone-400">{tx('Budget:')}</span> <span className="font-medium">{tx(formatBudget(msg.budget))}</span></div>}
+                        {msg.tripType && <div><span className="text-stone-400">{tx('Type:')}</span> <span className="font-medium">{tx(msg.tripType)}</span></div>}
+                        {msg.accommodation && <div><span className="text-stone-400">{tx('Hébergement:')}</span> <span className="font-medium">{tx(msg.accommodation)}</span></div>}
+                        {msg.transport && <div><span className="text-stone-400">{tx('Transport:')}</span> <span className="font-medium">{tx(msg.transport)}</span></div>}
+                        {msg.guide && <div><span className="text-stone-400">{tx('Guide:')}</span> <span className="font-medium">{tx(msg.guide)}</span></div>}
+                        {msg.foodPreferences && <div className="col-span-full"><span className="text-stone-400">{tx('Préférences:')}</span> <span className="font-medium">{tx(msg.foodPreferences)}</span></div>}
                       </div>
                     )}
                   </div>
@@ -380,16 +382,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
         {/* ── Favorites Tab ── */}
         {activeTab === 'favorites' && stats && (
           <div className="max-w-4xl mx-auto space-y-4">
-            <h2 className="font-display font-bold text-lg text-stone-900">Favoris les plus populaires</h2>
+            <h2 className="font-display font-bold text-lg text-stone-900">{tx('Favoris les plus populaires')}</h2>
             {stats.topFavs.length === 0 ? (
-              <p className="text-xs text-stone-400 py-10 text-center">Aucun favori enregistré.</p>
+              <p className="text-xs text-stone-400 py-10 text-center">{tx('Aucun favori enregistré.')}</p>
             ) : (
               <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
                     <tr className="border-b border-stone-200 bg-stone-50">
-                      <th className="text-left px-4 py-3 font-semibold text-stone-600">ID du lieu</th>
-                      <th className="text-right px-4 py-3 font-semibold text-stone-600">Favoris</th>
+                      <th className="text-left px-4 py-3 font-semibold text-stone-600">{tx('ID du lieu')}</th>
+                      <th className="text-right px-4 py-3 font-semibold text-stone-600">{tx('Favoris')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -409,10 +411,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
         {/* ── Spots Tab ── */}
         {activeTab === 'spots' && (
           <div className="max-w-4xl mx-auto space-y-4">
-            <h2 className="font-display font-bold text-lg text-stone-900">Gestion des lieux</h2>
+            <h2 className="font-display font-bold text-lg text-stone-900">{tx('Gestion des lieux')}</h2>
             <p className="text-xs text-stone-500">
-              Les lieux sont gérés dans <code className="bg-stone-100 px-1 rounded">src/data/hiddenSpots.ts</code>.
-              Pour ajouter un lieu, utilisez le formulaire "Proposer un lieu" du site ou éditez le fichier directement.
+              {tx('Les lieux sont gérés dans')} <code className="bg-stone-100 px-1 rounded">src/data/hiddenSpots.ts</code>.{' '}
+              {tx('Pour ajouter un lieu, utilisez le formulaire "Proposer un lieu" du site ou éditez le fichier directement.')}
             </p>
           </div>
         )}
@@ -422,15 +424,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
           <div className="max-w-5xl mx-auto space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h2 className="font-display font-bold text-lg text-stone-900">
-                Photos des visiteurs ({photos.length})
+                {tx('Photos des visiteurs')} ({photos.length})
               </h2>
               <span className="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full font-semibold">
-                {pendingPhotosCount} en attente de validation
+                {pendingPhotosCount} {tx('en attente de validation')}
               </span>
             </div>
 
             {photos.length === 0 ? (
-              <p className="text-xs text-stone-400 py-10 text-center">Aucune photo soumise pour le moment.</p>
+              <p className="text-xs text-stone-400 py-10 text-center">{tx('Aucune photo soumise pour le moment.')}</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[...photos]
@@ -440,27 +442,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
                       <div className="relative h-44 bg-stone-100">
                         <img
                           src={photo.imageUrl}
-                          alt={`Souvenir de ${photo.visitorName}`}
+                          alt={`${tx('Souvenir de')} ${tx(photo.visitorName)}`}
                           className="w-full h-full object-cover"
                           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                         />
                         <span className={`absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${photo.approved ? 'bg-emerald-500 text-white' : 'bg-amber-500 text-stone-950'}`}>
-                          {photo.approved ? 'Publiée' : 'En attente'}
+                          {photo.approved ? tx('Publiée') : tx('En attente')}
                         </span>
                       </div>
                       <div className="p-3 space-y-1.5 flex-1">
                         <p className="font-bold text-sm text-stone-900 flex items-center gap-1.5">
                           <User className="w-3.5 h-3.5 text-amber-500" />
-                          {photo.visitorName}
+                          {tx(photo.visitorName)}
                         </p>
                         <p className="text-xs text-stone-500">
-                          {photo.spotTitle || photo.spotId}
+                          {tx(photo.spotTitle || photo.spotId)}
                         </p>
                         <p className="text-[11px] text-stone-400">
                           {new Date(photo.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                         </p>
                         {photo.message && (
-                          <p className="text-xs text-stone-600 bg-stone-50 rounded-xl p-2.5">{photo.message}</p>
+                          <p className="text-xs text-stone-600 bg-stone-50 rounded-xl p-2.5">{tx(photo.message)}</p>
                         )}
                         <div className="flex items-center gap-1.5 pt-1.5">
                           <button
@@ -471,12 +473,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
                                 : 'bg-emerald-500 hover:bg-emerald-600 text-white'
                             }`}
                           >
-                            {photo.approved ? <><Eye className="w-3.5 h-3.5" /> Retirer</> : <><ThumbsUp className="w-3.5 h-3.5" /> Approuver</>}
+                            {photo.approved ? <><Eye className="w-3.5 h-3.5" /> {tx('Retirer')}</> : <><ThumbsUp className="w-3.5 h-3.5" /> {tx('Approuver')}</>}
                           </button>
                           <button
                             onClick={() => deletePhoto(photo.id)}
                             className="p-2 hover:bg-red-50 rounded-xl transition-colors"
-                            title="Supprimer"
+                            title={tx('Supprimer')}
                           >
                             <Trash2 className="w-4 h-4 text-red-400" />
                           </button>

@@ -12,6 +12,7 @@ import {
   Download 
 } from 'lucide-react';
 import { FlightTicketData } from './FlightTicketTypes';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const BarcodePattern: React.FC<{ code: string }> = ({ code }) => (
   <div className="flex flex-col items-center select-none">
@@ -35,6 +36,7 @@ const BarcodePattern: React.FC<{ code: string }> = ({ code }) => (
 );
 
 export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> = ({ initialData }) => {
+  const { tx } = useLanguage();
   const [data, setData] = useState<FlightTicketData>(initialData);
   const [selectedDayIndex, setSelectedDayIndex] = useState<number>(0);
   const [isTorn, setIsTorn] = useState<boolean>(false);
@@ -70,7 +72,7 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
                   : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
               }`}
             >
-              Jour {day.dayNumber} ({day.items.length} étapes)
+              {tx('Jour')} {day.dayNumber} ({day.items.length} {tx('étapes')})
             </button>
           ))}
         </div>
@@ -85,7 +87,7 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>{isStamped ? 'Pass Validé' : 'Valider'}</span>
+            <span>{isStamped ? tx('Pass Validé') : tx('Valider')}</span>
           </button>
 
           <button
@@ -93,7 +95,7 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
             className="text-xs font-bold px-3 py-1.5 rounded-xl bg-stone-800 text-stone-300 border border-stone-700 hover:bg-stone-700 flex items-center gap-1.5"
           >
             <Scissors className="w-3.5 h-3.5 text-amber-400" />
-            <span>{isTorn ? 'Reconnecter' : 'Détacher Talon'}</span>
+            <span>{isTorn ? tx('Reconnecter') : tx('Détacher Talon')}</span>
           </button>
 
           <button
@@ -101,7 +103,7 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
             className="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-500 text-stone-950 flex items-center gap-1.5 hover:bg-amber-400"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Imprimer</span>
+            <span>{tx('Imprimer')}</span>
           </button>
         </div>
       </div>
@@ -119,7 +121,7 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
             <div className="absolute top-12 right-12 z-30 pointer-events-none transform -rotate-12 border-2 border-emerald-500/80 rounded-xl px-3 py-1.5 bg-emerald-50/80 backdrop-blur-xs">
               <div className="flex items-center gap-1.5 text-emerald-600 font-mono font-black text-xs uppercase tracking-widest">
                 <ShieldCheck className="w-4 h-4" />
-                <span>EMBARQUÉ • PASS CONFIRMÉ</span>
+                <span>{tx('EMBARQUÉ • PASS CONFIRMÉ')}</span>
               </div>
             </div>
           )}
@@ -134,13 +136,13 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
                   {data.airlineName} • BOARDING PASS
                 </span>
                 <span className="font-serif font-bold text-base leading-tight block">
-                  {currentDay.title}
+                  {tx(currentDay.title)}
                 </span>
               </div>
             </div>
 
             <div className="font-mono font-bold text-xs bg-white/10 px-3 py-1 rounded-lg">
-              VOL: {data.flightNumber} • {data.flightClass}
+              {tx('VOL:')} {data.flightNumber} • {data.flightClass}
             </div>
           </div>
 
@@ -150,21 +152,21 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
               <span className="font-mono font-black text-lg text-amber-600">
                 {data.originCode} ➔ {data.destCode}
               </span>
-              <span className="text-[10px] text-stone-500 block">{data.destName}</span>
+              <span className="text-[10px] text-stone-500 block">{tx(data.destName)}</span>
             </div>
 
             <div>
-              <span className="text-[9px] text-stone-400 font-bold uppercase tracking-wider block">TOURISTE</span>
-              <span className="font-bold text-stone-800 block truncate mt-0.5">{data.passengerName}</span>
+              <span className="text-[9px] text-stone-400 font-bold uppercase tracking-wider block">{tx('TOURISTE')}</span>
+              <span className="font-bold text-stone-800 block truncate mt-0.5">{tx(data.passengerName)}</span>
             </div>
 
             <div>
-              <span className="text-[9px] text-stone-400 font-bold uppercase tracking-wider block">PORTE / SIÈGE</span>
+              <span className="text-[9px] text-stone-400 font-bold uppercase tracking-wider block">{tx('PORTE / SIÈGE')}</span>
               <span className="font-mono font-bold text-amber-600 block mt-0.5">{data.gate} • {data.seat}</span>
             </div>
 
             <div>
-              <span className="text-[9px] text-stone-400 font-bold uppercase tracking-wider block">CONVOCATION</span>
+              <span className="text-[9px] text-stone-400 font-bold uppercase tracking-wider block">{tx('CONVOCATION')}</span>
               <span className="font-mono font-bold text-emerald-600 block mt-0.5">
                 {currentDay.items[0]?.timeString || '09:00'}
               </span>
@@ -175,10 +177,10 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
             <div className="flex items-center justify-between border-b border-stone-200 pb-2">
               <span className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wide">
                 <CalendarIcon className="w-4 h-4" />
-                <span>Horaires & Planning Établi</span>
+                <span>{tx('Horaires & Planning Établi')}</span>
               </span>
               <span className="text-[11px] text-stone-400">
-                {currentDay.items.length} étapes prévues
+                {currentDay.items.length} {tx('étapes prévues')}
               </span>
             </div>
 
@@ -211,7 +213,7 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
                         </span>
                         {item.slotLabel && (
                           <span className="text-[10px] uppercase font-bold text-stone-400">
-                            {item.slotLabel}
+                            {tx(item.slotLabel)}
                           </span>
                         )}
                         {item.durationMinutes && (
@@ -222,17 +224,17 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
                       </div>
 
                       <h4 className={`font-bold text-sm mt-1 ${item.isCompleted ? 'line-through text-stone-400' : 'text-stone-900'}`}>
-                        {item.title}
+                        {tx(item.title)}
                       </h4>
 
                       <p className="text-xs text-stone-500 mt-0.5 flex items-center gap-1">
                         <MapPin className="w-3 h-3 text-amber-500" />
-                        {item.location}
+                        {tx(item.location)}
                       </p>
 
                       {item.accessHint && (
                         <div className="mt-2 text-[11px] text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">
-                          <strong>Accès :</strong> {item.accessHint}
+                          <strong>{tx('Accès :')}</strong> {tx(item.accessHint)}
                         </div>
                       )}
                     </div>
@@ -244,7 +246,7 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
 
           <div className="px-6 py-2.5 bg-stone-100 border-t border-stone-200 text-[10px] font-mono text-stone-400 flex justify-between">
             <span>OFFICIAL ITINERARY PASS • IATA FORMAT</span>
-            <span>JOUR {currentDay.dayNumber} / {data.days.length}</span>
+            <span>{tx('JOUR')} {currentDay.dayNumber} / {data.days.length}</span>
           </div>
         </div>
 
@@ -263,23 +265,23 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
             <div className="flex items-center justify-between pb-2 border-b border-stone-200 text-[10px] text-stone-400 font-mono">
               <span className="flex items-center gap-1">
                 <Scissors className="w-3 h-3 text-amber-500" />
-                SOUCHE DÉTACHABLE
+                {tx('SOUCHE DÉTACHABLE')}
               </span>
               <span className="text-amber-600 font-bold">{data.flightNumber}</span>
             </div>
 
             <div className="space-y-2 text-xs">
               <div>
-                <span className="text-[9px] text-stone-400 uppercase font-bold block">TOURISTE</span>
-                <span className="font-bold text-stone-900 block truncate">{data.passengerName}</span>
+                <span className="text-[9px] text-stone-400 uppercase font-bold block">{tx('TOURISTE')}</span>
+                <span className="font-bold text-stone-900 block truncate">{tx(data.passengerName)}</span>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <span className="text-[9px] text-stone-400 uppercase font-bold block">SIÈGE</span>
+                  <span className="text-[9px] text-stone-400 uppercase font-bold block">{tx('SIÈGE')}</span>
                   <span className="font-mono font-bold text-amber-600">{data.seat}</span>
                 </div>
                 <div>
-                  <span className="text-[9px] text-stone-400 uppercase font-bold block">PORTE</span>
+                  <span className="text-[9px] text-stone-400 uppercase font-bold block">{tx('PORTE')}</span>
                   <span className="font-mono font-bold text-stone-700">{data.gate}</span>
                 </div>
               </div>
@@ -287,11 +289,11 @@ export const FlightTicketCalendar: React.FC<{ initialData: FlightTicketData }> =
 
             <div className="bg-white p-2.5 rounded-xl border border-stone-200 space-y-1">
               <span className="text-[9px] font-bold text-stone-400 uppercase tracking-wider block">
-                PROGRAMME DU JOUR
+                {tx('PROGRAMME DU JOUR')}
               </span>
               {currentDay.items.map((item) => (
                 <div key={item.id} className="flex items-center justify-between text-[10px]">
-                  <span className="text-stone-600 truncate max-w-[120px]">{item.title}</span>
+                  <span className="text-stone-600 truncate max-w-[120px]">{tx(item.title)}</span>
                   <span className="font-mono text-amber-600 font-bold">{item.timeString}</span>
                 </div>
               ))}

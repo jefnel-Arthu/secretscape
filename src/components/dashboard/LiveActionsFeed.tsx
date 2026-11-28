@@ -1,6 +1,7 @@
 import React from 'react';
 import { Activity, MapPin, Clock, ChevronRight, Globe } from 'lucide-react';
 import type { UserAction, ActionSeverity, ActionCategory } from '../../types/dashboard';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface LiveActionsFeedProps {
   actions: UserAction[];
@@ -28,6 +29,7 @@ export const LiveActionsFeed: React.FC<LiveActionsFeedProps> = ({
   actions,
   onSelectAction,
 }) => {
+  const { tx } = useLanguage();
   return (
     <div className="flex flex-col bg-white rounded-xl border border-gray-200 overflow-hidden">
       {/* Header */}
@@ -35,14 +37,14 @@ export const LiveActionsFeed: React.FC<LiveActionsFeedProps> = ({
         <div className="flex items-center gap-2">
           <Activity size={16} className="text-emerald-500" />
           <h2 className="text-sm font-semibold text-gray-900">
-            Journal d'Activité en Direct
+            {tx("Journal d'Activité en Direct")}
           </h2>
           <span className="relative flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
           </span>
         </div>
-        <span className="text-xs text-gray-500">{actions.length} actions</span>
+        <span className="text-xs text-gray-500">{actions.length} {tx('actions')}</span>
       </div>
 
       {/* Scrollable list */}
@@ -62,21 +64,21 @@ export const LiveActionsFeed: React.FC<LiveActionsFeedProps> = ({
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm font-bold text-gray-900 truncate">
-                  {action.action}
+                  {tx(action.action)}
                 </span>
                 {action.roomName && (
                   <span className="text-xs text-gray-500 truncate">
-                    · {action.roomName}
+                    · {tx(action.roomName)}
                   </span>
                 )}
                 <span
                   className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${categoryBadge[action.category]}`}
                 >
-                  {action.category}
+                  {tx(action.category)}
                 </span>
               </div>
               <p className="text-xs text-gray-500 truncate mt-0.5">
-                {action.details}
+                {tx(action.details)}
               </p>
             </div>
 
@@ -88,7 +90,7 @@ export const LiveActionsFeed: React.FC<LiveActionsFeedProps> = ({
               </div>
               <div className="flex items-center gap-1 text-[11px] text-gray-500">
                 <span>{action.userLocation.flag}</span>
-                <span>{action.userLocation.city}</span>
+                <span>{tx(action.userLocation.city)}</span>
               </div>
             </div>
 

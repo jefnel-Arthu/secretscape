@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Users, Clock, ChevronRight, Circle, Eye, ArrowLeft, Zap, Heart, Mail, Map, Search, Calendar, ExternalLink, Compass, Brain, Plus, Minus } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface Session {
   sessionId: string;
@@ -63,6 +64,7 @@ function formatDate(ts: string): string {
 }
 
 export const SessionTimeline: React.FC<SessionTimelineProps> = ({ sessions, allActions }) => {
+  const { tx } = useLanguage();
   const [selectedSession, setSelectedSession] = useState<string | null>(null);
 
   const sessionActions = selectedSession
@@ -82,11 +84,11 @@ export const SessionTimeline: React.FC<SessionTimelineProps> = ({ sessions, allA
           </button>
           <div>
             <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-              Session {selectedSession.slice(0, 16)}...
+              {tx('Session')} {selectedSession.slice(0, 16)}...
               {session?.isActive && <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />}
             </h3>
             <p className="text-[10px] text-gray-500">
-              {session?.actionCount} actions · {formatDate(session?.firstSeen || '')} → {formatDate(session?.lastSeen || '')}
+              {session?.actionCount} {tx('actions')} · {formatDate(session?.firstSeen || '')} → {formatDate(session?.lastSeen || '')}
             </p>
           </div>
         </div>
@@ -116,13 +118,13 @@ export const SessionTimeline: React.FC<SessionTimelineProps> = ({ sessions, allA
                       {formatTime(action.timestamp)}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs text-gray-900 truncate">{action.detail}</p>
+                      <p className="text-xs text-gray-900 truncate">{tx(action.detail)}</p>
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className={`text-[9px] px-1.5 py-0.5 rounded-full ${meta.bg} ${meta.color} font-medium`}>
-                          {action.type}
+                          {tx(action.type)}
                         </span>
                         {action.spotId && (
-                          <span className="text-[9px] text-gray-400 truncate">{action.spotId}</span>
+                          <span className="text-[9px] text-gray-400 truncate">{tx(action.spotId)}</span>
                         )}
                       </div>
                     </div>
@@ -131,7 +133,7 @@ export const SessionTimeline: React.FC<SessionTimelineProps> = ({ sessions, allA
               );
             })}
             {sessionActions.length === 0 && (
-              <p className="text-xs text-gray-500 text-center py-8">Aucune action dans cette session.</p>
+              <p className="text-xs text-gray-500 text-center py-8">{tx('Aucune action dans cette session.')}</p>
             )}
           </div>
         </div>
@@ -145,13 +147,13 @@ export const SessionTimeline: React.FC<SessionTimelineProps> = ({ sessions, allA
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
           <Users className="w-4 h-4 text-blue-600" />
-          Sessions visiteurs ({sessions.length})
+          {tx('Sessions visiteurs')} ({sessions.length})
         </h3>
-        <span className="text-[10px] text-gray-500">Cliquez sur une session pour voir le détail</span>
+        <span className="text-[10px] text-gray-500">{tx('Cliquez sur une session pour voir le détail')}</span>
       </div>
 
       {sessions.length === 0 ? (
-        <p className="text-xs text-gray-500 text-center py-10">Aucune session enregistrée.</p>
+        <p className="text-xs text-gray-500 text-center py-10">{tx('Aucune session enregistrée.')}</p>
       ) : (
         <div className="space-y-2">
           {sessions.map(session => (
@@ -178,7 +180,7 @@ export const SessionTimeline: React.FC<SessionTimelineProps> = ({ sessions, allA
                 <div className="flex items-center gap-3">
                   <div className="text-right">
                     <p className="text-lg font-bold text-gray-900">{session.actionCount}</p>
-                    <p className="text-[9px] text-gray-500 uppercase">actions</p>
+                    <p className="text-[9px] text-gray-500 uppercase">{tx('actions')}</p>
                   </div>
                   <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-gray-600 transition-colors" />
                 </div>

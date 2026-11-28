@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { AGENDA_EVENTS } from '../data/agendaEvents';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const overlayStyle: React.CSSProperties = {
   background:
@@ -12,6 +13,7 @@ const AGENDA_BACKGROUND = '/images/vodun-days-2026.jpg';
 const AGENDA_BACKGROUND_WEBP = '/images/vodun-days-2026.webp';
 
 export const GalleryView: React.FC = () => {
+  const { tx } = useLanguage();
   const featured = AGENDA_EVENTS[0];
   const rest = AGENDA_EVENTS.slice(1);
 
@@ -46,17 +48,17 @@ export const GalleryView: React.FC = () => {
                 <i className="ag-fy" />
                 <i className="ag-fr" />
               </span>
-              Saison culturelle · Bénin
+              {tx('Saison culturelle · Bénin')}
             </p>
             <h2 className="ag-title font-extrabold">
               <span className="ag-line">
-                <span className="ag-w ag-w1">Quand</span>{' '}
-                <span className="ag-w ag-w2">le</span>{' '}
-                <span className="ag-w ag-green">Bénin</span>
+                <span className="ag-w ag-w1">{tx('Quand')}</span>{' '}
+                <span className="ag-w ag-w2">{tx('le')}</span>{' '}
+                <span className="ag-w ag-green">{tx('Bénin')}</span>
               </span>{' '}
               <span className="ag-line">
-                <span className="ag-w ag-yellow">célèbre</span>{' '}
-                <span className="ag-w ag-red">l&apos;instant</span>
+                <span className="ag-w ag-yellow">{tx('célèbre')}</span>{' '}
+                <span className="ag-w ag-red">{tx("l'instant")}</span>
               </span>
             </h2>
             <span className="ag-rule" aria-hidden="true">
@@ -74,8 +76,8 @@ export const GalleryView: React.FC = () => {
               fontWeight: 400,
             }}
           >
-            Fêtes traditionnelles, grands rendez-vous :<br className="hidden sm:block" />
-            la saison culturelle du Bénin ne s&apos;arrête jamais.
+            {tx('Fêtes traditionnelles, grands rendez-vous :')}<br className="hidden sm:block" />
+            {tx("la saison culturelle du Bénin ne s'arrête jamais.")}
           </p>
         </div>
 
@@ -97,7 +99,7 @@ export const GalleryView: React.FC = () => {
               >
                 <img
                   src={featured.image}
-                  alt={featured.title}
+                  alt={tx(featured.title)}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   loading="lazy"
                 />
@@ -108,7 +110,7 @@ export const GalleryView: React.FC = () => {
                       className="font-extrabold leading-none"
                       style={{ color: '#FFD600', fontSize: 'clamp(2.5rem, 4.5vw, 56px)' }}
                     >
-                      {featured.dayRange}
+                      {tx(featured.dayRange)}
                     </span>
                     <span
                       className="pb-1 uppercase"
@@ -119,7 +121,7 @@ export const GalleryView: React.FC = () => {
                         fontWeight: 500,
                       }}
                     >
-                      {featured.monthYear}
+                      {tx(featured.monthYear)}
                     </span>
                   </div>
                   <h3
@@ -130,7 +132,7 @@ export const GalleryView: React.FC = () => {
                       lineHeight: 1.02,
                     }}
                   >
-                    {featured.title}
+                    {tx(featured.title)}
                   </h3>
                 </div>
               </FeaturedTag>
@@ -148,7 +150,7 @@ export const GalleryView: React.FC = () => {
               >
                 <img
                   src={event.image}
-                  alt={event.title}
+                  alt={tx(event.title)}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   loading="lazy"
                 />
@@ -160,7 +162,7 @@ export const GalleryView: React.FC = () => {
                         className="font-extrabold leading-none"
                         style={{ color: '#FFD600', fontSize: 'clamp(1.8rem, 2.4vw, 34px)' }}
                       >
-                        {event.dayRange}
+                        {tx(event.dayRange)}
                       </span>
                     )}
                     <span
@@ -172,7 +174,7 @@ export const GalleryView: React.FC = () => {
                         fontWeight: 500,
                       }}
                     >
-                      {event.monthYear}
+                      {tx(event.monthYear)}
                     </span>
                   </div>
                   <h3
@@ -184,7 +186,7 @@ export const GalleryView: React.FC = () => {
                       fontWeight: 500,
                     }}
                   >
-                    {event.title}
+                    {tx(event.title)}
                   </h3>
                 </div>
               </CardTag>
@@ -198,7 +200,7 @@ export const GalleryView: React.FC = () => {
             onClick={(e) => e.preventDefault()}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-white/70 transition-colors hover:text-[#FFD600]"
           >
-            Voir tous les événements
+            {tx('Voir tous les événements')}
             <ChevronRight className="h-4 w-4" />
           </a>
         </div>

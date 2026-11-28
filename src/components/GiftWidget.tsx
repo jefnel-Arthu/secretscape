@@ -3,6 +3,7 @@ import { AGENDA_EVENTS } from '../data/agendaEvents';
 import { formatPeriodRange, getRevealEvents } from '../lib/agenda';
 import { EventRevealModal } from './EventRevealModal';
 import { FireworksOverlay } from './FireworksOverlay';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface GiftWidgetProps {
   onNavigateToAgenda: () => void;
@@ -199,6 +200,7 @@ export const GiftWidget: React.FC<GiftWidgetProps> = ({
   onOpen,
   hidden = false,
 }) => {
+  const { tx } = useLanguage();
   const [showFireworks, setShowFireworks] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const timers = useRef<number[]>([]);
@@ -211,7 +213,7 @@ export const GiftWidget: React.FC<GiftWidgetProps> = ({
 
   const now = useMemo(() => new Date(), []);
   const { events, isFallback } = useMemo(() => getRevealEvents(AGENDA_EVENTS, now), [now]);
-  const periodLabel = isFallback ? 'Les prochains rendez-vous à venir' : formatPeriodRange(now);
+  const periodLabel = tx(isFallback ? 'Les prochains rendez-vous à venir' : formatPeriodRange(now));
 
   if (hidden) return null;
 
@@ -241,7 +243,7 @@ export const GiftWidget: React.FC<GiftWidgetProps> = ({
           <button
             type="button"
             onClick={handleOpen}
-            aria-label="Découvrir les événements de la période"
+            aria-label={tx('Découvrir les événements de la période')}
             aria-haspopup="dialog"
             className="gift-button block cursor-pointer bg-transparent p-0 leading-none transition-transform duration-300 ease-out hover:rotate-[-2deg] hover:scale-[1.08] focus:outline-none active:scale-[1.02]"
           >
@@ -252,7 +254,7 @@ export const GiftWidget: React.FC<GiftWidgetProps> = ({
 
           {/* Infobulle */}
           <span className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 whitespace-nowrap rounded-xl bg-stone-900 px-3 py-2 text-xs font-medium text-white opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 sm:block">
-            Découvre les événements de la période
+            {tx('Découvre les événements de la période')}
           </span>
         </div>
       </div>

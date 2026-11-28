@@ -25,7 +25,7 @@ async function startServer() {
 
   // Health check
   app.get("/api/health", (_req, res) => {
-    res.json({ status: "ok", service: "SecretScape Tourism API" });
+    res.json({ status: "ok", service: "Cap Bénin Tourism API" });
   });
 
   // ─── Admin Data Storage ──────────────────────────────────────────────
@@ -646,7 +646,7 @@ Pour chaque jour, génère de 3 à 4 étapes réparties sur la journée (Matin 0
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`SecretScape Server running on http://localhost:${PORT}`);
+    console.log(`Cap Bénin Server running on http://localhost:${PORT}`);
   });
 }
 

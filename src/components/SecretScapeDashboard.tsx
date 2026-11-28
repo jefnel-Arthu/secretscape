@@ -9,6 +9,7 @@ import { MetricCards } from './dashboard/MetricCards';
 import { LiveActionsFeed } from './dashboard/LiveActionsFeed';
 import { ActionDetailModal } from './dashboard/ActionDetailModal';
 import { SessionTimeline } from './dashboard/SessionTimeline';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface LiveOpsData {
   pageViews: number;
@@ -146,13 +147,14 @@ const SEVERITY_DOT: Record<UserAction['severity'], string> = {
 };
 
 function EmptyState({ title, hint }: { title: string; hint?: string }) {
+  const { tx } = useLanguage();
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-12 flex flex-col items-center justify-center text-center">
       <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center mb-3">
         <Inbox className="w-6 h-6 text-gray-400" />
       </div>
-      <p className="text-sm font-semibold text-gray-700">{title}</p>
-      {hint && <p className="text-xs text-gray-500 mt-1">{hint}</p>}
+      <p className="text-sm font-semibold text-gray-700">{tx(title)}</p>
+      {hint && <p className="text-xs text-gray-500 mt-1">{tx(hint)}</p>}
     </div>
   );
 }
@@ -168,23 +170,24 @@ function OverviewTab({
   topSpots: LiveOpsData['topSpots'];
   onSelectAction: (a: UserAction) => void;
 }) {
+  const { tx } = useLanguage();
   const recent = actions.slice(0, 10);
   const maxViews = Math.max(1, ...topSpots.map(s => s.views));
 
   if (!recent.length && !topSpots.length) {
-    return <EmptyState title="Aucune activité pour le moment" hint="Les actions des visiteurs apparaîtront ici en temps réel." />;
+    return <EmptyState title={tx('Aucune activité pour le moment')} hint={tx('Les actions des visiteurs apparaîtront ici en temps réel.')} />;
   }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="lg:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
         <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Dernières actions</h3>
+          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{tx('Dernières actions')}</h3>
           <span className="text-xs font-medium text-gray-400">{recent.length}/10</span>
         </div>
         <div className="divide-y divide-gray-100">
           {recent.length === 0 && (
-            <p className="px-4 py-8 text-sm text-gray-400 text-center">Aucune action enregistrée.</p>
+            <p className="px-4 py-8 text-sm text-gray-400 text-center">{tx('Aucune action enregistrée.')}</p>
           )}
           {recent.map(a => (
             <button
@@ -194,10 +197,10 @@ function OverviewTab({
             >
               <span className={`w-2 h-2 rounded-full flex-shrink-0 ${SEVERITY_DOT[a.severity]}`} />
               <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 w-24 shrink-0 hidden sm:block">
-                {TYPE_LABELS[a.action] || a.category}
+                {tx(TYPE_LABELS[a.action] || a.category)}
               </span>
-              <span className="text-sm font-medium text-gray-900 truncate w-32 shrink-0">{a.userName}</span>
-              <span className="text-sm text-gray-600 truncate flex-1 hidden md:block">{a.details}</span>
+              <span className="text-sm font-medium text-gray-900 truncate w-32 shrink-0">{tx(a.userName)}</span>
+              <span className="text-sm text-gray-600 truncate flex-1 hidden md:block">{tx(a.details)}</span>
               <span className="text-xs text-gray-400 shrink-0 font-mono ml-auto">{a.timestamp}</span>
             </button>
           ))}
@@ -206,17 +209,17 @@ function OverviewTab({
 
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden self-start">
         <div className="px-4 py-3 border-b border-gray-200">
-          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Lieux les plus vus</h3>
+          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{tx('Lieux les plus vus')}</h3>
         </div>
         <div className="p-4 space-y-3">
-          {topSpots.length === 0 && <p className="text-sm text-gray-400 text-center py-4">Aucune vue enregistrée.</p>}
+          {topSpots.length === 0 && <p className="text-sm text-gray-400 text-center py-4">{tx('Aucune vue enregistrée.')}</p>}
           {topSpots.slice(0, 8).map((s, i) => (
             <div key={s.id}>
               <div className="flex items-center gap-2 mb-1">
                 <span className="w-5 h-5 rounded-md bg-gray-100 text-gray-600 text-[10px] font-bold flex items-center justify-center shrink-0">
                   {i + 1}
                 </span>
-                <span className="flex-1 truncate text-sm text-gray-800">{s.id}</span>
+                <span className="flex-1 truncate text-sm text-gray-800">{tx(s.id)}</span>
                 <span className="text-sm font-bold text-gray-900 shrink-0">{s.views.toLocaleString('fr-FR')}</span>
               </div>
               <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden ml-7">
@@ -244,19 +247,20 @@ function MessagesTab({
   onMarkRead: (id: string) => void;
   onDelete: (id: string) => void;
 }) {
+  const { tx } = useLanguage();
   const unread = messages.filter(m => !m.read).length;
 
   if (!messages.length) {
-    return <EmptyState title="Aucun message" hint="Les messages du formulaire de contact apparaîtront ici." />;
+    return <EmptyState title={tx('Aucun message')} hint={tx('Les messages du formulaire de contact apparaîtront ici.')} />;
   }
 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3 text-sm text-gray-600">
-        <span>{messages.length} message{messages.length > 1 ? 's' : ''}</span>
+        <span>{messages.length} {tx(messages.length > 1 ? 'messages' : 'message')}</span>
         {unread > 0 && (
           <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">
-            {unread} non lu{unread > 1 ? 's' : ''}
+            {unread} {tx(unread > 1 ? 'non lus' : 'non lu')}
           </span>
         )}
       </div>
@@ -276,22 +280,22 @@ function MessagesTab({
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className={`text-sm truncate ${m.read ? 'font-medium text-gray-800' : 'font-bold text-gray-900'}`}>
-                    {m.name}
+                    {tx(m.name)}
                   </span>
                   {!m.read && (
-                    <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" title="Non lu" />
+                    <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" title={tx('Non lu')} />
                   )}
                   <span className="text-xs text-gray-400">
                     {new Date(m.date).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
                 <div className="flex items-center gap-3 mt-1 flex-wrap text-xs text-gray-500">
-                  <span className="truncate">{m.email}</span>
+                  <span className="truncate">{tx(m.email)}</span>
                   {m.phone && (
-                    <span className="flex items-center gap-1"><Phone className="w-3 h-3" />{m.phone}</span>
+                    <span className="flex items-center gap-1"><Phone className="w-3 h-3" />{tx(m.phone)}</span>
                   )}
                   {m.city && (
-                    <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{m.city}</span>
+                    <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{tx(m.city)}</span>
                   )}
                 </div>
               </div>
@@ -300,14 +304,14 @@ function MessagesTab({
               <button
                 onClick={() => onMarkRead(m.id)}
                 disabled={m.read}
-                title={m.read ? 'Déjà lu' : 'Marquer comme lu'}
+                title={m.read ? tx('Déjà lu') : tx('Marquer comme lu')}
                 className="p-2 rounded-lg text-emerald-600 hover:bg-emerald-50 transition-colors disabled:opacity-25 disabled:hover:bg-transparent"
               >
                 <Check className="w-4 h-4" />
               </button>
               <button
-                onClick={() => { if (window.confirm('Supprimer définitivement ce message ?')) onDelete(m.id); }}
-                title="Supprimer"
+                onClick={() => { if (window.confirm(tx('Supprimer définitivement ce message ?'))) onDelete(m.id); }}
+                title={tx('Supprimer')}
                 className="p-2 rounded-lg text-red-500 hover:bg-red-50 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
@@ -315,8 +319,8 @@ function MessagesTab({
             </div>
           </div>
           <div className="mt-3 pl-12">
-            <p className={`text-sm ${m.read ? 'text-gray-700' : 'font-semibold text-gray-900'}`}>{m.subject}</p>
-            <p className="text-sm text-gray-600 mt-1 whitespace-pre-wrap break-words">{m.message}</p>
+            <p className={`text-sm ${m.read ? 'text-gray-700' : 'font-semibold text-gray-900'}`}>{tx(m.subject)}</p>
+            <p className="text-sm text-gray-600 mt-1 whitespace-pre-wrap break-words">{tx(m.message)}</p>
           </div>
         </div>
       ))}
@@ -327,6 +331,7 @@ function MessagesTab({
 // ── Statistiques ────────────────────────────────────────────────
 
 function StatsTab({ liveOps }: { liveOps: LiveOpsData }) {
+  const { tx } = useLanguage();
   const favAdds = liveOps.recentActions.filter(a => a.type === 'favorite_add').length;
   const favRemoves = liveOps.recentActions.filter(a => a.type === 'favorite_remove').length;
   const favNet = favAdds - favRemoves;
@@ -341,19 +346,19 @@ function StatsTab({ liveOps }: { liveOps: LiveOpsData }) {
   return (
     <div className="space-y-6">
       {!sortedSpots.length && !liveOps.pageViews && !liveOps.totalSpotViews && (
-        <EmptyState title="Pas encore de statistiques" hint="Les données se constitueront au fil des visites." />
+        <EmptyState title={tx('Pas encore de statistiques')} hint={tx('Les données se constitueront au fil des visites.')} />
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
           <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-            Pages vues vs Vues de lieux
+            {tx('Pages vues vs Vues de lieux')}
           </h3>
           <div className="space-y-4">
             <div>
               <div className="flex items-center justify-between text-sm mb-1.5">
                 <span className="flex items-center gap-1.5 text-gray-600">
-                  <Eye className="w-4 h-4 text-blue-500" /> Pages vues
+                  <Eye className="w-4 h-4 text-blue-500" /> {tx('Pages vues')}
                 </span>
                 <span className="font-bold text-gray-900">{liveOps.pageViews.toLocaleString('fr-FR')}</span>
               </div>
@@ -364,7 +369,7 @@ function StatsTab({ liveOps }: { liveOps: LiveOpsData }) {
             <div>
               <div className="flex items-center justify-between text-sm mb-1.5">
                 <span className="flex items-center gap-1.5 text-gray-600">
-                  <Compass className="w-4 h-4 text-emerald-500" /> Vues de lieux
+                  <Compass className="w-4 h-4 text-emerald-500" /> {tx('Vues de lieux')}
                 </span>
                 <span className="font-bold text-gray-900">{liveOps.totalSpotViews.toLocaleString('fr-FR')}</span>
               </div>
@@ -374,34 +379,34 @@ function StatsTab({ liveOps }: { liveOps: LiveOpsData }) {
             </div>
           </div>
           <p className="text-xs text-gray-400 mt-4">
-            Répartition : {pvPct}% navigation générale · {svPct}% consultation de lieux
+            {tx('Répartition :')} {pvPct}% {tx('navigation générale')} · {svPct}% {tx('consultation de lieux')}
           </p>
         </div>
 
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Favoris</h3>
+          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">{tx('Favoris')}</h3>
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-gray-50 rounded-lg p-3">
               <Heart className="w-4 h-4 text-rose-500 mb-1.5" />
               <p className="text-xl font-bold text-gray-900">{liveOps.totalFavorites.toLocaleString('fr-FR')}</p>
-              <p className="text-xs text-gray-500">Total favoris actifs</p>
+              <p className="text-xs text-gray-500">{tx('Total favoris actifs')}</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-3">
               <Plus className="w-4 h-4 text-emerald-500 mb-1.5" />
               <p className="text-xl font-bold text-gray-900">{favAdds}</p>
-              <p className="text-xs text-gray-500">Ajouts récents</p>
+              <p className="text-xs text-gray-500">{tx('Ajouts récents')}</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-3">
               <Minus className="w-4 h-4 text-gray-500 mb-1.5" />
               <p className="text-xl font-bold text-gray-900">{favRemoves}</p>
-              <p className="text-xs text-gray-500">Retraits récents</p>
+              <p className="text-xs text-gray-500">{tx('Retraits récents')}</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-3">
               <TrendingUp className={`w-4 h-4 mb-1.5 ${favNet >= 0 ? 'text-amber-500' : 'text-red-500'}`} />
               <p className={`text-xl font-bold ${favNet >= 0 ? 'text-gray-900' : 'text-red-600'}`}>
                 {favNet >= 0 ? '+' : ''}{favNet}
               </p>
-              <p className="text-xs text-gray-500">Solde fenêtre récente</p>
+              <p className="text-xs text-gray-500">{tx('Solde fenêtre récente')}</p>
             </div>
           </div>
         </div>
@@ -410,7 +415,7 @@ function StatsTab({ liveOps }: { liveOps: LiveOpsData }) {
       {sortedSpots.length > 0 && (
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
           <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-            Lieux les plus consultés
+            {tx('Lieux les plus consultés')}
           </h3>
           <div className="space-y-3">
             {sortedSpots.map(s => {
@@ -419,7 +424,7 @@ function StatsTab({ liveOps }: { liveOps: LiveOpsData }) {
                 <div key={s.id}>
                   <div className="flex items-center justify-between text-xs mb-1">
                     <span className="font-medium text-gray-700 truncate max-w-[70%]">{s.id}</span>
-                    <span className="font-bold text-gray-900 shrink-0">{s.views.toLocaleString('fr-FR')} vues</span>
+                    <span className="font-bold text-gray-900 shrink-0">{s.views.toLocaleString('fr-FR')} {tx('vues')}</span>
                   </div>
                   <div className="h-5 bg-gray-100 rounded-md overflow-hidden">
                     <div
@@ -437,7 +442,7 @@ function StatsTab({ liveOps }: { liveOps: LiveOpsData }) {
       )}
 
       <p className="text-xs text-gray-400">
-        Uptime serveur : {formatUptime(liveOps.uptime)} · Heure serveur :{' '}
+        {tx('Uptime serveur :')} {formatUptime(liveOps.uptime)} · {tx('Heure serveur :')}{' '}
         {new Date(liveOps.serverTime).toLocaleTimeString('fr-FR')}
       </p>
     </div>
@@ -447,6 +452,7 @@ function StatsTab({ liveOps }: { liveOps: LiveOpsData }) {
 // ── Composant principal ─────────────────────────────────────────
 
 export default function SecretScapeDashboard() {
+  const { tx } = useLanguage();
   const [actions, setActions] = useState<UserAction[]>([]);
   const [selectedAction, setSelectedAction] = useState<UserAction | null>(null);
   const [activeMainTab, setActiveMainTab] = useState<MainTab>('overview');
@@ -466,9 +472,9 @@ export default function SecretScapeDashboard() {
       const res = await fetch('/api/admin/liveops', { headers: getAuthHeaders() });
       if (res.status === 401) {
         clearExpiredSession();
-        throw new Error('Session expirée — reconnectez-vous à l’espace admin');
+        throw new Error(tx('Session expirée — reconnectez-vous à l’espace admin'));
       }
-      if (!res.ok) throw new Error(`Erreur ${res.status}`);
+      if (!res.ok) throw new Error(`${tx('Erreur')} ${res.status}`);
       const data: LiveOpsData = await res.json();
       setLiveOps(data);
 
@@ -480,7 +486,7 @@ export default function SecretScapeDashboard() {
         )
       );
     } catch (err) {
-      setLiveOpsError(err instanceof Error ? err.message : 'Erreur inconnue');
+      setLiveOpsError(err instanceof Error ? err.message : tx('Erreur inconnue'));
     } finally {
       setLiveOpsLoading(false);
     }
@@ -535,11 +541,11 @@ export default function SecretScapeDashboard() {
   }, [fetchLiveData]);
 
   const mainTabs: { key: MainTab; label: string; icon: React.ReactNode; badge?: number }[] = [
-    { key: 'overview', label: 'Vue d\'ensemble', icon: <LayoutDashboard className="w-4 h-4" /> },
-    { key: 'visitors', label: 'Visiteurs', icon: <Users className="w-4 h-4" /> },
-    { key: 'actions', label: 'Actions', icon: <Zap className="w-4 h-4" /> },
-    { key: 'messages', label: 'Messages', icon: <Mail className="w-4 h-4" />, badge: liveOps?.unreadMessages || 0 },
-    { key: 'stats', label: 'Statistiques', icon: <BarChart3 className="w-4 h-4" /> },
+    { key: 'overview', label: tx('Vue d\'ensemble'), icon: <LayoutDashboard className="w-4 h-4" /> },
+    { key: 'visitors', label: tx('Visiteurs'), icon: <Users className="w-4 h-4" /> },
+    { key: 'actions', label: tx('Actions'), icon: <Zap className="w-4 h-4" /> },
+    { key: 'messages', label: tx('Messages'), icon: <Mail className="w-4 h-4" />, badge: liveOps?.unreadMessages || 0 },
+    { key: 'stats', label: tx('Statistiques'), icon: <BarChart3 className="w-4 h-4" /> },
   ];
 
   const activeVisitors = liveOps?.activeVisitors ?? 0;
@@ -554,12 +560,12 @@ export default function SecretScapeDashboard() {
               <Activity className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-gray-900 leading-tight">Tourisme Bénin — Console Live Ops</h1>
+              <h1 className="text-lg font-bold text-gray-900 leading-tight">{tx('Tourisme Bénin — Console Live Ops')}</h1>
               <p className="text-xs text-gray-500 flex items-center gap-1.5 mt-0.5">
                 <Clock className="w-3 h-3" />
                 <span className="font-mono font-semibold text-gray-700">{currentTime}</span>
                 <span className="text-gray-300">·</span>
-                Actualisation auto · {POLL_INTERVAL_MS / 1000}s
+                {tx('Actualisation auto ·')} {POLL_INTERVAL_MS / 1000}s
               </p>
             </div>
           </div>
@@ -582,7 +588,7 @@ export default function SecretScapeDashboard() {
                   }`}
                 />
               </span>
-              {activeVisitors} visiteur{activeVisitors !== 1 ? 's' : ''} actif{activeVisitors !== 1 ? 's' : ''}
+              {activeVisitors} {tx(activeVisitors !== 1 ? 'visiteurs' : 'visiteur')} {tx(activeVisitors !== 1 ? 'actifs' : 'actif')}
             </div>
 
             <button
@@ -591,7 +597,7 @@ export default function SecretScapeDashboard() {
               className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-900 text-white text-sm font-semibold hover:bg-gray-700 transition-colors disabled:opacity-60"
             >
               <RefreshCw className={`w-4 h-4 ${liveOpsLoading ? 'animate-spin' : ''}`} />
-              Actualiser
+              {tx('Actualiser')}
             </button>
           </div>
         </div>
@@ -641,12 +647,12 @@ export default function SecretScapeDashboard() {
         {liveOpsError && (
           <div className="mb-4 flex items-center gap-3 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3">
             <AlertTriangle className="w-5 h-5 shrink-0" />
-            <p className="text-sm flex-1">Impossible de charger les données : {liveOpsError}</p>
+            <p className="text-sm flex-1">{tx('Impossible de charger les données :')} {tx(liveOpsError)}</p>
             <button
               onClick={fetchLiveData}
               className="text-sm font-semibold underline hover:no-underline shrink-0"
             >
-              Réessayer
+              {tx('Réessayer')}
             </button>
           </div>
         )}
@@ -654,7 +660,7 @@ export default function SecretScapeDashboard() {
         {liveOpsLoading && !liveOps && !liveOpsError ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3">
             <RefreshCw className="w-8 h-8 animate-spin text-amber-500" />
-            <p className="text-sm text-gray-500">Connexion au flux temps réel…</p>
+            <p className="text-sm text-gray-500">{tx('Connexion au flux temps réel…')}</p>
           </div>
         ) : (
           <>
@@ -670,7 +676,7 @@ export default function SecretScapeDashboard() {
               liveOps ? (
                 <SessionTimeline sessions={liveOps.sessions || []} allActions={liveOps.recentActions || []} />
               ) : (
-                <EmptyState title="Aucune session" hint="Les sessions visiteurs apparaîtront ici." />
+                <EmptyState title={tx('Aucune session')} hint={tx('Les sessions visiteurs apparaîtront ici.')} />
               )
             )}
 
@@ -678,7 +684,7 @@ export default function SecretScapeDashboard() {
               actions.length > 0 ? (
                 <LiveActionsFeed actions={actions} onSelectAction={setSelectedAction} />
               ) : (
-                <EmptyState title="Aucune action enregistrée" hint="Le flux se remplira dès la première interaction." />
+                <EmptyState title={tx('Aucune action enregistrée')} hint={tx('Le flux se remplira dès la première interaction.')} />
               )
             )}
 
@@ -692,7 +698,7 @@ export default function SecretScapeDashboard() {
 
             {activeMainTab === 'stats' && (
               liveOps ? <StatsTab liveOps={liveOps} /> : (
-                <EmptyState title="Statistiques indisponibles" hint="Vérifiez la connexion au serveur." />
+                <EmptyState title={tx('Statistiques indisponibles')} hint={tx('Vérifiez la connexion au serveur.')} />
               )
             )}
           </>

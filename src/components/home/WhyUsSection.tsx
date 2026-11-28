@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ENGAGEMENTS } from '../../data/editorial';
 import { AGENCY_PHONE_HREF, AGENCY_CONTACT } from '../../data/contact';
+import { useLanguage } from '../../i18n/LanguageContext';
 import { SectionHeading } from './SectionHeading';
 
 interface WhyUsSectionProps {
@@ -9,21 +10,23 @@ interface WhyUsSectionProps {
 }
 
 export const WhyUsSection: React.FC<WhyUsSectionProps> = ({ onNavigate }) => {
+  const { tx } = useLanguage();
+
   return (
     <section className="bg-[#11382E] py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="Pourquoi nous"
+              eyebrow={tx('Pourquoi nous')}
               title={
                 <>
-                  Des promesses
+                  {tx('Des promesses')}
                   <br />
-                  <span className="italic text-[#D9A441]">tenues.</span>
+                  <span className="italic text-[#D9A441]">{tx('tenues.')}</span>
                 </>
               }
-              description="SecretScape est né au Bénin, avec des guides qui y vivent. Quatre engagements simples, vérifiables à chaque étape de votre voyage."
+              description={tx('Cap Bénin est né au Bénin, avec des guides qui y vivent. Quatre engagements simples, vérifiables à chaque étape de votre voyage.')}
               tone="dark"
             />
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -31,7 +34,7 @@ export const WhyUsSection: React.FC<WhyUsSectionProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('contact')}
                 className="group bg-[#D9A441] hover:bg-[#c89433] text-stone-950 font-semibold text-sm py-4 px-7 rounded-full inline-flex items-center gap-2.5 transition-all"
               >
-                Parlons de votre voyage
+                {tx('Parlons de votre voyage')}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
               <a
@@ -47,8 +50,8 @@ export const WhyUsSection: React.FC<WhyUsSectionProps> = ({ onNavigate }) => {
             {ENGAGEMENTS.map((engagement) => (
               <div key={engagement.number} className="border-t border-white/15 pt-5 space-y-3">
                 <span className="block font-serif text-3xl text-[#D9A441] leading-none">{engagement.number}</span>
-                <h3 className="text-base font-semibold text-white leading-snug">{engagement.title}</h3>
-                <p className="text-[13px] leading-relaxed text-white/60">{engagement.description}</p>
+                <h3 className="text-base font-semibold text-white leading-snug">{tx(engagement.title)}</h3>
+                <p className="text-[13px] leading-relaxed text-white/60">{tx(engagement.description)}</p>
               </div>
             ))}
           </div>

@@ -1,8 +1,11 @@
 import React from 'react';
 import { INITIAL_HIDDEN_SPOTS } from '../data/hiddenSpots';
+import { useLanguage } from '../i18n/LanguageContext';
 import { OptimizedImage } from './OptimizedImage';
 import { SignatureExperiences } from './home/SignatureExperiences';
 import { DestinationsSignature } from './home/DestinationsSignature';
+import { HeroBackground } from './home/HeroBackground';
+import { PhotoStripSection } from './home/PhotoStripSection';
 import { CircuitsSection } from './home/CircuitsSection';
 import { ExcursionsSection } from './home/ExcursionsSection';
 import { PressSection } from './home/PressSection';
@@ -11,7 +14,6 @@ import {
   Compass,
   ArrowRight,
   Star,
-  Play,
   Leaf,
   Users,
   Crown,
@@ -34,13 +36,6 @@ interface HomePageProps {
 
 // Grande Mosquée de Porto-Novo — photo GBETONGNINOUGBO Joseph Hervé Ahissou, CC BY-SA 4.0
 const PORTO_NOVO_IMAGE = '/images/localized/porto-novo-mosquee.jpg';
-
-/**
- * Plan drone de la plage Amazone à Cotonou, tourné par mataki klimtetou.
- * Vidéo libre Pexels (https://www.pexels.com/video/plage-amazone-17634881/).
- */
-const HERO_VIDEO = '/videos/plage-amazone-cotonou.mp4';
-const HERO_VIDEO_POSTER = '/videos/plage-amazone-cotonou-poster.jpg';
 
 const CATEGORY_CARDS = [
   {
@@ -91,7 +86,7 @@ const TESTIMONIALS = [
   {
     name: 'Kofi A.',
     from: 'Abuja, Nigeria',
-    text: "The secret spots were unbelievable. From Ganvié to the Pendjari, every day was a new adventure. Highly recommended!",
+    text: 'Les lieux secrets étaient incroyables. De Ganvié à la Pendjari, chaque journée était une nouvelle aventure. Je recommande vivement !',
     rating: 5,
   },
   {
@@ -126,25 +121,12 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigateToCity,
   onOpenSpot,
 }) => {
+  const { tx } = useLanguage();
   const [heroReady, setHeroReady] = React.useState(false);
-  const heroVideoRef = React.useRef<HTMLVideoElement>(null);
 
   React.useEffect(() => {
     const t = setTimeout(() => setHeroReady(true), 100);
     return () => clearTimeout(t);
-  }, []);
-
-  // La vidéo reste immobile pour les visiteurs qui préfèrent réduire les animations.
-  React.useEffect(() => {
-    const video = heroVideoRef.current;
-    if (!video) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.pause();
-    } else {
-      void video.play().catch(() => {
-        // Lecture automatique refusée par le navigateur : le poster reste affiché.
-      });
-    }
   }, []);
 
   /** Nombre de lieux référencés par ville, pour les cartes de destination. */
@@ -160,45 +142,28 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div className="min-h-screen">
 
       {/* ═══════════════════════════════════════════════ HERO ═══ */}
-      <section className="relative h-[100vh] min-h-[700px] flex items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <video
-            ref={heroVideoRef}
-            className="h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={HERO_VIDEO_POSTER}
-            aria-hidden="true"
-            tabIndex={-1}
-          >
-            <source src={HERO_VIDEO} type="video/mp4" />
-          </video>
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b2b]/70 via-[#0b1b2b]/45 to-[#0b1b2b]/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b2b]/80 via-transparent to-transparent" />
+      <section className="relative h-[100vh] min-h-[700px] flex items-center overflow-hidden bg-[#0b1b2b]">
+        <HeroBackground />
+        {/* Voile léger : sombre derrière le texte à gauche, quasi transparent à droite
+            pour laisser la vidéo et la plage apparentes. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b2b]/60 via-[#0b1b2b]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b2b]/45 via-transparent to-transparent" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-8">
-            <div className={`transition-all duration-1000 delay-300 ${heroReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              <span className="text-[#D9A441] text-xs sm:text-sm tracking-[0.4em] uppercase font-medium">TERRE D'ÉMOTIONS ET DE RENCONTRES</span>
-            </div>
-
             <div className={`transition-all duration-1000 delay-500 ${heroReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-              <h1 className="font-serif text-5xl sm:text-7xl lg:text-[90px] xl:text-[100px] leading-[0.9] tracking-tight">
-                <span className="block text-white">Le Bénin,</span>
-                <span className="block text-[#D9A441] italic">autrement.</span>
+              <h1 className="font-serif text-5xl sm:text-7xl lg:text-[90px] xl:text-[100px] leading-[0.9] tracking-tight drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)]">
+                <span className="block text-white">{tx('Le Bénin,')}</span>
+                <span className="block text-[#D9A441] italic">{tx('autrement.')}</span>
               </h1>
             </div>
 
             <p className={`text-white/80 text-base sm:text-lg leading-relaxed max-w-xl transition-all duration-1000 delay-700 ${heroReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              Les lieux secrets du Bénin, racontés par ceux qui y vivent.
+              {tx('Les lieux secrets du Bénin, racontés par ceux qui y vivent.')}
               <br className="hidden sm:block" />
-              Des palais d'Abomey aux mangroves du Mono, on vous emmène
+              {tx("Des palais d'Abomey aux mangroves du Mono, on vous emmène")}
               <br className="hidden sm:block" />
-              là où les guides ne s'arrêtent pas.
+              {tx("là où les guides ne s'arrêtent pas.")}
             </p>
 
             <div className={`flex flex-wrap items-center gap-4 pt-4 transition-all duration-1000 delay-[900ms] ${heroReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
@@ -206,7 +171,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onNavigate('calendar')}
                 className="group bg-[#D9A441] hover:bg-[#c89433] text-stone-950 font-semibold text-sm py-4 px-8 rounded-full flex items-center gap-3 transition-all hover:gap-4"
               >
-                Concevoir mon voyage
+                {tx('Concevoir mon voyage')}
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
@@ -214,9 +179,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="group flex items-center gap-3 text-white font-medium text-sm py-4 px-6 rounded-full hover:bg-white/5 transition-all"
               >
                 <span className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center group-hover:border-white/70 transition-all">
-                  <Play className="w-4 h-4 fill-white ml-0.5" />
+                  <Compass className="w-4 h-4" />
                 </span>
-                Explorer les lieux
+                {tx('Explorer les lieux')}
               </button>
             </div>
           </div>
@@ -228,12 +193,12 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
         <a
-          href="https://www.pexels.com/video/plage-amazone-17634881/"
+          href="https://youtu.be/wP5NJArnGKo"
           target="_blank"
           rel="noopener noreferrer"
           className="absolute bottom-4 right-4 z-10 hidden text-[9px] text-white/45 transition-colors hover:text-white/80 sm:block"
         >
-          Vidéo drone : Plage Amazone, Cotonou · mataki klimtetou / Pexels
+          {tx('Vidéo de fond : ZONE5 Plage de Cotonou · NR STUDIO Lab')}
         </a>
       </section>
 
@@ -243,31 +208,28 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="relative">
               <div className="relative overflow-hidden rounded-3xl h-[420px] sm:h-[560px]">
-                <OptimizedImage src="/images/localized/ambiance-beninoise-1f72ae.jpg" alt="Ambiance béninoise" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <OptimizedImage src="/images/localized/ambiance-beninoise-1f72ae.jpg" alt={tx('Ambiance béninoise')} loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
               <div className="absolute -bottom-6 -right-4 sm:right-6 rounded-2xl bg-white shadow-xl shadow-stone-900/10 px-6 py-4 max-w-[220px]">
                 <span className="block font-serif text-3xl text-[#11382E] leading-none">40</span>
                 <span className="mt-1 block text-[11px] leading-snug text-stone-500">
-                  villes et villages couverts par nos carnets de terrain
+                  {tx('villes et villages couverts par nos carnets de terrain')}
                 </span>
               </div>
             </div>
             <div className="space-y-6">
               <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight">
-                <span className="block text-[#11382E]">Un petit pays,</span>
-                <span className="block text-[#D9A441] italic">de grandes histoires.</span>
+                <span className="block text-[#11382E]">{tx('Un petit pays,')}</span>
+                <span className="block text-[#D9A441] italic">{tx('de grandes histoires.')}</span>
               </h2>
               <p className="text-stone-700 text-base sm:text-lg leading-relaxed">
-                Du tumulte coloré de Cotonou aux silences de la Pendjari, le Bénin ne se visite pas :
-                il se vit. Entre héritages royaux, spiritualité vivante et hospitalité sans détour,
-                chaque rencontre laisse une empreinte.
+                {tx('Du tumulte coloré de Cotonou aux silences de la Pendjari, le Bénin ne se visite pas : il se vit. Entre héritages royaux, spiritualité vivante et hospitalité sans détour, chaque rencontre laisse une empreinte.')}
               </p>
               <p className="text-stone-600 text-sm leading-relaxed">
-                Nous ne recopions pas de listes : chaque adresse est visitée, datée et corrigée par
-                des habitants. C'est ce qui nous permet de vous envoyer ailleurs, vraiment.
+                {tx("Nous ne recopions pas de listes : chaque adresse est visitée, datée et corrigée par des habitants. C'est ce qui nous permet de vous envoyer ailleurs, vraiment.")}
               </p>
               <button onClick={() => onNavigate('services')} className="group flex items-center gap-2 text-[#11382E] font-medium hover:text-[#D9A441] transition-colors">
-                Notre façon de voyager
+                {tx('Notre façon de voyager')}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
@@ -285,12 +247,15 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ═══════════════════════════════════════════════ DESTINATIONS ═══ */}
       <DestinationsSignature countsByCity={countsByCity} onExploreCity={onNavigateToCity} />
 
+      {/* ═══════════════════════════════════════════════ BANDE PHOTO ═══ */}
+      <PhotoStripSection />
+
       {/* ═══════════════════════════════════════════════ CATÉGORIES ═══ */}
       <section className="bg-white py-16 sm:py-20 border-y border-stone-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#11382E]">Explorer par envie</h2>
-            <p className="text-sm text-stone-500">296 lieux référencés, du maquis de quartier au lodge en brousse.</p>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#11382E]">{tx('Explorer par envie')}</h2>
+            <p className="text-sm text-stone-500">{tx('296 lieux référencés, du maquis de quartier au lodge en brousse.')}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             {CATEGORY_CARDS.map((category) => (
@@ -301,15 +266,15 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 <OptimizedImage
                   src={category.image}
-                  alt={category.name}
+                  alt={tx(category.name)}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-3.5">
-                  <h3 className="text-[13px] font-semibold leading-tight text-white">{category.name}</h3>
-                  <p className="mt-1 text-[10px] leading-snug text-white/60 line-clamp-2">{category.desc}</p>
+                  <h3 className="text-[13px] font-semibold leading-tight text-white">{tx(category.name)}</h3>
+                  <p className="mt-1 text-[10px] leading-snug text-white/60 line-clamp-2">{tx(category.desc)}</p>
                 </div>
               </button>
             ))}
@@ -333,46 +298,46 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="order-2 lg:order-1 space-y-8">
               <div className="space-y-4">
                 <span className="block text-[11px] font-semibold tracking-[0.35em] uppercase text-[#B07A1E]">
-                  Sur le terrain
+                  {tx('Sur le terrain')}
                 </span>
                 <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight">
-                  <span className="block text-[#11382E]">Plus qu'un voyage,</span>
-                  <span className="block text-[#D9A441] italic">une rencontre.</span>
+                  <span className="block text-[#11382E]">{tx("Plus qu'un voyage,")}</span>
+                  <span className="block text-[#D9A441] italic">{tx('une rencontre.')}</span>
                 </h2>
               </div>
               <p className="text-stone-700 text-base sm:text-lg leading-relaxed max-w-xl">
-                Nous imaginons des aventures qui ont du sens, loin des itinéraires tout tracés et au plus proche de l'âme béninoise. Le Bénin se découvre par les échanges, les sourires et le partage.
+                {tx("Nous imaginons des aventures qui ont du sens, loin des itinéraires tout tracés et au plus proche de l'âme béninoise. Le Bénin se découvre par les échanges, les sourires et le partage.")}
               </p>
               <div className="grid sm:grid-cols-3 gap-8 pt-4">
                 <div className="space-y-3">
                   <div className="w-12 h-12 rounded-full bg-[#11382E]/5 flex items-center justify-center">
                     <Crown className="w-5 h-5 text-[#11382E]" />
                   </div>
-                  <h3 className="font-semibold text-[#11382E]">Culture & Histoire</h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">Palais royaux, Route des Esclaves, traditions vivantes.</p>
+                  <h3 className="font-semibold text-[#11382E]">{tx('Culture & Histoire')}</h3>
+                  <p className="text-sm text-stone-600 leading-relaxed">{tx('Palais royaux, Route des Esclaves, traditions vivantes.')}</p>
                 </div>
                 <div className="space-y-3">
                   <div className="w-12 h-12 rounded-full bg-[#11382E]/5 flex items-center justify-center">
                     <Leaf className="w-5 h-5 text-[#11382E]" />
                   </div>
-                  <h3 className="font-semibold text-[#11382E]">Nature sauvage</h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">Safari, mangroves, parcs naturels, paysages protégés.</p>
+                  <h3 className="font-semibold text-[#11382E]">{tx('Nature sauvage')}</h3>
+                  <p className="text-sm text-stone-600 leading-relaxed">{tx('Safari, mangroves, parcs naturels, paysages protégés.')}</p>
                 </div>
                 <div className="space-y-3">
                   <div className="w-12 h-12 rounded-full bg-[#11382E]/5 flex items-center justify-center">
                     <Users className="w-5 h-5 text-[#11382E]" />
                   </div>
-                  <h3 className="font-semibold text-[#11382E]">Rencontres locales</h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">Des expériences guidées par celles et ceux qui vivent ici.</p>
+                  <h3 className="font-semibold text-[#11382E]">{tx('Rencontres locales')}</h3>
+                  <p className="text-sm text-stone-600 leading-relaxed">{tx('Des expériences guidées par celles et ceux qui vivent ici.')}</p>
                 </div>
               </div>
               <button onClick={() => onNavigate('map')} className="bg-[#11382E] hover:bg-[#0e2d25] text-white font-medium text-sm py-4 px-8 rounded-full transition-all">
-                Découvrir nos expériences
+                {tx('Découvrir nos expériences')}
               </button>
             </div>
             <div className="order-1 lg:order-2 relative">
               <div className="relative overflow-hidden rounded-3xl h-[460px] sm:h-[620px]">
-                <OptimizedImage src="/images/localized/ambiance-et-rencontres-au-benin-8597ad.jpg" alt="Ambiance et rencontres au Bénin" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <OptimizedImage src="/images/localized/ambiance-et-rencontres-au-benin-8597ad.jpg" alt={tx('Ambiance et rencontres au Bénin')} loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
             </div>
           </div>
@@ -389,9 +354,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16 space-y-3">
-            <span className="text-xs font-bold text-amber-400 tracking-[3px] uppercase">Comment ça marche</span>
+            <span className="text-xs font-bold text-amber-400 tracking-[3px] uppercase">{tx('Comment ça marche')}</span>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-white">
-              Votre voyage en 3 étapes
+              {tx('Votre voyage en 3 étapes')}
             </h2>
           </div>
 
@@ -427,8 +392,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {idx + 1}
                   </div>
                 </div>
-                <h3 className="font-serif font-medium text-xl text-white">{title}</h3>
-                <p className="text-stone-400 text-sm leading-relaxed max-w-xs mx-auto">{desc}</p>
+                <h3 className="font-serif font-medium text-xl text-white">{tx(title)}</h3>
+                <p className="text-stone-400 text-sm leading-relaxed max-w-xs mx-auto">{tx(desc)}</p>
               </div>
             ))}
           </div>
@@ -439,9 +404,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="py-24 bg-stone-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14 space-y-3">
-            <span className="text-xs tracking-[0.4em] uppercase text-[#D9A441]">Témoignages</span>
+            <span className="text-xs tracking-[0.4em] uppercase text-[#D9A441]">{tx('Témoignages')}</span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#11382E]">
-              Ils ont exploré le Bénin avec nous
+              {tx('Ils ont exploré le Bénin avec nous')}
             </h2>
           </div>
 
@@ -453,7 +418,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 <Quote className="w-8 h-8 text-amber-200" />
                 <p className="text-stone-600 text-sm leading-relaxed italic">
-                  "{t.text}"
+                  "{tx(t.text)}"
                 </p>
                 <div className="flex items-center gap-1">
                   {Array.from({ length: t.rating }).map((_, i) => (
@@ -473,21 +438,21 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ═══════════════════════════════════════════════ CTA ═══ */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0">
-          <OptimizedImage src={PORTO_NOVO_IMAGE} alt="Le Bénin autrement" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+          <OptimizedImage src={PORTO_NOVO_IMAGE} alt={tx('Le Bénin autrement')} loading="lazy" decoding="async" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b2b]/90 via-[#0b1b2b]/70 to-[#0b1b2b]/50" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/80 text-xs font-medium px-4 py-2 rounded-full border border-white/20">
             <Heart className="w-3.5 h-3.5 fill-[#D9A441] text-[#D9A441]" />
-            <span className="tracking-[0.3em] uppercase">Explorer avec passion</span>
+            <span className="tracking-[0.3em] uppercase">{tx('Explorer avec passion')}</span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-tight">
-            <span className="block text-white">Prêt à vivre l'aventure ?</span>
+            <span className="block text-white">{tx("Prêt à vivre l'aventure ?")}</span>
           </h2>
           <p className="text-white/80 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
-            Contactez-nous pour un voyage sur-mesure, ou commencez dès maintenant à planifier votre escapade secrète.
+            {tx('Contactez-nous pour un voyage sur-mesure, ou commencez dès maintenant à planifier votre escapade secrète.')}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
@@ -495,7 +460,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="bg-[#D9A441] hover:bg-[#c89433] text-stone-950 font-semibold text-sm py-4 px-8 rounded-full flex items-center gap-2.5 shadow-2xl transition-all hover:scale-[1.03]"
             >
               <Phone className="w-4 h-4" />
-              Nous contacter
+              {tx('Nous contacter')}
             </button>
             <button
               onClick={() => onNavigate('services')}
@@ -504,7 +469,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center group-hover:border-white/70 transition-all">
                 <ShieldCheck className="w-4 h-4" />
               </span>
-              Nos services
+              {tx('Nos services')}
             </button>
           </div>
         </div>

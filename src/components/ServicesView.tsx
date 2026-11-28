@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ConciergeBell, Car, BedDouble, Ship, Utensils, CalendarDays, Phone, MapPin, ArrowRight, CheckCircle, X, ShieldCheck, Star, Sparkles } from 'lucide-react';
 import { AGENCY_PHONE_HREF } from '../data/contact';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ServiceDetail {
   icon: React.ReactNode;
@@ -212,6 +213,7 @@ interface ServicesViewProps {
 }
 
 export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact }) => {
+  const { tx } = useLanguage();
   const [selected, setSelected] = useState<ServiceDetail | null>(null);
 
   return (
@@ -227,14 +229,14 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center">
           <div className="inline-flex items-center gap-2 bg-amber-500/10 text-amber-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-6 ring-1 ring-amber-500/20">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Tous nos services</span>
+            <span>{tx('Tous nos services')}</span>
           </div>
 
           <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mb-4 tracking-tight">
-            Votre voyage, notre expertise
+            {tx('Votre voyage, notre expertise')}
           </h1>
           <p className="text-stone-400 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-            Du transfert aéroport à l'excursion sur mesure, nous couvrons chaque aspect de votre séjour au Bénin avec soin et professionnalisme.
+            {tx("Du transfert aéroport à l'excursion sur mesure, nous couvrons chaque aspect de votre séjour au Bénin avec soin et professionnalisme.")}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -244,7 +246,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
                 className="flex items-center gap-2 bg-white/5 text-stone-300 text-xs font-medium px-4 py-2 rounded-full ring-1 ring-white/10 backdrop-blur-sm"
               >
                 <span className="text-amber-400">{badge.icon}</span>
-                <span>{badge.label}</span>
+                <span>{tx(badge.label)}</span>
               </div>
             ))}
           </div>
@@ -268,14 +270,14 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
                 </div>
 
                 <h3 className="font-display font-bold text-base text-stone-900 mb-1.5">
-                  {service.title}
+                  {tx(service.title)}
                 </h3>
                 <p className="text-xs text-stone-500 leading-relaxed mb-4">
-                  {service.subtitle}
+                  {tx(service.subtitle)}
                 </p>
 
                 <span className={`inline-flex items-center gap-1 text-xs font-semibold ${service.gradient.accent} group-hover:gap-2 transition-all duration-300`}>
-                  En savoir plus <ArrowRight className="w-3 h-3" />
+                  {tx('En savoir plus')} <ArrowRight className="w-3 h-3" />
                 </span>
               </div>
             </button>
@@ -302,8 +304,8 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
                       {selected.icon}
                     </div>
                     <div>
-                      <h2 className="font-display font-bold text-lg text-white">{selected.title}</h2>
-                      <p className="text-xs text-white/70">{selected.subtitle}</p>
+                      <h2 className="font-display font-bold text-lg text-white">{tx(selected.title)}</h2>
+                      <p className="text-xs text-white/70">{tx(selected.subtitle)}</p>
                     </div>
                   </div>
                   <button
@@ -317,15 +319,15 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
 
               {/* Modal Body */}
               <div className="p-6 space-y-5">
-                <p className="text-sm text-stone-600 leading-relaxed">{selected.description}</p>
+                <p className="text-sm text-stone-600 leading-relaxed">{tx(selected.description)}</p>
 
                 <div>
-                  <h3 className="font-display font-bold text-sm text-stone-900 mb-3">Ce qui est inclus :</h3>
+                  <h3 className="font-display font-bold text-sm text-stone-900 mb-3">{tx('Ce qui est inclus :')}</h3>
                   <ul className="space-y-2.5">
                     {selected.includes.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-xs text-stone-600">
                         <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <span>{item}</span>
+                        <span>{tx(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -334,8 +336,8 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
                 <div className={`rounded-2xl p-4 flex items-start gap-3 ring-1 ${selected.gradient.ring} ${selected.gradient.bg}`}>
                   <MapPin className={`w-4 h-4 ${selected.gradient.accent} shrink-0 mt-0.5`} />
                   <div>
-                    <p className="text-xs font-semibold text-stone-700">Zones desservies</p>
-                    <p className="text-xs text-stone-500 mt-0.5">{selected.cities}</p>
+                    <p className="text-xs font-semibold text-stone-700">{tx('Zones desservies')}</p>
+                    <p className="text-xs text-stone-500 mt-0.5">{tx(selected.cities)}</p>
                   </div>
                 </div>
 
@@ -345,14 +347,14 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
                     className="bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold px-5 py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition-colors flex-1"
                   >
                     <Phone className="w-4 h-4" />
-                    <span>Nous contacter</span>
+                    <span>{tx('Nous contacter')}</span>
                   </button>
                   <a
                     href={AGENCY_PHONE_HREF}
                     className="bg-stone-900 hover:bg-stone-800 text-amber-300 font-bold px-5 py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition-colors flex-1"
                   >
                     <Phone className="w-4 h-4" />
-                    <span>Appeler maintenant</span>
+                    <span>{tx('Appeler maintenant')}</span>
                   </a>
                 </div>
               </div>
@@ -363,9 +365,9 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
         {/* CTA Banner */}
         <div className="bg-stone-900 rounded-3xl text-stone-100 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h2 className="font-display font-bold text-lg">Besoin d'un accompagnement sur mesure ?</h2>
+            <h2 className="font-display font-bold text-lg">{tx("Besoin d'un accompagnement sur mesure ?")}</h2>
             <p className="text-stone-400 text-xs mt-1">
-              Renseignez-nous vos informations et nous vous recontactons au plus vite.
+              {tx('Renseignez-nous vos informations et nous vous recontactons au plus vite.')}
             </p>
           </div>
           <button
@@ -373,14 +375,14 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigateToContact 
             className="bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold px-5 py-3 rounded-xl text-sm flex items-center gap-2 transition-colors shrink-0"
           >
             <Phone className="w-4 h-4" />
-            <span>Nous contacter</span>
+            <span>{tx('Nous contacter')}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
         <div className="flex items-center gap-2 text-stone-400 text-xs">
           <MapPin className="w-4 h-4 text-amber-600" />
-          <span>Bénin — Cotonou, Ouidah, Abomey, Grand-Popo et plus encore.</span>
+          <span>{tx('Bénin — Cotonou, Ouidah, Abomey, Grand-Popo et plus encore.')}</span>
         </div>
       </div>
     </div>

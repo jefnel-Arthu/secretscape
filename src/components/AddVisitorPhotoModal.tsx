@@ -3,6 +3,7 @@ import { HiddenSpot } from '../types';
 import { Camera, X, Upload, User, ImagePlus, Loader2, CheckCircle2 } from 'lucide-react';
 import { compressImage } from '../lib/image';
 import { saveLocalPhoto } from '../lib/visitorPhotos';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface AddVisitorPhotoModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
   initialSpotId,
   onSubmitted,
 }) => {
+  const { tx } = useLanguage();
   const sortedSpots = useMemo(
     () => [...spots].sort((a, b) => a.title.localeCompare(b.title)),
     [spots]
@@ -60,7 +62,7 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setError('Veuillez choisir une image (JPG, PNG...)');
+      setError(tx('Veuillez choisir une image (JPG, PNG...)'));
       return;
     }
     setError('');
@@ -69,7 +71,7 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
       const dataUrl = await compressImage(file);
       setPreview(dataUrl);
     } catch {
-      setError('Impossible de lire cette image');
+      setError(tx('Impossible de lire cette image'));
     } finally {
       setCompressing(false);
     }
@@ -78,7 +80,7 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!spotId || !visitorName.trim() || !preview) {
-      setError('Veuillez remplir votre nom, choisir un lieu et ajouter une photo');
+      setError(tx('Veuillez remplir votre nom, choisir un lieu et ajouter une photo'));
       return;
     }
     setUploading(true);
@@ -98,7 +100,7 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Erreur lors de l'envoi");
+        setError(tx(data.error || "Erreur lors de l'envoi"));
         return;
       }
       if (data.photo) saveLocalPhoto(data.photo);
@@ -111,7 +113,7 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
       onSubmitted?.();
       setUploading(false);
     } catch {
-      setError('Erreur réseau. Réessayez.');
+      setError(tx('Erreur réseau. Réessayez.'));
       setUploading(false);
     }
   };
@@ -128,10 +130,10 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
             </div>
             <div>
               <h3 className="font-display font-bold text-xl text-white">
-                Partager un Souvenir
+                {tx('Partager un Souvenir')}
               </h3>
               <p className="text-stone-400 text-xs">
-                Ajoutez votre photo après votre visite d'un de ces lieux cachés
+                {tx("Ajoutez votre photo après votre visite d'un de ces lieux cachés")}
               </p>
             </div>
           </div>
@@ -149,16 +151,16 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
         {done ? (
           <div className="p-10 text-center space-y-4">
             <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" />
-            <h4 className="font-display font-bold text-xl text-stone-900">Photo envoyée !</h4>
+            <h4 className="font-display font-bold text-xl text-stone-900">{tx('Photo envoyée !')}</h4>
             <p className="text-sm text-stone-500 max-w-sm mx-auto">
-              Merci pour votre contribution. Votre souvenir est maintenant visible dans la galerie.
+              {tx('Merci pour votre contribution. Votre souvenir est maintenant visible dans la galerie.')}
             </p>
             <button
               type="button"
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); onClose(); }}
               className="mt-2 bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold px-6 py-3 rounded-xl transition-colors"
             >
-              Fermer
+              {tx('Fermer')}
             </button>
           </div>
         ) : (
@@ -166,7 +168,7 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
 
             {/* Photo upload */}
             <div className="space-y-1">
-              <label className="font-bold text-stone-700 uppercase">Votre photo *</label>
+              <label className="font-bold text-stone-700 uppercase">{tx('Votre photo *')}</label>
               <input
                 ref={fileRef}
                 type="file"
@@ -183,27 +185,27 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
                   {compressing ? (
                     <>
                       <Loader2 className="w-9 h-9 text-amber-500 animate-spin" />
-                      <span className="text-stone-500">Compression de l'image...</span>
+                      <span className="text-stone-500">{tx("Compression de l'image...")}</span>
                     </>
                   ) : (
                     <>
                       <ImagePlus className="w-9 h-9 text-stone-400" />
-                      <span className="text-stone-600 font-semibold text-sm">Cliquez pour choisir une photo</span>
-                      <span className="text-stone-400 text-[11px]">Elle sera automatiquement optimisée avant envoi</span>
+                      <span className="text-stone-600 font-semibold text-sm">{tx('Cliquez pour choisir une photo')}</span>
+                      <span className="text-stone-400 text-[11px]">{tx('Elle sera automatiquement optimisée avant envoi')}</span>
                     </>
                   )}
                 </button>
               ) : (
                 <div className="relative rounded-2xl overflow-hidden border border-stone-200">
-                  <img src={preview} alt="Aperçu" className="w-full h-56 object-cover" />
+                  <img src={preview} alt={tx('Aperçu')} className="w-full h-56 object-cover" />
                   <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-3 flex items-center justify-between">
-                    <span className="text-white text-[11px] font-semibold">Aperçu de votre souvenir</span>
+                    <span className="text-white text-[11px] font-semibold">{tx('Aperçu de votre souvenir')}</span>
                     <button
                       type="button"
                       onClick={() => { setPreview(null); if (fileRef.current) fileRef.current.value = ''; }}
                       className="text-[11px] font-bold bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-full backdrop-blur transition-colors"
                     >
-                      Changer
+                      {tx('Changer')}
                     </button>
                   </div>
                 </div>
@@ -211,20 +213,20 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-stone-700 uppercase">Lieu visité *</label>
+              <label className="font-bold text-stone-700 uppercase">{tx('Lieu visité *')}</label>
               <select
                 value={spotId}
                 onChange={(e) => setSpotId(e.target.value)}
                 className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-stone-900 text-xs focus:outline-none focus:border-amber-500"
               >
                 {sortedSpots.map(s => (
-                  <option key={s.id} value={s.id}>{s.title} — {s.city}</option>
+                  <option key={s.id} value={s.id}>{tx(s.title)} — {tx(s.city)}</option>
                 ))}
               </select>
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-stone-700 uppercase">Votre nom *</label>
+              <label className="font-bold text-stone-700 uppercase">{tx('Votre nom *')}</label>
               <div className="relative">
                 <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
                 <input
@@ -232,20 +234,20 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
                   required
                   value={visitorName}
                   onChange={(e) => setVisitorName(e.target.value)}
-                  placeholder="ex: Awa, Jean-Marc..."
+                  placeholder={tx('ex: Awa, Jean-Marc...')}
                   className="w-full bg-stone-50 border border-stone-200 rounded-xl pl-9 pr-3 py-2.5 text-stone-900 text-xs focus:outline-none focus:border-amber-500"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-stone-700 uppercase">Votre message (Optionnel)</label>
+              <label className="font-bold text-stone-700 uppercase">{tx('Votre message (Optionnel)')}</label>
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={2}
                 maxLength={300}
-                placeholder="Un souvenir à partager auprès des futurs explorateurs..."
+                placeholder={tx('Un souvenir à partager auprès des futurs explorateurs...')}
                 className="w-full bg-stone-50 border border-stone-200 rounded-xl p-3 text-stone-900 text-xs focus:outline-none focus:border-amber-500 resize-none"
               />
             </div>
@@ -258,11 +260,11 @@ export const AddVisitorPhotoModal: React.FC<AddVisitorPhotoModalProps> = ({
               className="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-1"
             >
               {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-              <span>{uploading ? "Envoi en cours..." : "Envoyer ma photo"}</span>
+              <span>{uploading ? tx('Envoi en cours...') : tx('Envoyer ma photo')}</span>
             </button>
 
             <p className="text-[10px] text-stone-400 text-center">
-              Votre photo est publiée immédiatement dans la galerie des souvenirs.
+              {tx('Votre photo est publiée immédiatement dans la galerie des souvenirs.')}
             </p>
 
           </form>

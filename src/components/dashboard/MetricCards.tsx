@@ -9,6 +9,7 @@ import {
   Clock,
   Activity,
 } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface MetricCardsProps {
   activeVisitors: number;
@@ -37,15 +38,16 @@ export const MetricCards = ({
   customSpotsCount,
   uptime,
 }: MetricCardsProps) => {
+  const { tx } = useLanguage();
   const cards = [
-    { label: 'VISITEURS LIVE', value: activeVisitors.toLocaleString(), icon: Users, color: 'text-blue-600' },
-    { label: 'PAGES VUES', value: pageViews.toLocaleString(), icon: Eye, color: 'text-amber-600' },
-    { label: 'VUES LIEUX', value: totalSpotViews.toLocaleString(), icon: MapPin, color: 'text-emerald-600' },
-    { label: 'FAVORIS', value: totalFavorites.toLocaleString(), icon: Heart, color: 'text-rose-500' },
-    { label: 'MESSAGES', value: totalMessages.toLocaleString(), icon: Mail, color: 'text-violet-600' },
-    { label: 'NON LUS', value: unreadMessages.toLocaleString(), icon: EyeOff, color: unreadMessages > 0 ? 'text-red-500' : 'text-gray-400' },
-    { label: 'LIEUX CUSTOM', value: customSpotsCount.toLocaleString(), icon: Activity, color: 'text-cyan-600' },
-    { label: 'UPTIME', value: formatUptime(uptime), icon: Clock, color: 'text-emerald-600' },
+    { label: tx('VISITEURS LIVE'), value: activeVisitors.toLocaleString(), icon: Users, color: 'text-blue-600' },
+    { label: tx('PAGES VUES'), value: pageViews.toLocaleString(), icon: Eye, color: 'text-amber-600' },
+    { label: tx('VUES LIEUX'), value: totalSpotViews.toLocaleString(), icon: MapPin, color: 'text-emerald-600' },
+    { label: tx('FAVORIS'), value: totalFavorites.toLocaleString(), icon: Heart, color: 'text-rose-500' },
+    { label: tx('MESSAGES'), value: totalMessages.toLocaleString(), icon: Mail, color: 'text-violet-600' },
+    { label: tx('NON LUS'), value: unreadMessages.toLocaleString(), icon: EyeOff, color: unreadMessages > 0 ? 'text-red-500' : 'text-gray-400' },
+    { label: tx('LIEUX CUSTOM'), value: customSpotsCount.toLocaleString(), icon: Activity, color: 'text-cyan-600' },
+    { label: tx('UPTIME'), value: formatUptime(uptime), icon: Clock, color: 'text-emerald-600' },
   ];
 
   return (

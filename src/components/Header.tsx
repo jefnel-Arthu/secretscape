@@ -1,174 +1,201 @@
-import React from 'react';
-import { Home, Compass, Route as RouteIcon, Bookmark, Images, MapPin, Search, Lock, Camera } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Compass } from 'lucide-react';
+import { LANGUAGE_OPTIONS } from '../i18n/translations';
+import { useLanguage } from '../i18n/LanguageContext';
+
+type Tab = 'home' | 'map' | 'gallery' | 'souvenirs' | 'calendar' | 'addSpot' | 'favorites' | 'services' | 'contact' | 'about' | 'whereToGo' | 'admin';
 
 interface HeaderProps {
-  activeTab: 'home' | 'map' | 'gallery' | 'souvenirs' | 'calendar' | 'addSpot' | 'favorites' | 'services' | 'contact' | 'admin';
-  setActiveTab: (tab: 'home' | 'map' | 'gallery' | 'souvenirs' | 'calendar' | 'addSpot' | 'favorites' | 'services' | 'contact' | 'admin') => void;
-  calendarItemsCount: number;
-  favoritesCount: number;
-  selectedCity: string;
-  setSelectedCity: (city: string) => void;
-  cities: string[];
-  searchQuery: string;
-  setSearchQuery: (query: string) => void;
+  activeTab: Tab;
+  setActiveTab: (tab: Tab) => void;
+  /** En-tête blanc transparent au-dessus d'un hero plein écran. */
+  forceOverHero?: boolean;
 }
 
-const NAV_ITEMS: {
-  tab: 'home' | 'map' | 'gallery' | 'souvenirs' | 'calendar' | 'favorites' | 'services' | 'contact' | 'admin';
-  icon: React.ElementType;
-  label: string;
-}[] = [
-  { tab: 'home', icon: Home, label: 'Accueil' },
-  { tab: 'map', icon: Compass, label: 'Lieux' },
-  { tab: 'gallery', icon: Images, label: 'Agenda' },
-  { tab: 'souvenirs', icon: Camera, label: 'Souvenirs' },
-  { tab: 'calendar', icon: RouteIcon, label: 'Planifier' },
-  { tab: 'favorites', icon: Bookmark, label: 'Favoris' },
+const NAV_ITEMS: { tab: Tab; labelKey: string }[] = [
+  { tab: 'home', labelKey: 'nav.home' },
+  { tab: 'map', labelKey: 'nav.places' },
+  { tab: 'gallery', labelKey: 'nav.agenda' },
+  { tab: 'souvenirs', labelKey: 'nav.souvenirs' },
+  { tab: 'calendar', labelKey: 'nav.plan' },
+  { tab: 'favorites', labelKey: 'nav.favorites' },
+  { tab: 'contact', labelKey: 'nav.contact' },
+  { tab: 'about', labelKey: 'nav.about' },
+  { tab: 'whereToGo', labelKey: 'nav.whereToGo' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({
-  activeTab,
-  setActiveTab,
-  calendarItemsCount,
-  favoritesCount,
-  selectedCity,
-  setSelectedCity,
-  cities,
-  searchQuery,
-  setSearchQuery,
-}) => {
-  return (
-    <header className="sticky top-0 z-40 bg-[#0b1b2b]/95 backdrop-blur-md border-b border-white/5 shadow-lg shadow-black/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 py-2 gap-6">
+/** Icône globe identique à celle du portail Bénin Tourisme. */
+const GlobeIcon: React.FC = () => (
+  <svg
+    width="26"
+    height="26"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18" />
+    <path d="M12 3c2.5 2.7 3.8 6 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-6-3.8-9s1.3-6.3 3.8-9Z" />
+  </svg>
+);
 
-          {/* Logo */}
+/** En-tête épuré : marque, navigation et icône de langue façon portail officiel. */
+export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, forceOverHero = false }) => {
+  const { t, language, setLanguage } = useLanguage();
+  const [scrolled, setScrolled] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const languageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!languageOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLanguageOpen(false);
+    };
+    const onPointerDown = (event: MouseEvent) => {
+      if (!languageRef.current?.contains(event.target as Node)) setLanguageOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [languageOpen]);
+
+  // Sur l'accueil, au sommet, le hero remonte derrière l'en-tête transparent.
+  const overHero = forceOverHero || (activeTab === 'home' && !scrolled);
+
+  const navButton = ({ tab, labelKey }: { tab: Tab; labelKey: string }) => {
+    const isActive = activeTab === tab;
+    return (
+      <button
+        key={tab}
+        type="button"
+        onClick={() => setActiveTab(tab)}
+        aria-current={isActive ? 'page' : undefined}
+        className={`relative shrink-0 py-2 text-sm font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] transition-colors duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:rounded-full after:bg-[#D9A441] after:transition-transform after:duration-300 ${
+          isActive
+            ? overHero
+              ? 'text-[#FFD400] after:scale-x-100 after:bg-[#FFD400] after:shadow-[0_0_10px_rgba(255,212,0,0.9)]'
+              : 'text-[#B07A1E] after:scale-x-100 after:shadow-[0_0_8px_rgba(217,164,65,0.5)]'
+            : overHero
+              ? 'text-white after:scale-x-0 hover:text-[#FFD400] hover:after:bg-[#FFD400] hover:after:scale-x-100'
+              : 'text-[#5C5548] after:scale-x-0 hover:text-[#11382E] hover:after:scale-x-100'
+        }`}
+      >
+        {t(labelKey)}
+      </button>
+    );
+  };
+
+  return (
+    <header
+      className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+        overHero
+          ? '-mb-20 border-transparent bg-transparent md:-mb-24'
+          : 'border-[#E7E2D8] bg-[#F6F3EE]/95 shadow-sm shadow-[#11382E]/5 backdrop-blur-md'
+      }`}
+    >
+      {overHero && (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#0b1b2b]/90 via-[#0b1b2b]/45 to-transparent md:h-20"
+          aria-hidden="true"
+        />
+      )}
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Ligne principale */}
+        <div className="flex h-20 items-center justify-between gap-6 md:h-24">
           <button
+            type="button"
             onClick={() => setActiveTab('home')}
-            className="flex items-center gap-3 shrink-0 group"
+            className="group flex shrink-0 items-center gap-3"
           >
-            <div className="w-11 h-11 rounded-full bg-[#D9A441] flex items-center justify-center shadow-lg shadow-[#D9A441]/20 group-hover:shadow-[#D9A441]/40 transition-all">
-              <Compass className="w-5 h-5 text-stone-950 stroke-[2.5]" />
+            <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#F2CE86] via-[#D9A441] to-[#A9741F] shadow-lg shadow-[#D9A441]/25 ring-4 ring-[#D9A441]/10 transition-all duration-300 group-hover:shadow-[#D9A441]/50 group-hover:ring-[#D9A441]/25">
+              <span
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                aria-hidden="true"
+              />
+              <Compass className="relative h-5 w-5 text-stone-950 stroke-[2.5]" />
             </div>
             <div className="hidden sm:block">
-              <span className="text-lg font-semibold text-white block leading-none tracking-tight">
-                Secret<span className="text-[#D9A441]">Scape</span>
+              <span className={`block text-xl font-bold leading-none tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] ${overHero ? 'text-white' : 'text-[#11382E]'}`}>
+                Cap <span className={overHero ? 'text-[#F2CE86]' : 'text-[#B07A1E]'}>Bénin</span>
               </span>
-              <span className="text-[9px] text-white/40 font-medium tracking-[0.4em] uppercase block mt-1">
-                Bénin
+              <span className={`mt-1 block text-[10px] font-semibold uppercase tracking-[0.4em] drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] ${overHero ? 'text-white/75' : 'text-[#8A8578]'}`}>
+                Évasion
               </span>
             </div>
           </button>
 
-          {/* Search Bar — desktop */}
-          <div className="hidden md:flex items-center gap-3 flex-1 justify-center">
-            <div className="relative flex-[2] max-w-2xl">
-              <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
-              <input
-                type="text"
-                placeholder="Rechercher un lieu secret..."
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  if (e.target.value.trim() && activeTab !== 'map') {
-                    setActiveTab('map');
-                  }
-                }}
-                onFocus={() => {
-                  if (searchQuery.trim() && activeTab !== 'map') {
-                    setActiveTab('map');
-                  }
-                }}
-                className="w-full bg-stone-800/80 placeholder-stone-400 text-sm pl-11 pr-12 py-3 rounded-2xl border border-stone-700/40 focus:outline-none focus:border-amber-500/60 focus:bg-stone-800 focus:ring-2 focus:ring-amber-500/20 transition-all shadow-inner"
-                style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff', caretColor: '#f59e0b' }}
-              />
-            </div>
-            <div className="relative shrink-0">
-              <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-amber-500/80" />
-              <select
-                value={selectedCity}
-                onChange={(e) => setSelectedCity(e.target.value)}
-                className="bg-stone-800/80 text-white text-sm pl-9 pr-8 py-3 rounded-2xl border border-stone-700/40 focus:outline-none focus:border-amber-500/60 cursor-pointer appearance-none font-medium transition-all hover:bg-stone-800 min-w-[100px] max-w-[110px]"
-              >
-                <option value="ALL">Toutes</option>
-                {cities.map((city) => (
-                  <option key={city} value={city}>{city}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Nav */}
-          <nav className="flex items-center gap-1 md:gap-1.5 min-w-0 max-w-full overflow-x-auto scrollbar-none">
-            {NAV_ITEMS.map(({ tab, icon: Icon, label }) => {
-              const isActive = activeTab === tab;
-              let badge = 0;
-              if (tab === 'calendar') badge = calendarItemsCount;
-              if (tab === 'favorites') badge = favoritesCount;
-
-              return (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  title={label}
-                  aria-label={label}
-                  className={`relative flex items-center gap-1.5 md:gap-2 px-2 md:px-4 py-2.5 rounded-full transition-all duration-200 shrink-0 ${
-                    isActive
-                      ? 'bg-[#D9A441] text-stone-950'
-                      : 'text-white/70 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  <Icon className="w-[18px] h-[18px]" strokeWidth={isActive ? 2.2 : 1.8} />
-                  <span className="hidden sm:inline text-sm font-medium whitespace-nowrap">{label}</span>
-                  {badge > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center bg-[#D9A441] text-stone-950 text-[10px] font-bold rounded-full px-1">
-                      {badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-
-            <div className="w-px h-7 bg-white/10 mx-1 md:mx-1.5 shrink-0" />
+          {/* Navigation — texte seul, beaucoup d'espace */}
+          <nav className="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Navigation principale">
+            {NAV_ITEMS.map(navButton)}
           </nav>
 
-        </div>
+          {/* Icône de langue, comme sur Bénin Tourisme */}
+          <div className="relative shrink-0" ref={languageRef}>
+            <button
+              type="button"
+              onClick={() => setLanguageOpen((open) => !open)}
+              aria-expanded={languageOpen}
+              aria-haspopup="menu"
+              aria-label={t('header.language')}
+              className={`flex h-11 w-11 items-center justify-center rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] ${
+                overHero
+                  ? 'text-white hover:bg-white hover:text-[#11382E]'
+                  : 'text-[#11382E] hover:bg-white hover:text-[#11382E]'
+              }`}
+            >
+              <GlobeIcon />
+            </button>
 
-        {/* Mobile Search */}
-        <div className="md:hidden pb-4 flex items-center gap-2">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500" />
-            <input
-              type="text"
-              placeholder="Chercher un lieu..."
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                if (e.target.value.trim() && activeTab !== 'map') {
-                  setActiveTab('map');
-                }
-              }}
-              onFocus={() => {
-                if (searchQuery.trim() && activeTab !== 'map') {
-                  setActiveTab('map');
-                }
-              }}
-              className="w-full bg-stone-800/80 placeholder-stone-400 text-sm pl-10 pr-4 py-2.5 rounded-2xl border border-stone-700/40 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/20 transition-all"
-              style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff', caretColor: '#f59e0b' }}
-            />
+            {languageOpen && (
+              <div
+                role="menu"
+                aria-label={t('header.language')}
+                className="absolute right-0 top-full z-50 mt-2 max-h-[70vh] w-48 overflow-y-auto rounded-xl border border-[#E7E2D8] bg-white py-1 shadow-xl shadow-[#11382E]/15"
+              >
+                {LANGUAGE_OPTIONS.map(({ code, label }) => (
+                  <button
+                    key={code}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={language === code}
+                    onClick={() => {
+                      setLanguage(code);
+                      setLanguageOpen(false);
+                    }}
+                    className={`block w-full px-5 py-2 text-start text-sm transition-colors ${
+                      language === code
+                        ? 'font-bold text-[#11382E]'
+                        : 'font-normal text-[#5C5548] hover:bg-[#F6F3EE] hover:text-[#11382E]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-          <select
-            value={selectedCity}
-            onChange={(e) => setSelectedCity(e.target.value)}
-            className="bg-stone-800/80 text-stone-300 text-sm px-4 py-2.5 rounded-2xl border border-stone-700/40 appearance-none"
-          >
-            <option value="ALL">Toutes</option>
-            {cities.map((city) => (
-              <option key={city} value={city}>{city}</option>
-            ))}
-          </select>
         </div>
 
+        {/* Navigation mobile — fine et défilante */}
+        <nav
+          className="scrollbar-none flex items-center gap-6 overflow-x-auto pb-3 md:hidden"
+          aria-label="Navigation principale"
+        >
+          {NAV_ITEMS.map(navButton)}
+        </nav>
       </div>
     </header>
   );

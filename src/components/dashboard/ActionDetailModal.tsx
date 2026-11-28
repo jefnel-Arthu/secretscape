@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Clock, Copy } from 'lucide-react';
 import type { UserAction } from '../../types/dashboard';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface ActionDetailModalProps {
   action: UserAction | null;
@@ -8,6 +9,7 @@ interface ActionDetailModalProps {
 }
 
 export const ActionDetailModal: React.FC<ActionDetailModalProps> = ({ action, onClose }) => {
+  const { tx } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   if (!action) return null;
@@ -25,7 +27,7 @@ export const ActionDetailModal: React.FC<ActionDetailModalProps> = ({ action, on
       <div className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-white border border-gray-200 rounded-2xl shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div>
-            <h2 className="text-base font-bold text-gray-900">{action.action}</h2>
+            <h2 className="text-base font-bold text-gray-900">{tx(action.action)}</h2>
             <p className="text-xs text-gray-400 mt-0.5 flex items-center gap-1">
               <Clock className="w-3 h-3" /> {action.timestamp}
             </p>
@@ -38,12 +40,12 @@ export const ActionDetailModal: React.FC<ActionDetailModalProps> = ({ action, on
         <div className="px-6 py-4 space-y-4">
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: 'Type', value: action.category },
-              { label: 'Détails', value: action.details },
-              { label: 'Utilisateur', value: action.userName || action.userId },
-              { label: 'Localisation', value: `${action.userLocation.flag} ${action.userLocation.city}` },
-              { label: 'Endpoint', value: action.endpoint },
-              { label: 'Sévérité', value: action.severity },
+              { label: tx('Type'), value: tx(action.category) },
+              { label: tx('Détails'), value: tx(action.details) },
+              { label: tx('Utilisateur'), value: tx(action.userName || action.userId) },
+              { label: tx('Localisation'), value: `${action.userLocation.flag} ${tx(action.userLocation.city)}` },
+              { label: tx('Endpoint'), value: tx(action.endpoint) },
+              { label: tx('Sévérité'), value: tx(action.severity) },
             ].map(row => (
               <div key={row.label} className="bg-gray-50 rounded-lg px-3 py-2">
                 <p className="text-[10px] text-gray-400 uppercase font-medium">{row.label}</p>
@@ -56,7 +58,7 @@ export const ActionDetailModal: React.FC<ActionDetailModalProps> = ({ action, on
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] text-gray-400 uppercase font-medium">JSON</span>
               <button onClick={handleCopy} className="text-[10px] text-gray-400 hover:text-gray-600 flex items-center gap-1">
-                <Copy className="w-3 h-3" /> {copied ? 'Copié !' : 'Copier'}
+                <Copy className="w-3 h-3" /> {copied ? tx('Copié !') : tx('Copier')}
               </button>
             </div>
             <pre className="p-3 bg-gray-50 border border-gray-200 rounded-lg text-[11px] text-gray-600 font-mono overflow-x-auto max-h-40">

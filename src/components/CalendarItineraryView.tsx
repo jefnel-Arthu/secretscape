@@ -4,6 +4,7 @@ import { CATEGORY_LABELS, INITIAL_HIDDEN_SPOTS } from '../data/hiddenSpots';
 import { calculateDistanceKm } from '../lib/geo';
 import { TRANSPORT_OPTIONS, getTransportOption, estimateTravelMinutes } from '../lib/transport';
 import { TripTicket } from './TripTicket';
+import { useLanguage } from '../i18n/LanguageContext';
 import { 
   Calendar as CalendarIcon, 
   Clock, 
@@ -70,6 +71,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
   onOpenSpotModal,
   onNavigateToMap,
 }) => {
+  const { tx } = useLanguage();
   const [selectedDayIndex, setSelectedDayIndex] = useState<number>(0);
   const [isEditingTitle, setIsEditingTitle] = useState<boolean>(false);
   const [titleInput, setTitleInput] = useState<string>(calendar.title);
@@ -87,7 +89,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
     const newDayNum = calendar.days.length + 1;
     const newDay: CalendarDayPlan = {
       dayNumber: newDayNum,
-      title: `Jour ${newDayNum}: Nouvelles Découvertes`,
+      title: `${tx('Jour')} ${newDayNum}: ${tx('Nouvelles Découvertes')}`,
       items: [],
     };
     setCalendar((prev) => ({
@@ -115,7 +117,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
         fetch('/api/track/action', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: 'calendar_remove', detail: `Retiré du planning: ${removedItem.spot.title}`, spotId: removedItem.spotId }),
+          body: JSON.stringify({ type: 'calendar_remove', detail: `${tx('Retiré du planning:')} ${tx(removedItem.spot.title)}`, spotId: removedItem.spotId }),
         }).catch(() => {});
       }
       const newDays = [...prev.days];
@@ -264,9 +266,9 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F59E0B]">
                 <CalendarIcon className="w-3.5 h-3.5" />
-                <span>Calendrier & Carnet d'Escapade</span>
+                <span>{tx("Calendrier & Carnet d'Escapade")}</span>
                 <span className="text-white/25">•</span>
-                <span className="text-[#9FB0C0]">{calendar.destinationCity}</span>
+                <span className="text-[#9FB0C0]">{tx(calendar.destinationCity)}</span>
               </div>
 
               {/* Editable Title */}
@@ -281,7 +283,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                   <button
                     onClick={handleSaveTitle}
                     className="rounded-xl bg-[#D97706] p-2 text-white transition-colors hover:bg-[#B45309]"
-                    title="Enregistrer le titre"
+                    title={tx('Enregistrer le titre')}
                   >
                     <Check className="w-4 h-4" />
                   </button>
@@ -289,14 +291,14 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
               ) : (
                 <div className="group flex cursor-pointer items-center gap-2" onClick={() => setIsEditingTitle(true)}>
                   <h1 className="font-editorial text-[26px] font-medium leading-tight tracking-tight text-white sm:text-[32px]">
-                    {calendar.title}
+                    {tx(calendar.title)}
                   </h1>
                   <Edit2 className="w-4 h-4 shrink-0 text-[#9FB0C0] opacity-0 transition-all group-hover:text-[#F59E0B] group-hover:opacity-100" />
                 </div>
               )}
 
               <p className="max-w-2xl text-xs leading-relaxed text-[#9FB0C0] sm:text-[13px]">
-                Organisez vos étapes par créneau horaire, optimisez vos déplacements secrets et exportez votre planning sur votre agenda personnel.
+                {tx('Organisez vos étapes par créneau horaire, optimisez vos déplacements secrets et exportez votre planning sur votre agenda personnel.')}
               </p>
             </div>
 
@@ -306,28 +308,28 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                 onClick={() => setShowTicket(true)}
                 disabled={totalSpotsScheduled === 0}
                 className="flex items-center gap-2 rounded-full bg-[#D97706] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(217,119,6,0.3)] transition-all hover:bg-[#B45309] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
-                title="Télécharger mon billet de voyage"
+                title={tx('Télécharger mon billet de voyage')}
               >
                 <Ticket className="w-4 h-4" />
-                <span>Mon billet</span>
+                <span>{tx('Mon billet')}</span>
               </button>
 
               <button
                 onClick={handlePrint}
                 className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-[#E8E4DA] transition-colors hover:border-white/30 hover:bg-white/10"
-                title="Imprimer ou enregistrer en PDF"
+                title={tx('Imprimer ou enregistrer en PDF')}
               >
                 <Printer className="w-4 h-4" />
-                <span className="hidden sm:inline">Imprimer</span>
+                <span className="hidden sm:inline">{tx('Imprimer')}</span>
               </button>
 
               <button
                 onClick={handleShare}
                 className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-[#E8E4DA] transition-colors hover:border-white/30 hover:bg-white/10"
-                title="Copier le lien"
+                title={tx('Copier le lien')}
               >
                 <Share2 className="w-4 h-4" />
-                <span>{copiedLink ? 'Copié !' : 'Partager'}</span>
+                <span>{copiedLink ? tx('Copié !') : tx('Partager')}</span>
               </button>
             </div>
           </div>
@@ -335,19 +337,19 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
           {/* Stats Strip */}
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-4">
             <div>
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#9FB0C0]">Lieux au programme</span>
-              <span className="font-editorial text-[19px] font-medium text-[#F59E0B]">{totalSpotsScheduled} pépites</span>
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#9FB0C0]">{tx('Lieux au programme')}</span>
+              <span className="font-editorial text-[19px] font-medium text-[#F59E0B]">{totalSpotsScheduled} {tx('pépites')}</span>
             </div>
             <div className="hidden h-7 w-px bg-white/10 sm:block" />
             <div>
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#9FB0C0]">Nombre de jours</span>
-              <span className="font-editorial text-[19px] font-medium text-white">{calendar.days.length} jour(s)</span>
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#9FB0C0]">{tx('Nombre de jours')}</span>
+              <span className="font-editorial text-[19px] font-medium text-white">{calendar.days.length} {tx('jour(s)')}</span>
             </div>
             {totalSpotsScheduled > 1 && (
               <>
                 <div className="hidden h-7 w-px bg-white/10 sm:block" />
                 <div>
-                  <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#9FB0C0]">Distance estimée</span>
+                  <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#9FB0C0]">{tx('Distance estimée')}</span>
                   <span className="font-editorial text-[19px] font-medium text-white">~{Math.round(totalDistanceKm)} km</span>
                 </div>
               </>
@@ -379,7 +381,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                 >
                   {day.dayNumber}
                 </span>
-                <span>Jour {day.dayNumber}</span>
+                <span>{tx('Jour')} {day.dayNumber}</span>
                 {day.items.length > 0 && (
                   <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-bold ${
                     isActive ? 'bg-[#FDF3E3] text-[#B45309]' : 'bg-[#F6F4EF] text-[#8A8578]'
@@ -396,7 +398,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
             className="flex items-center gap-1 whitespace-nowrap rounded-xl border-[1.5px] border-dashed border-[#D9C7A6] px-3 py-2 text-xs font-semibold text-[#8A8578] transition-colors hover:border-[#D97706] hover:text-[#B45309]"
           >
             <Plus className="w-4 h-4" />
-            <span>Ajouter un jour</span>
+            <span>{tx('Ajouter un jour')}</span>
           </button>
         </div>
 
@@ -406,7 +408,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
             className="flex shrink-0 items-center gap-1 px-2 py-1 text-xs font-medium text-[#B4AEA1] transition-colors hover:text-rose-600"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            <span>Supprimer le jour {currentDay.dayNumber}</span>
+            <span>{tx('Supprimer le jour')} {currentDay.dayNumber}</span>
           </button>
         )}
       </div>
@@ -416,10 +418,10 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
         <div className="flex flex-col gap-4 border-b border-[#E7E2D8] pb-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h2 className="font-editorial text-[22px] font-medium leading-tight text-[#0b1b2b] sm:text-[26px]">
-              {currentDay.title || `Jour ${currentDay.dayNumber}`}
+              {currentDay.title ? tx(currentDay.title) : `${tx('Jour')} ${currentDay.dayNumber}`}
             </h2>
             <p className="mt-1 text-xs text-[#8A8578]">
-              Glissez et planifiez vos visites aux meilleurs moments d'affluence.
+              {tx("Glissez et planifiez vos visites aux meilleurs moments d'affluence.")}
             </p>
             <div className="mt-3 flex items-center gap-2">
               <CalendarIcon className="w-3.5 h-3.5 text-[#D97706]" />
@@ -428,9 +430,9 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                 value={currentDay.dateString || ''}
                 onChange={(e) => handleDayDateChange(e.target.value)}
                 className="rounded-lg border-[1.5px] border-[#E7E2D8] bg-[#FAF8F3] px-2 py-1 text-xs text-[#0b1b2b] focus:border-[#D97706] focus:outline-none focus:ring-2 focus:ring-[#D97706]/15"
-                title="Modifier la date de cette journée"
+                title={tx('Modifier la date de cette journée')}
               />
-              <span className="text-[11px] text-[#B4AEA1]">Date de la journée</span>
+              <span className="text-[11px] text-[#B4AEA1]">{tx('Date de la journée')}</span>
             </div>
           </div>
 
@@ -439,7 +441,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
             className="flex shrink-0 items-center gap-1.5 self-start rounded-full border-[1.5px] border-[#F0D9AE] bg-[#FDF3E3] px-4 py-2 text-xs font-semibold text-[#B45309] transition-colors hover:border-[#D97706] hover:bg-[#FAE8CC]"
           >
             <Compass className="w-4 h-4" />
-            <span>Explorer la carte pour ajouter</span>
+            <span>{tx('Explorer la carte pour ajouter')}</span>
           </button>
         </div>
 
@@ -451,10 +453,10 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
             </div>
             <div className="mx-auto max-w-md space-y-1">
               <h3 className="font-editorial text-xl font-medium text-[#0b1b2b]">
-                Votre journée est libre !
+                {tx('Votre journée est libre !')}
               </h3>
               <p className="text-xs leading-relaxed text-[#8A8578]">
-                Naviguez sur la carte des lieux secrets ou laissez l'IA créer automatiquement un itinéraire équilibré pour ce jour.
+                {tx("Naviguez sur la carte des lieux secrets ou laissez l'IA créer automatiquement un itinéraire équilibré pour ce jour.")}
               </p>
             </div>
             <div className="flex justify-center gap-3 pt-2">
@@ -463,7 +465,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                 className="flex items-center gap-1.5 rounded-full bg-[#D97706] px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(217,119,6,0.25)] transition-colors hover:bg-[#B45309]"
               >
                 <Compass className="w-4 h-4" />
-                <span>Découvrir la carte</span>
+                <span>{tx('Découvrir la carte')}</span>
               </button>
             </div>
           </div>
@@ -524,24 +526,24 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                       {/* Item Top Bar */}
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1EDE4] pb-2.5">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[#D9C7A6] transition-colors hover:text-[#D97706]" title="Glisser pour réordonner">
+                          <span className="text-[#D9C7A6] transition-colors hover:text-[#D97706]" title={tx('Glisser pour réordonner')}>
                             <GripVertical className="w-4 h-4" />
                           </span>
                           <span className={`rounded-md border px-2 py-0.5 text-[10.5px] font-semibold ${slotInfo.bg} ${slotInfo.border} ${slotInfo.text}`}>
-                            {slotInfo.label} • {item.arrivalTime || item.timeString || slotInfo.time}
+                            {tx(slotInfo.label)} • {item.arrivalTime || item.timeString || slotInfo.time}
                             {item.departureTime ? ` → ${item.departureTime}` : ''}
                           </span>
                           <span className="flex items-center gap-1 rounded-md border border-[#E7E2D8] bg-[#F6F4EF] px-2 py-0.5 text-[10.5px] font-medium text-[#8A8578]">
                             <MapPin className="w-3 h-3 text-[#D97706]" />
-                            {item.spot.city}
+                            {tx(item.spot.city)}
                           </span>
                           {item.transportMode && (
                             <span
                               className="flex items-center gap-1 rounded-md border border-[#E7E2D8] bg-[#F6F4EF] px-2 py-0.5 text-[10.5px] font-semibold text-[#0b1b2b]"
-                              title={`Déplacement: ${itemTransport.label} — ${itemTransport.costHint}`}
+                              title={`${tx('Déplacement:')} ${tx(itemTransport.label)} — ${tx(itemTransport.costHint)}`}
                             >
                               <TransportIcon className="w-3 h-3 text-[#D97706]" />
-                              {itemTransport.label}
+                              {tx(itemTransport.label)}
                             </span>
                           )}
                         </div>
@@ -551,7 +553,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                             <button
                               onClick={() => handleStartEdit(item)}
                               className="rounded-lg p-1 text-[#B4AEA1] transition-colors hover:bg-[#FDF3E3] hover:text-[#D97706]"
-                              title="Modifier l'étape (lieu, heure, arrivée, départ)"
+                              title={tx("Modifier l'étape (lieu, heure, arrivée, départ)")}
                             >
                               <Edit2 className="w-4 h-4" />
                             </button>
@@ -559,7 +561,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                           <button
                             onClick={() => handleRemoveItem(selectedDayIndex, item.id)}
                             className="rounded-lg p-1 text-[#B4AEA1] transition-colors hover:bg-rose-50 hover:text-rose-600"
-                            title="Retirer du calendrier"
+                            title={tx('Retirer du calendrier')}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -570,17 +572,17 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                       {editingItemId === item.id && draft && (
                         <div className="grid grid-cols-1 gap-3 rounded-xl border-[1.5px] border-[#F0D9AE] bg-[#FAF8F3] p-3 sm:grid-cols-2 lg:grid-cols-5">
                           <label className="block sm:col-span-2 lg:col-span-1">
-                            <span className={editLabelClass}>Endroit</span>
+                            <span className={editLabelClass}>{tx('Endroit')}</span>
                             <select
                               value={draft.spotId}
                               onChange={(e) => setDraft({ ...draft, spotId: e.target.value })}
                               className={editFieldClass}
                             >
                               {Object.entries(groupedSpots).map(([cat, spots]) => (
-                                <optgroup key={cat} label={CATEGORY_LABELS[cat]?.name || cat}>
+                                <optgroup key={cat} label={tx(CATEGORY_LABELS[cat]?.name || cat)}>
                                   {spots.map((s) => (
                                     <option key={s.id} value={s.id}>
-                                      {s.title} — {s.city}
+                                      {tx(s.title)} — {tx(s.city)}
                                     </option>
                                   ))}
                                 </optgroup>
@@ -589,7 +591,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                           </label>
 
                           <label className="block">
-                            <span className={editLabelClass}>Créneau</span>
+                            <span className={editLabelClass}>{tx('Créneau')}</span>
                             <select
                               value={draft.timeSlot}
                               onChange={(e) => setDraft({ ...draft, timeSlot: e.target.value as TimeSlot })}
@@ -597,14 +599,14 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                             >
                               {(Object.keys(TIME_SLOT_LABELS) as TimeSlot[]).map((slot) => (
                                 <option key={slot} value={slot}>
-                                  {TIME_SLOT_LABELS[slot].label}
+                                  {tx(TIME_SLOT_LABELS[slot].label)}
                                 </option>
                               ))}
                             </select>
                           </label>
 
                           <label className="block">
-                            <span className={editLabelClass}>Heure</span>
+                            <span className={editLabelClass}>{tx('Heure')}</span>
                             <input
                               type="time"
                               value={draft.timeString}
@@ -614,7 +616,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                           </label>
 
                           <label className="block">
-                            <span className={editLabelClass}>Arrivée (début)</span>
+                            <span className={editLabelClass}>{tx('Arrivée (début)')}</span>
                             <input
                               type="time"
                               value={draft.arrivalTime}
@@ -624,7 +626,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                           </label>
 
                           <label className="block">
-                            <span className={editLabelClass}>Départ (fin)</span>
+                            <span className={editLabelClass}>{tx('Départ (fin)')}</span>
                             <input
                               type="time"
                               value={draft.departureTime}
@@ -635,17 +637,17 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
 
                           <label className="block sm:col-span-2 lg:col-span-1">
                             <span className={editLabelClass}>
-                              Déplacement (pour y aller)
+                              {tx('Déplacement (pour y aller)')}
                             </span>
                             <select
                               value={draft.transportMode}
                               onChange={(e) => setDraft({ ...draft, transportMode: e.target.value as TransportMode | '' })}
                               className={editFieldClass}
                             >
-                              <option value="">À définir (défaut: à pied)</option>
+                              <option value="">{tx('À définir (défaut: à pied)')}</option>
                               {TRANSPORT_OPTIONS.map((t) => (
                                 <option key={t.id} value={t.id}>
-                                  {t.label} — {t.costHint}
+                                  {tx(t.label)} — {tx(t.costHint)}
                                 </option>
                               ))}
                             </select>
@@ -656,14 +658,14 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                               onClick={handleCancelEdit}
                               className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#8A8578] transition-colors hover:text-[#0b1b2b]"
                             >
-                              Annuler
+                              {tx('Annuler')}
                             </button>
                             <button
                               onClick={() => handleSaveItem(selectedDayIndex, item.id)}
                               className="flex items-center gap-1.5 rounded-full bg-[#D97706] px-4 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#B45309]"
                             >
                               <Check className="w-3.5 h-3.5" />
-                              Enregistrer
+                              {tx('Enregistrer')}
                             </button>
                           </div>
                         </div>
@@ -677,7 +679,7 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                         <div className="relative h-32 overflow-hidden rounded-xl bg-[#E7E2D8] sm:h-[104px]">
                           <img
                             src={item.spot.imageUrl}
-                            alt={item.spot.title}
+                            alt={tx(item.spot.title)}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           <span className="absolute bottom-2 left-2 rounded-md bg-[#0b1b2b]/85 px-2 py-0.5 text-[10px] font-bold text-[#F59E0B] backdrop-blur-sm">
@@ -689,35 +691,35 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                           <div>
                             <div className="mb-1 flex flex-wrap items-center gap-2">
                               <span className="rounded-md bg-[#FDF3E3] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#B45309]">
-                                {CATEGORY_LABELS[item.spot.category]?.name || 'Lieu secret'}
+                                {tx(CATEGORY_LABELS[item.spot.category]?.name || 'Lieu secret')}
                               </span>
                               <span className="text-[11px] text-[#B4AEA1]">
-                                Durée: ~{item.spot.estimatedDurationMinutes} min
+                                {tx('Durée:')} ~{item.spot.estimatedDurationMinutes} {tx('min')}
                               </span>
                             </div>
 
                             <h3 className="font-editorial text-[18px] font-medium leading-snug text-[#0b1b2b] transition-colors group-hover:text-[#B45309]">
-                              {item.spot.title}
+                              {tx(item.spot.title)}
                             </h3>
 
                             <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#8A8578]">
                               <span className="flex items-center gap-1">
                                 <MapPin className="w-3 h-3 shrink-0 text-[#D97706]" />
-                                {item.spot.address}
+                                {tx(item.spot.address)}
                               </span>
                               <span className="flex items-center gap-1">
                                 <Clock className="w-3 h-3 shrink-0 text-[#D97706]" />
-                                {item.spot.bestTimeToVisit}
+                                {tx(item.spot.bestTimeToVisit)}
                               </span>
                               {!item.transportMode && (
                                 <span className="flex items-center gap-1 text-[#B4AEA1]">
-                                  Déplacement à définir
+                                  {tx('Déplacement à définir')}
                                 </span>
                               )}
                             </div>
 
                             <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#6E685C]">
-                              {item.spot.description}
+                              {tx(item.spot.description)}
                             </p>
                           </div>
 
@@ -725,8 +727,8 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                           <div className="flex items-start gap-2 rounded-r-lg border-l-[3px] border-[#F59E0B] bg-[#FDF3E3] py-2 pl-2.5 pr-3 text-[11px] leading-relaxed text-[#7A4A08]">
                             <Compass className="mt-0.5 w-3.5 h-3.5 shrink-0 text-[#D97706]" />
                             <div>
-                              <span className="font-bold">Astuce Secrète: </span>
-                              {item.spot.secretAccessHint}
+                              <span className="font-bold">{tx('Astuce Secrète:')} </span>
+                              {tx(item.spot.secretAccessHint)}
                             </div>
                           </div>
                         </div>
@@ -740,16 +742,16 @@ export const CalendarItineraryView: React.FC<CalendarItineraryViewProps> = ({
                     <div className="mb-3 ml-10 flex items-center gap-2 text-[11px] font-medium text-[#8A8578]">
                       <span className="h-px w-5 bg-[#E7E2D8]" aria-hidden="true" />
                       <ArrowRight className="w-3.5 h-3.5 text-[#D97706]" />
-                      <span>Trajet estimé: ~{distKm} km — ~{travelMin} min</span>
+                      <span>{tx('Trajet estimé:')} ~{distKm} {tx('km')} — ~{travelMin} {tx('min')}</span>
                       <span
                         className="flex items-center gap-1 font-semibold text-[#0b1b2b]"
-                        title={`Coût: ${travelTransport.costHint}`}
+                        title={`${tx('Coût:')} ${tx(travelTransport.costHint)}`}
                       >
                         {(() => {
                           const TI = TRANSPORT_ICONS[travelTransport.icon] || Navigation;
                           return <TI className="w-3 h-3 text-[#D97706]" />;
                         })()}
-                        {travelTransport.label}
+                        {tx(travelTransport.label)}
                       </span>
                       <span className="hidden h-px flex-1 bg-[#E7E2D8] sm:block" aria-hidden="true" />
                     </div>

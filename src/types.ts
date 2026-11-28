@@ -85,3 +85,22 @@ export interface VisitorPhoto {
   approved: boolean;
   createdAt: string;
 }
+
+export type VideoTheme = 'littoral' | 'patrimoine' | 'culture' | 'nature';
+
+export interface VideoClip {
+  id: string;
+  title: string;
+  location: string;
+  theme: VideoTheme;
+  description: string;
+  src: string;
+  poster: string;
+  duration: string;
+  credit: string;
+  creditUrl: string;
+  /** Plan utilisé dans la playlist d'accueil (ordre de la playlist). */
+  featured?: boolean;
+  /** Précision quand le plan est une illustration tournée hors du Bénin. */
+  note?: string;
+}
