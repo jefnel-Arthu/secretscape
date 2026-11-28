@@ -58,6 +58,19 @@ Les tests unitaires couvrent la logique pure du domaine dans `src/lib/` :
 
 ## Déploiement
 
+### Render (Blueprint)
+
+Le dépôt contient un `render.yaml` (service Docker `secretscape`, plan Free, région Francfort, healthcheck `/api/health`).
+
+1. Ouvrir le lien de déploiement : https://render.com/deploy?repo=https://github.com/jefnel-Arthu/secretscape&branch=main
+2. Connecter le compte GitHub Render si demandé, puis valider le Blueprint.
+3. Renseigner les variables secrètes lors de la création :
+   - `GEMINI_API_KEY` — clé Gemini (options IA ; le site fonctionne sans).
+   - `ADMIN_PASSWORD` — mot de passe de l'espace admin (sinon admin désactivé).
+4. Le service est disponible sur `https://secretscape.onrender.com` (URL exacte affichée dans le dashboard Render).
+
+Tout push sur `main` redéploie automatiquement le service. Le plan Free met le service en veille après 15 min d'inactivité et repart en ~1 min à la première requête.
+
 ### Docker (recommandé)
 
 ```bash
