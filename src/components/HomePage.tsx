@@ -145,7 +145,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="relative h-[100vh] min-h-[700px] flex items-center overflow-hidden bg-[#0b1b2b]">
         <HeroBackground />
         {/* Voile léger : sombre derrière le texte à gauche, quasi transparent à droite
-            pour laisser la vidéo et la plage apparentes. */}
+            pour laisser la cité lacustre apparente. */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b2b]/60 via-[#0b1b2b]/20 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b2b]/45 via-transparent to-transparent" />
 
@@ -192,14 +192,6 @@ export const HomePage: React.FC<HomePageProps> = ({
             <ArrowDown className="w-4 h-4" />
           </div>
         </div>
-        <a
-          href="https://youtu.be/wP5NJArnGKo"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute bottom-4 right-4 z-10 hidden text-[9px] text-white/45 transition-colors hover:text-white/80 sm:block"
-        >
-          {tx('Vidéo de fond : ZONE5 Plage de Cotonou · NR STUDIO Lab')}
-        </a>
       </section>
 
       {/* ═══════════════════════════════════════════════ MANIFESTE ═══ */}
