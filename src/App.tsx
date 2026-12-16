@@ -132,6 +132,10 @@ export default function App() {
   const [selectedSpotModal, setSelectedSpotModal] = useState<HiddenSpot | null>(null);
   /** Fiche affichée comme page dédiée, comme sur le portail officiel. */
   const [detailSpotPage, setDetailSpotPage] = useState<HiddenSpot | null>(null);
+  /** Visuel exact de la carte « Où aller » cliquée, utilisé en fond du hero. */
+  const [detailSpotHeroImage, setDetailSpotHeroImage] = useState<string | null>(null);
+  /** Visuels de la rangée cliquée : le hero les fait défiler automatiquement. */
+  const [detailSpotCarousel, setDetailSpotCarousel] = useState<string[] | null>(null);
   const [isAddSpotModalOpen, setIsAddSpotModalOpen] = useState<boolean>(false);
   const [navigationSpot, setNavigationSpot] = useState<HiddenSpot | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -381,7 +385,7 @@ export default function App() {
 
       {/* Header */}
       <Header
-        forceOverHero={Boolean(detailSpotPage)}
+        forceOverHero={Boolean(detailSpotPage) || activeTab === 'about'}
         activeTab={activeTab}
         setActiveTab={(tab) => {
           if (tab === 'addSpot') {
@@ -390,6 +394,8 @@ export default function App() {
             setActiveTab('admin');
           } else {
             setDetailSpotPage(null);
+            setDetailSpotHeroImage(null);
+            setDetailSpotCarousel(null);
             if (tab === 'souvenirs') setVisitorPhotoInitialSpot(null);
             if (tab === 'calendar') setCalendarView('planner');
             setActiveTab(tab);
@@ -404,14 +410,28 @@ export default function App() {
           mode="page"
           spot={detailSpotPage}
           allSpots={spots}
-          onOpenSpot={(nextSpot) => setDetailSpotPage(nextSpot)}
-          onClose={() => setDetailSpotPage(null)}
+          heroImage={detailSpotHeroImage ?? undefined}
+          carouselImages={detailSpotCarousel ?? undefined}
+          onOpenSpot={(nextSpot) => {
+            setDetailSpotHeroImage(null);
+            setDetailSpotCarousel(null);
+            setDetailSpotPage(nextSpot);
+          }}
+          onClose={() => {
+            setDetailSpotPage(null);
+            setDetailSpotHeroImage(null);
+            setDetailSpotCarousel(null);
+          }}
           onBack={() => {
             setDetailSpotPage(null);
+            setDetailSpotHeroImage(null);
+            setDetailSpotCarousel(null);
             setActiveTab('whereToGo');
           }}
           onBook={() => {
             setDetailSpotPage(null);
+            setDetailSpotHeroImage(null);
+            setDetailSpotCarousel(null);
             setActiveTab('contact');
           }}
           onAddToCalendar={(spot) => handleAddToCalendar(spot)}
@@ -420,6 +440,8 @@ export default function App() {
           onViewAllPhotos={(spot) => {
             setVisitorPhotoInitialSpot(spot.id);
             setDetailSpotPage(null);
+            setDetailSpotHeroImage(null);
+            setDetailSpotCarousel(null);
             setActiveTab('souvenirs');
           }}
           isFavorite={favorites.includes(detailSpotPage.id)}
@@ -622,9 +644,13 @@ export default function App() {
         {/* Where to go View */}
         {activeTab === 'whereToGo' && (
           <WhereToGoView
-            onOpenSpot={(spotId) => {
+            onOpenSpot={(spotId, image, carousel) => {
               const spot = spots.find((item) => item.id === spotId);
-              if (spot) setDetailSpotPage(spot);
+              if (spot) {
+                setDetailSpotHeroImage(image ?? null);
+                setDetailSpotCarousel(carousel ?? null);
+                setDetailSpotPage(spot);
+              }
             }}
           />
         )}

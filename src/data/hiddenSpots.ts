@@ -15,7 +15,7 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: "L'arène se visite en journée ; demandez au gardien d'accéder aux gradins pour la vue d'ensemble.",
     bestTimeToVisit: 'En fin de matinée, avant la chaleur',
     estimatedDurationMinutes: 60,
-    imageUrl: '/images/localized/ouidah-7f9923.jpg',
+    imageUrl: '/images/localized/arene-ouidah.jpg',
     tags: ['Art', 'Culture', 'Vodun', 'Ouidah'],
     rating: 4.7,
     reviewCount: 96,
@@ -2421,26 +2421,6 @@ const RAW_SPOTS: HiddenSpot[] = [
     reviewCount: 16,
     crowdLevel: 'faible'
   },
-  {
-    id: 'spot-sosoden-cotonou',
-    title: 'Sosodèn',
-    subtitle: "Quartier historique et authentique",
-    category: 'sites',
-    city: 'Cotonou',
-    region: 'Littoral',
-    coordinates: { lat: 6.3597, lng: 2.4442 },
-    address: 'Quartier Sosodèn, Cotonou',
-    secretLevel: 'moyen',
-    description: "Quartier historique et authentique vous invite à vivre une expérience authentique à Cotonou, Littoral. Découvrez Quartier historique et authentique, un site touristique incontournable à Cotonou, Littoral. Ce lieu se distingue par son ambiance et l’intérêt qu’il présente pour les voyageurs en quête de découverte.\n\nSur place, prenez le temps d’explorer, d’observer les détails et de profiter de l’atmosphère locale. C’est une étape agréable à intégrer à votre itinéraire.\n\nPrévoyez un peu de temps pour profiter pleinement de la visite et de son cadre. Une belle occasion d’enrichir votre découverte du Bénin avec une halte mémorable.",
-    secretAccessHint: "À explorer à pied pour ressentir au mieux l'authenticité du quartier.",
-    bestTimeToVisit: 'Le matin',
-    estimatedDurationMinutes: 60,
-    imageUrl: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80',
-    tags: ['Quartier', 'Authentique', 'Balade', 'Cotonou'],
-    rating: 4.6,
-    reviewCount: 21,
-    crowdLevel: 'modéré'
-  },
 
   {
     id: 'spot-makoomba',
@@ -3078,7 +3058,7 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: 'Son bar et sa piscine sont accessibles même si vous n’y dormez pas ; c’est un excellent point de départ pour découvrir la Marina.',
     bestTimeToVisit: 'Toute l’année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/97/20131010-DSC_3179_%2810310832753%29.jpg',
+    imageUrl: '/images/localized/novotel-cotonou-orisha.jpg',
     tags: ['Hôtel', 'Novotel', 'Marina', 'Cotonou'],
     rating: 4.2,
     reviewCount: 280,
@@ -4218,30 +4198,30 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: 'Prévoyez du liquide pour l’acompte, les terminaux ne fonctionnent pas toujours.',
     bestTimeToVisit: 'Toute l\'année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Vue_de_loin_de_Sun_Beach_Hotel_Cotonou%2C_B%C3%A9nin.jpg/1280px-Vue_de_loin_de_Sun_Beach_Hotel_Cotonou%2C_B%C3%A9nin.jpg',
+    imageUrl: '/images/localized/hotel-zenith-cotonou.jpg',
     tags: ['Hôtel', 'Cotonou', 'Littoral'],
     rating: 4.1,
     reviewCount: 307,
     crowdLevel: 'modéré'
   },
   {
-    id: 'spot-hotel-hotel-meljomar',
-    title: 'Hôtel MelJomar',
+    id: 'spot-hotel-glory-palace',
+    title: 'Glory Palace Hotel',
     subtitle: 'Une halte à Cotonou',
     category: 'hotels',
     city: 'Cotonou',
     region: 'Littoral',
-    coordinates: { lat: 6.3622629, lng: 2.427767 },
-    address: 'Cotonou, Bénin',
+    coordinates: { lat: 6.3775425, lng: 2.4064561 },
+    address: 'Rue 329B, Agontinkon, Cotonou',
     secretLevel: 'facile',
-    description: "Hôtel MelJomar vous invite à vivre une expérience authentique à Cotonou, Littoral. Une halte à Cotonou Ce lieu se distingue par son ambiance et l’intérêt qu’il présente pour les voyageurs en quête de découverte.\n\nSur place, prenez le temps d’explorer, d’observer les détails et de profiter de l’atmosphère locale. C’est une étape agréable à intégrer à votre itinéraire.\n\nPrévoyez un peu de temps pour profiter pleinement de la visite et de son cadre. Une belle occasion d’enrichir votre découverte du Bénin avec une halte mémorable.",
-    secretAccessHint: 'Réservez en fin de journée pour négocier un meilleur tarif hors saison.',
-    bestTimeToVisit: 'Toute l\'année',
+    description: "Glory Palace Hotel vous invite à vivre une expérience authentique à Cotonou, Littoral. Une halte à Cotonou Ce lieu se distingue par son ambiance et l’intérêt qu’il présente pour les voyageurs en quête de découverte.\n\nSur place, prenez le temps d’explorer, d’observer les détails et de profiter de l’atmosphère locale. C’est une étape agréable à intégrer à votre itinéraire.\n\nPrévoyez un peu de temps pour profiter pleinement de la visite et de son cadre. Une belle occasion d’enrichir votre découverte du Bénin avec une halte mémorable.",
+    secretAccessHint: 'Demandez une chambre côté jardin, plus calme ; l’hôtel est récent et bien situé pour rayonner dans Cotonou.',
+    bestTimeToVisit: 'Toute l’année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Sun_Beach_Hotel_Cotonou%2C_B%C3%A9nin.jpg/1280px-Sun_Beach_Hotel_Cotonou%2C_B%C3%A9nin.jpg',
+    imageUrl: '/images/localized/hotel-glory-palace-cotonou.jpg',
     tags: ['Hôtel', 'Cotonou', 'Littoral'],
-    rating: 4,
-    reviewCount: 201,
+    rating: 4.4,
+    reviewCount: 96,
     crowdLevel: 'modéré'
   },
   {
@@ -4638,7 +4618,7 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: 'Arrivez avant la tombée de la nuit, l\'accès est plus simple à trouver de jour.',
     bestTimeToVisit: 'Toute l\'année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/H%C3%B4tel_sur_l%27eau_%C3%A0_Ganvi%C3%A9_au_B%C3%A9nin.jpg/1280px-H%C3%B4tel_sur_l%27eau_%C3%A0_Ganvi%C3%A9_au_B%C3%A9nin.jpg',
+    imageUrl: '/images/localized/chez-m-ganvie.jpg',
     tags: ['Auberge', 'Ganvié', 'Atlantique'],
     rating: 4.3,
     reviewCount: 71,
@@ -4778,7 +4758,7 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: 'Demandez une chambre côté cour, plus calme.',
     bestTimeToVisit: 'Toute l\'année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Bungalows_on_E_2nd_Marshfield_Wisc.jpg/1280px-Bungalows_on_E_2nd_Marshfield_Wisc.jpg',
+    imageUrl: '/images/localized/hotel-houdegbe-bopa.jpg',
     tags: ['Hôtel', 'Bopa', 'Mono'],
     rating: 3.5,
     reviewCount: 103,
@@ -4798,7 +4778,7 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: 'Prévenez de votre arrivée par téléphone : l\'accueil n\'est pas toujours ouvert en journée.',
     bestTimeToVisit: 'Toute l\'année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Bungalowsiedlung_Gunzenberg.jpg/1280px-Bungalowsiedlung_Gunzenberg.jpg',
+    imageUrl: '/images/localized/chez-theo-possotome.jpg',
     tags: ['Auberge', 'Possotomé', 'Mono'],
     rating: 4,
     reviewCount: 177,
@@ -4818,7 +4798,7 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: 'Demandez une chambre côté cour, plus calme.',
     bestTimeToVisit: 'Toute l\'année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/CPO_Bungalow_90_set_amongst_trees%2C_with_the_USS_Missouri_in_the_background._%288b2728d3-1356-4e6e-b6d1-87d520729351%29.png',
+    imageUrl: '/images/localized/le-link-lokossa.jpg',
     tags: ['Hôtel', 'Lokossa', 'Mono'],
     rating: 4.4,
     reviewCount: 268,
@@ -4958,7 +4938,7 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: 'Arrivez avant la tombée de la nuit, l\'accès est plus simple à trouver de jour.',
     bestTimeToVisit: 'Toute l\'année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/09/Al_Mahra_Resort.png',
+    imageUrl: '/images/localized/la-boussole-dassa.jpg',
     tags: ['Auberge', 'Dassa-Zoumé', 'Collines'],
     rating: 3.5,
     reviewCount: 244,
@@ -5298,7 +5278,7 @@ const RAW_SPOTS: HiddenSpot[] = [
     secretAccessHint: 'Arrivez avant la tombée de la nuit, l\'accès est plus simple à trouver de jour.',
     bestTimeToVisit: 'Toute l\'année',
     estimatedDurationMinutes: 120,
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Layfayette_Motel_All_June_19_2019-02-03_0798_A300.jpg/1280px-Layfayette_Motel_All_June_19_2019-02-03_0798_A300.jpg',
+    imageUrl: '/images/localized/auberge-soeurs-tanguieta.jpg',
     tags: ['Auberge', 'Tanguiéta', 'Atacora'],
     rating: 3.9,
     reviewCount: 80,
@@ -6018,7 +5998,7 @@ export const REAL_IMAGES: Record<string, string> = {
   'spot-dassa-1': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Vue_de_Dassa_depuis_la_colline_de_Kamat%C3%A9.jpg/1280px-Vue_de_Dassa_depuis_la_colline_de_Kamat%C3%A9.jpg',
   'spot-cotonou-zinsou': 'https://upload.wikimedia.org/wikipedia/commons/4/49/Fondation_Zinsou_in_Cotonou_2015.jpg',
   'spot-ouidah-fort': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Fort_of_S%C3%A3o_Jo%C3%A3o_Baptista_de_Ajud%C3%A1_%281890%29.jpg/1280px-Fort_of_S%C3%A3o_Jo%C3%A3o_Baptista_de_Ajud%C3%A1_%281890%29.jpg',
-  'spot-ouidah-kpasse': 'https://upload.wikimedia.org/wikipedia/commons/e/e0/For%C3%AAt_sacr%C3%A9e_de_Kpass%C3%A8_01.jpg',
+  'spot-ouidah-kpasse': '/images/localized/kpasse-foret.jpg',
   'spot-ouidah-musee-vodun': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Vodoun_Porto_Novo_05.jpg/1280px-Vodoun_Porto_Novo_05.jpg',
   'spot-portonovo-honme': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Front_yard_Musee_Honme_Porto_Novo_Benin_Dec_2017.jpg/1280px-Front_yard_Musee_Honme_Porto_Novo_Benin_Dec_2017.jpg',
   'spot-portonovo-ethnographique': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Gate_of_Porto_Novo_ethnographic_museum_Benin_Dec_2017.jpg/1280px-Gate_of_Porto_Novo_ethnographic_museum_Benin_Dec_2017.jpg',
@@ -6072,7 +6052,8 @@ export const REAL_IMAGES: Record<string, string> = {
   'spot-kedjenou': 'https://upload.wikimedia.org/wikipedia/commons/c/c0/Kedjenou_de_Poisson.JPG',
   'spot-chez-jb': 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Riz_gras_%C3%A0_la_viande_de_boeuf.JPG',
   'spot-chill-n-grill': '/images/localized/spot-chill-n-grill-d77a00.jpg',
-  'spot-rin-restaurant': '/images/localized/spot-rin-restaurant-d29340.webp',  'spot-la-villa-classic': '/images/villa-classic.jpg',
+  'spot-rin-restaurant': '/images/localized/spot-rin-restaurant-d29340.webp',
+  'spot-la-villa-classic': '/images/villa-classic.jpg',
   'spot-314-atelier': '/images/314-atelier.jpg',
   'spot-nouveaux-alizes': '/images/nouveaux-alizes.jpg',
   'spot-cali-cali-togbin': '/images/cali-cali.jpg',
@@ -6086,7 +6067,7 @@ export const REAL_IMAGES: Record<string, string> = {
   'spot-ci-gusta': '/images/ci-gusta.jpg',
   'spot-cornetto': '/images/cornetto.jpg',
   'spot-le-matelot': '/images/le-matelot.webp',
-  'spot-didis-garden': '/images/didis-garden.webp',
+  'spot-didis-garden': '/images/localized/didis-garden-togbin.jpg',
   'spot-skyline-resto': '/images/skyline.webp',
   'spot-la-kribienne': '/images/kribienne.webp',
   'spot-lyte-food': '/images/lyte-food.webp',
@@ -6143,7 +6124,7 @@ export const REAL_IMAGES: Record<string, string> = {
   'spot-ouidah-souza': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Maison_de_la_famille_de_Souza%2C_%C3%A0_Ouidah.jpg/1280px-Maison_de_la_famille_de_Souza%2C_%C3%A0_Ouidah.jpg',
   'spot-family-beach': '/images/localized/spot-family-beach-302da9.jpg',
   'spot-eldorado-beach': '/images/localized/spot-eldorado-beach-b9cb6c.jpg',
-  'spot-hotel-novotel': 'https://upload.wikimedia.org/wikipedia/commons/e/e5/Boulevard_de_la_Marina.jpg',
+  'spot-hotel-novotel': '/images/localized/novotel-cotonou-orisha.jpg',
   'spot-casino-partouche': '/images/localized/spot-casino-partouche-775a6b.jpg',
   'spot-le-black': '/images/club-le-black.jpg',
   'spot-vip-club': '/images/club-vip.jpg',
@@ -6161,9 +6142,28 @@ export const REAL_IMAGES: Record<string, string> = {
   'spot-homeboy': '/images/localized/spot-homeboy-bdeeba.jpg'
 };
 
-export const INITIAL_HIDDEN_SPOTS: HiddenSpot[] = RAW_SPOTS.map((spot) =>
-  REAL_IMAGES[spot.id] ? { ...spot, imageUrl: REAL_IMAGES[spot.id] } : spot
-);
+/**
+ * Photos propres à un lieu. Le hero d'une fiche ne fait défiler que celles-ci :
+ * jamais les images d'autres villes ou d'autres lieux.
+ */
+const GALLERIES: Record<string, string[]> = {
+  'spot-ouidah-arene': [
+    '/images/localized/arene-ouidah-2.jpg',
+    '/images/localized/arene-ouidah-3.jpg',
+  ],
+  'spot-ganvie-1': [
+    '/images/localized/ganvie-5096cd.jpg',
+    '/images/localized/ganvie-6b0090.jpg',
+  ],
+  'spot-ouidah-porte': ['/images/localized/ouidah-porte-non-retour.jpg'],
+};
+
+export const INITIAL_HIDDEN_SPOTS: HiddenSpot[] = RAW_SPOTS.map((spot) => {
+  const withRealImage = REAL_IMAGES[spot.id] ? { ...spot, imageUrl: REAL_IMAGES[spot.id] } : spot;
+  return GALLERIES[spot.id]
+    ? { ...withRealImage, galleryImages: GALLERIES[spot.id] }
+    : withRealImage;
+});
 
 export const CATEGORY_LABELS: Record<string, { name: string; icon: string; color: string; bg: string }> = {
   plages: { name: 'Plages', icon: 'Waves', color: 'text-sky-700', bg: 'bg-sky-100' },

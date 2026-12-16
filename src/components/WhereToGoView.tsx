@@ -1,137 +1,147 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Compass, MapPin } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { OptimizedImage } from './OptimizedImage';
+import { CARD_GALLERIES, SPOT_GALLERIES } from '../data/spotGalleries';
 
 interface WhereToGoViewProps {
-  /** Ouvre la fiche détaillée d'un lieu, exactement comme sur le portail officiel. */
-  onOpenSpot: (spotId: string) => void;
+  /** Ouvre la fiche détaillée d'un lieu avec le visuel cliqué et le carrousel des autres villes. */
+  onOpenSpot: (spotId: string, image?: string, carousel?: string[]) => void;
 }
 
-type Card = {
+export type WhereToGoCard = {
   key: string;
   title: string;
   image: string;
   target: string;
+  /** Autres photos du même lieu, pour le carrousel de la fiche. */
+  gallery?: string[];
 };
+
+/** Expériences mises en avant dans la colonne de gauche. */
+export const INSPIRATION_CARDS: WhereToGoCard[] = [
+  {
+    key: 'ganvie',
+    title: 'Ganvié',
+    image: '/images/localized/ganvie-6b0090.jpg',
+    target: 'spot-ganvie-1',
+  },
+  {
+    key: 'arene-ouidah',
+    title: 'L’Arène de Ouidah',
+    image: '/images/localized/arene-ouidah.jpg',
+    target: 'spot-ouidah-arene',
+  },
+  {
+    key: 'amazone',
+    title: 'L’Esplanade de l’Amazone',
+    image: '/images/gallery/plage-amazone.jpg',
+    target: 'spot-amazone-esplanade',
+  },
+  {
+    key: 'bouche-roy',
+    title: 'La Bouche du Roy',
+    image: '/images/localized/spot-grandpopo-bouche-3f6adc.jpg',
+    target: 'spot-grandpopo-bouche',
+  },
+  {
+    key: 'kpasse',
+    title: 'La Forêt sacrée de Kpassè',
+    image: '/images/localized/kpasse-foret.jpg',
+    target: 'spot-ouidah-kpasse',
+  },
+  {
+    key: 'mosquee',
+    title: 'La Grande Mosquée afro-brésilienne de Porto-Novo',
+    image: '/images/localized/porto-novo-mosquee.jpg',
+    target: 'spot-portonovo-mosquee',
+  },
+  {
+    key: 'porte',
+    title: 'La Porte du Non-Retour',
+    image: '/images/localized/spot-ouidah-porte-7b413a.jpg',
+    target: 'spot-ouidah-porte',
+  },
+  {
+    key: 'riviere',
+    title: 'La Rivière Noire',
+    image: '/images/localized/spot-riviere-noire-cotonou-13f64a-800.jpg',
+    target: 'spot-riviere-noire-cotonou',
+  },
+  {
+    key: 'captifs',
+    title: 'La Route des Captifs',
+    image: '/images/localized/gallery-captifs-1.jpg',
+    target: 'spot-ouidah-route-captifs',
+  },
+].map((card) => ({
+  ...card,
+  gallery: (SPOT_GALLERIES[card.target] ?? []).slice(1),
+}));
+
+/** Villes proposées dans la colonne de droite. */
+export const CITY_CARDS: WhereToGoCard[] = [
+  {
+    key: 'cotonou',
+    title: 'Cotonou',
+    image: '/images/localized/cotonou-15460d.jpg',
+    target: 'spot-cotonou-zinsou',
+  },
+  {
+    key: 'ouidah',
+    title: 'Ouidah',
+    image: '/images/gallery/ouidah-rond-point.jpg',
+    target: 'spot-ouidah-porte',
+  },
+  {
+    key: 'porto-novo',
+    title: 'Porto-Novo',
+    image: '/images/localized/porto-novo-mosquee.jpg',
+    target: 'spot-portonovo-mosquee',
+  },
+  {
+    key: 'so-ava',
+    title: 'Sô-Ava (Ganvié)',
+    image: '/images/localized/ganvie-5096cd.jpg',
+    target: 'spot-ganvie-1',
+  },
+  {
+    key: 'grand-popo',
+    title: 'Grand-Popo',
+    image: '/images/localized/grand-popo-3a6ca6.jpg',
+    target: 'spot-grandpopo-bouche',
+  },
+  {
+    key: 'abomey',
+    title: 'Abomey',
+    image: '/images/localized/abomey-palais.jpg',
+    target: 'spot-abomey-1',
+  },
+  {
+    key: 'dassa',
+    title: 'Dassa-Zoumè',
+    image: '/images/localized/dassa-collines.jpg',
+    target: 'spot-dassa-1',
+  },
+  {
+    key: 'natitingou',
+    title: 'Natitingou',
+    image: '/images/localized/savane-du-parc-national-de-la-pendjari-390588.jpg',
+    target: 'spot-kota',
+  },
+].map((card) => ({
+  ...card,
+  gallery: (CARD_GALLERIES[card.key] ?? []).slice(1),
+}));
+
+/** Intervalle entre deux glissements automatiques des carrousels. */
+const AUTO_SCROLL_DELAY = 3800;
+/** Pause après une interaction manuelle (molette, glissement au doigt). */
+const MANUAL_PAUSE = 6000;
 
 /** Vue « Où aller » : panneau éditorial à deux colonnes, façon portail officiel. */
 export const WhereToGoView: React.FC<WhereToGoViewProps> = ({ onOpenSpot }) => {
   const { tx } = useLanguage();
-
-  const inspirations: Card[] = useMemo(
-    () => [
-      {
-        key: 'ganvie',
-        title: 'Ganvié',
-        image: '/images/localized/ganvie-6b0090.jpg',
-        target: 'spot-ganvie-1',
-      },
-      {
-        key: 'arene-ouidah',
-        title: 'L’Arène de Ouidah',
-        image: '/images/localized/ouidah-7f9923.jpg',
-        target: 'spot-ouidah-arene',
-      },
-      {
-        key: 'amazone',
-        title: 'L’Esplanade de l’Amazone',
-        image: '/images/gallery/plage-amazone.jpg',
-        target: 'spot-amazone-esplanade',
-      },
-      {
-        key: 'bouche-roy',
-        title: 'La Bouche du Roy',
-        image: '/images/localized/spot-grandpopo-bouche-3f6adc.jpg',
-        target: 'spot-grandpopo-bouche',
-      },
-      {
-        key: 'kpasse',
-        title: 'La Forêt sacrée de Kpassè',
-        image: '/images/localized/spot-ouidah-pythons-d329cb.jpg',
-        target: 'spot-ouidah-kpasse',
-      },
-      {
-        key: 'mosquee',
-        title: 'La Grande Mosquée afro-brésilienne de Porto-Novo',
-        image: '/images/localized/porto-novo-mosquee.jpg',
-        target: 'spot-portonovo-mosquee',
-      },
-      {
-        key: 'porte',
-        title: 'La Porte du Non-Retour',
-        image: '/images/localized/spot-ouidah-porte-7b413a.jpg',
-        target: 'spot-ouidah-porte',
-      },
-      {
-        key: 'riviere',
-        title: 'La Rivière Noire',
-        image: '/images/localized/spot-riviere-noire-cotonou-13f64a-800.jpg',
-        target: 'spot-riviere-noire-cotonou',
-      },
-      {
-        key: 'captifs',
-        title: 'La Route des Captifs',
-        image: '/images/localized/ouidah-porte-non-retour.jpg',
-        target: 'spot-ouidah-route-captifs',
-      },
-    ],
-    []
-  );
-
-  const cities: Card[] = useMemo(
-    () => [
-      {
-        key: 'cotonou',
-        title: 'Cotonou',
-        image: '/images/localized/cotonou-15460d.jpg',
-        target: 'spot-cotonou-zinsou',
-      },
-      {
-        key: 'ouidah',
-        title: 'Ouidah',
-        image: '/images/localized/ouidah-7f9923.jpg',
-        target: 'spot-ouidah-porte',
-      },
-      {
-        key: 'porto-novo',
-        title: 'Porto-Novo',
-        image: '/images/localized/porto-novo-mosquee.jpg',
-        target: 'spot-portonovo-mosquee',
-      },
-      {
-        key: 'so-ava',
-        title: 'Sô-Ava (Ganvié)',
-        image: '/images/localized/ganvie-5096cd.jpg',
-        target: 'spot-ganvie-1',
-      },
-      {
-        key: 'grand-popo',
-        title: 'Grand-Popo',
-        image: '/images/localized/grand-popo-3a6ca6.jpg',
-        target: 'spot-grandpopo-bouche',
-      },
-      {
-        key: 'abomey',
-        title: 'Abomey',
-        image: '/images/localized/abomey-palais.jpg',
-        target: 'spot-abomey-1',
-      },
-      {
-        key: 'dassa',
-        title: 'Dassa-Zoumè',
-        image: '/images/localized/dassa-collines.jpg',
-        target: 'spot-dassa-1',
-      },
-      {
-        key: 'natitingou',
-        title: 'Natitingou',
-        image: '/images/localized/savane-du-parc-national-de-la-pendjari-390588.jpg',
-        target: 'spot-kota',
-      },
-    ],
-    []
-  );
 
   return (
     <section className="relative min-h-[70vh] overflow-hidden bg-[#F6F3EE] px-4 pb-16 pt-12 sm:px-6 lg:px-8">
@@ -142,9 +152,6 @@ export const WhereToGoView: React.FC<WhereToGoViewProps> = ({ onOpenSpot }) => {
 
       <div className="relative mx-auto max-w-7xl">
         <div className="mb-10 text-center">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#B07A1E]">
-            {tx('Cap Bénin · Guide de voyage')}
-          </p>
           <h1 className="font-display text-3xl font-extrabold leading-tight text-[#11382E] sm:text-5xl">
             {tx('Où aller au Bénin ?')}
           </h1>
@@ -159,7 +166,7 @@ export const WhereToGoView: React.FC<WhereToGoViewProps> = ({ onOpenSpot }) => {
             eyebrow="Inspirations"
             heading="Des expériences à vivre"
             icon={<Compass className="h-5 w-5" />}
-            cards={inspirations}
+            cards={INSPIRATION_CARDS}
             onSelect={onOpenSpot}
             tx={tx}
           />
@@ -167,7 +174,7 @@ export const WhereToGoView: React.FC<WhereToGoViewProps> = ({ onOpenSpot }) => {
             eyebrow="Villes"
             heading="Des escales à explorer"
             icon={<MapPin className="h-5 w-5" />}
-            cards={cities}
+            cards={CITY_CARDS}
             onSelect={onOpenSpot}
             tx={tx}
           />
@@ -181,14 +188,17 @@ type RowProps = {
   eyebrow: string;
   heading: string;
   icon: React.ReactNode;
-  cards: Card[];
-  onSelect: (spotId: string) => void;
+  cards: WhereToGoCard[];
+  onSelect: (spotId: string, image?: string, carousel?: string[]) => void;
   tx: (text: string) => string;
 };
 
 const WhereToGoRow: React.FC<RowProps> = ({ eyebrow, heading, icon, cards, onSelect, tx }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+  const [paused, setPaused] = useState(false);
+  /** Interaction manuelle récente : on laisse la main à l'utilisateur un moment. */
+  const manualUntil = useRef(0);
 
   const updateProgress = () => {
     const element = scrollRef.current;
@@ -200,11 +210,48 @@ const WhereToGoRow: React.FC<RowProps> = ({ eyebrow, heading, icon, cards, onSel
   const scroll = (direction: -1 | 1) => {
     const element = scrollRef.current;
     if (!element) return;
+    manualUntil.current = Date.now() + MANUAL_PAUSE;
     element.scrollBy({ left: direction * element.clientWidth * 0.75, behavior: 'smooth' });
   };
 
+  /* Défilement automatique : le carrousel avance tout seul, puis revient au début. */
+  useEffect(() => {
+    const element = scrollRef.current;
+    if (!element || paused) return undefined;
+    if (typeof window === 'undefined') return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const step = () => {
+      const first = element.firstElementChild as HTMLElement | null;
+      const gap = 16;
+      return (first?.offsetWidth ?? element.clientWidth * 0.75) + gap;
+    };
+
+    const timer = window.setInterval(() => {
+      if (document.hidden || Date.now() < manualUntil.current) return;
+      const max = element.scrollWidth - element.clientWidth;
+      if (max <= 4) return;
+      if (element.scrollLeft >= max - 4) {
+        element.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        element.scrollBy({ left: Math.min(step(), max - element.scrollLeft), behavior: 'smooth' });
+      }
+    }, AUTO_SCROLL_DELAY);
+
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  /** Images proposées au hero de la fiche : celles du lieu cliqué, rien d'autre. */
+  const galleryFor = (card: WhereToGoCard) => card.gallery;
+
   return (
-    <div className="min-w-0">
+    <div
+      className="min-w-0"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#B07A1E]">
@@ -256,13 +303,19 @@ const WhereToGoRow: React.FC<RowProps> = ({ eyebrow, heading, icon, cards, onSel
         <div
           ref={scrollRef}
           onScroll={updateProgress}
+          onTouchStart={() => {
+            manualUntil.current = Date.now() + MANUAL_PAUSE;
+          }}
+          onWheel={() => {
+            manualUntil.current = Date.now() + MANUAL_PAUSE;
+          }}
           className="scrollbar-none flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
         >
           {cards.map((card, index) => (
             <button
               key={card.key}
               type="button"
-              onClick={() => onSelect(card.target)}
+              onClick={() => onSelect(card.target, card.image, galleryFor(card))}
               className="group/card relative block w-[72%] shrink-0 snap-start text-left sm:w-[46%] lg:w-[calc((100%-2rem)/3)]"
               title={tx(card.title)}
             >

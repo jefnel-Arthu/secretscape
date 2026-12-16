@@ -5,9 +5,7 @@ import { OptimizedImage } from './OptimizedImage';
 import { SignatureExperiences } from './home/SignatureExperiences';
 import { DestinationsSignature } from './home/DestinationsSignature';
 import { HeroBackground } from './home/HeroBackground';
-import { PhotoStripSection } from './home/PhotoStripSection';
 import { CircuitsSection } from './home/CircuitsSection';
-import { ExcursionsSection } from './home/ExcursionsSection';
 import { PressSection } from './home/PressSection';
 import { WhyUsSection } from './home/WhyUsSection';
 import {
@@ -195,7 +193,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ═══════════════════════════════════════════════ MANIFESTE ═══ */}
-      <section className="bg-[#F6F3EE] py-16 sm:py-24">
+      <section className="bg-[#F6F3EE] py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="relative">
@@ -239,9 +237,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ═══════════════════════════════════════════════ DESTINATIONS ═══ */}
       <DestinationsSignature countsByCity={countsByCity} onExploreCity={onNavigateToCity} />
 
-      {/* ═══════════════════════════════════════════════ BANDE PHOTO ═══ */}
-      <PhotoStripSection />
-
       {/* ═══════════════════════════════════════════════ CATÉGORIES ═══ */}
       <section className="bg-white py-16 sm:py-20 border-y border-stone-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -276,9 +271,6 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* ═══════════════════════════════════════════════ CIRCUITS ═══ */}
       <CircuitsSection onNavigate={onNavigate} />
-
-      {/* ═══════════════════════════════════════════════ EXCURSIONS ═══ */}
-      <ExcursionsSection onNavigate={onNavigate} />
 
       {/* ═══════════════════════════════════════════════ PRESSE ═══ */}
       <PressSection />
@@ -340,21 +332,21 @@ export const HomePage: React.FC<HomePageProps> = ({
       <WhyUsSection onNavigate={onNavigate} />
 
       {/* ═══════════════════════════════════════════════ COMMENT ÇA MARCHE ═══ */}
-      <section className="py-24 bg-stone-900 relative overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-amber-500/3 rounded-full blur-3xl pointer-events-none" />
+      <section className="py-20 sm:py-28 bg-[#F6F3EE] relative overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#11382E]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-[#D9A441]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16 space-y-3">
-            <span className="text-xs font-bold text-amber-400 tracking-[3px] uppercase">{tx('Comment ça marche')}</span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-white">
+            <span className="text-xs font-bold text-[#B07A1E] tracking-[3px] uppercase">{tx('Comment ça marche')}</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#11382E]">
               {tx('Votre voyage en 3 étapes')}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 relative">
             {/* Connecting line */}
-            <div className="hidden sm:block absolute top-10 left-[20%] right-[20%] h-px bg-gradient-to-r from-transparent via-amber-500/30 to-transparent" />
+            <div className="hidden sm:block absolute top-10 left-[20%] right-[20%] h-px bg-gradient-to-r from-transparent via-[#D9A441]/40 to-transparent" />
 
             {[
               {
@@ -376,16 +368,16 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div key={title} className="relative text-center space-y-5 px-4">
                 {/* Step number */}
                 <div className="relative mx-auto w-20 h-20">
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl rotate-6 opacity-20" />
-                  <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-stone-800 to-stone-900 border border-amber-500/30 flex items-center justify-center shadow-xl shadow-amber-500/10">
-                    <Icon className="w-9 h-9 text-amber-400" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#D9A441] to-orange-500 rounded-2xl rotate-6 opacity-20" />
+                  <div className="relative w-20 h-20 rounded-2xl bg-white border border-stone-200 flex items-center justify-center shadow-lg shadow-stone-900/5">
+                    <Icon className="w-9 h-9 text-[#11382E]" />
                   </div>
-                  <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-amber-500 text-stone-950 text-xs font-black flex items-center justify-center shadow-lg shadow-amber-500/30">
+                  <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#D9A441] text-stone-950 text-xs font-black flex items-center justify-center shadow-lg shadow-amber-500/20">
                     {idx + 1}
                   </div>
                 </div>
-                <h3 className="font-serif font-medium text-xl text-white">{tx(title)}</h3>
-                <p className="text-stone-400 text-sm leading-relaxed max-w-xs mx-auto">{tx(desc)}</p>
+                <h3 className="font-serif font-medium text-xl text-[#11382E]">{tx(title)}</h3>
+                <p className="text-stone-600 text-sm leading-relaxed max-w-xs mx-auto">{tx(desc)}</p>
               </div>
             ))}
           </div>
@@ -393,7 +385,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ═══════════════════════════════════════════════ TÉMOIGNAGES ═══ */}
-      <section className="py-24 bg-stone-50">
+      <section className="py-20 sm:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14 space-y-3">
             <span className="text-xs tracking-[0.4em] uppercase text-[#D9A441]">{tx('Témoignages')}</span>
@@ -406,7 +398,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {TESTIMONIALS.map((t) => (
               <div
                 key={t.name}
-                className="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm hover:shadow-lg transition-shadow space-y-4"
+                className="bg-[#F6F3EE] rounded-3xl p-6 border border-stone-200/80 shadow-sm hover:shadow-lg transition-shadow space-y-4"
               >
                 <Quote className="w-8 h-8 text-amber-200" />
                 <p className="text-stone-600 text-sm leading-relaxed italic">

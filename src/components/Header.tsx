@@ -71,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, forceOv
     };
   }, [languageOpen]);
 
-  // Sur l'accueil, au sommet, le hero remonte derrière l'en-tête transparent.
+  // Sur l'accueil (et la page « À propos »), au sommet, le hero remonte derrière l'en-tête transparent.
   const overHero = forceOverHero || (activeTab === 'home' && !scrolled);
 
   const navButton = ({ tab, labelKey }: { tab: Tab; labelKey: string }) => {

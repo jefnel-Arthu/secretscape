@@ -27,7 +27,7 @@ const sel: Sel[] = [
   { key: 'Plage de Djégbadji', chapter: 2, kind: 'site' },
   { key: "Plage d'Avlékété", chapter: 2, kind: 'site' },
   // Ch03 — Grand-Popo & Mono
-  { key: 'La Bouche du Roi', chapter: 3, kind: 'site' },
+  { key: 'La Bouche du Roy', chapter: 3, kind: 'site' },
   { key: 'Lac Toho', chapter: 3, kind: 'site' },
   { key: 'Grande Plage de Grand-Popo', chapter: 3, kind: 'site' },
   { key: "Presqu'île d'Avlo", chapter: 3, kind: 'site' },

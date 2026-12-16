@@ -20,15 +20,14 @@ export const DestinationsSignature: React.FC<DestinationsSignatureProps> = ({
     <section className="bg-[#F6F3EE] py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow={tx('Où aller ?')}
           title={
             <>
               {tx('Un petit pays,')}
               <br />
-              <span className="italic text-[#D9A441]">{tx('sept visages.')}</span>
+              <span className="italic text-[#D9A441]">{tx('six visages.')}</span>
             </>
           }
-          description={tx('Chaque ville a sa manière de raconter le Bénin. Suivez la mémoire à Ouidah, la royauté à Abomey, l’océan à Grand-Popo. Le reste, c’est vous qui l’écrivez.')}
+          description={tx('Chaque ville a sa manière de raconter le Bénin : l’énergie de Cotonou, la mémoire d’Ouidah, la royauté d’Abomey, l’océan de Grand-Popo, le patrimoine de Porto-Novo et les collines de Dassa-Zoumé. Le reste, c’est vous qui l’écrivez.')}
           className="mb-12 sm:mb-16"
         />
 

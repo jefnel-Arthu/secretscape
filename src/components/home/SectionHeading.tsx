@@ -1,7 +1,7 @@
 import React from 'react';
 
 type SectionHeadingProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: React.ReactNode;
   description?: string;
   align?: 'left' | 'center';
@@ -23,13 +23,15 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
   return (
     <div className={`${isCentered ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} ${className}`}>
-      <span
-        className={`block text-[11px] font-semibold tracking-[0.35em] uppercase ${
-          isDark ? 'text-[#D9A441]' : 'text-[#B07A1E]'
-        }`}
-      >
-        {eyebrow}
-      </span>
+      {eyebrow && (
+        <span
+          className={`block text-[11px] font-semibold tracking-[0.35em] uppercase ${
+            isDark ? 'text-[#D9A441]' : 'text-[#B07A1E]'
+          }`}
+        >
+          {eyebrow}
+        </span>
+      )}
       <h2
         className={`mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-tight ${
           isDark ? 'text-white' : 'text-[#11382E]'

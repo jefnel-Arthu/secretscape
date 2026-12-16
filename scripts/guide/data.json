@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-08T06:18:10.414Z",
+  "generatedAt": "2026-12-13T11:46:25.302Z",
   "chapters": [
     {
       "n": 1,
@@ -360,7 +360,7 @@
     },
     {
       "id": "spot-grandpopo-bouche",
-      "title": "La Bouche du Roi",
+      "title": "La Bouche du Roy",
       "subtitle": "Là où le fleuve Mono embrasse l'Atlantique",
       "category": "sites",
       "city": "Grand-Popo",
@@ -615,7 +615,7 @@
       "secretAccessHint": "Admirez la façade à la lumière du matin ; pour l'intérieur, présentez-vous auprès de l'imam avec respect hors des heures de prière.",
       "bestTimeToVisit": "Le matin",
       "estimatedDurationMinutes": 30,
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Grande_Mosquee_de_Porto-Novo.jpg/1280px-Grande_Mosquee_de_Porto-Novo.jpg",
+      "imageUrl": "/images/localized/porto-novo-mosquee.jpg",
       "tags": [
         "Mosquée",
         "Afro-brésilien",
@@ -1561,6 +1561,30 @@
   ],
   "directory": [
     {
+      "id": "spot-ouidah-arene",
+      "title": "L’Arène de Ouidah",
+      "category": "sites",
+      "city": "Ouidah",
+      "region": "Atlantique",
+      "address": "Arène de Ouidah, centre-ville"
+    },
+    {
+      "id": "spot-amazone-esplanade",
+      "title": "L’Esplanade de l’Amazone",
+      "category": "sites",
+      "city": "Cotonou",
+      "region": "Littoral",
+      "address": "Esplanade de l’Amazone, carrefour des 3 Glorieuses, Cotonou"
+    },
+    {
+      "id": "spot-ouidah-route-captifs",
+      "title": "La Route des Captifs",
+      "category": "sites",
+      "city": "Ouidah",
+      "region": "Atlantique",
+      "address": "Route des Esclaves, Ouidah"
+    },
+    {
       "id": "spot-ganvie-1",
       "title": "Village Lacustre de Ganvié",
       "category": "sites",
@@ -1570,7 +1594,7 @@
     },
     {
       "id": "spot-grandpopo-bouche",
-      "title": "La Bouche du Roi",
+      "title": "La Bouche du Roy",
       "category": "sites",
       "city": "Grand-Popo",
       "region": "Mono",
@@ -1666,7 +1690,7 @@
     },
     {
       "id": "spot-ouidah-kpasse",
-      "title": "Forêt sacrée de Kpasse",
+      "title": "La Forêt sacrée de Kpassè",
       "category": "sites",
       "city": "Ouidah",
       "region": "Atlantique",
@@ -2466,7 +2490,7 @@
     },
     {
       "id": "spot-riviere-noire-cotonou",
-      "title": "Rivière Noire",
+      "title": "La Rivière Noire",
       "category": "sites",
       "city": "Cotonou",
       "region": "Littoral",
@@ -2503,14 +2527,6 @@
       "city": "Cotonou",
       "region": "Littoral",
       "address": "Cité Ministérielle, Cotonou"
-    },
-    {
-      "id": "spot-sosoden-cotonou",
-      "title": "Sosodèn",
-      "category": "sites",
-      "city": "Cotonou",
-      "region": "Littoral",
-      "address": "Quartier Sosodèn, Cotonou"
     },
     {
       "id": "spot-makoomba",
@@ -3225,12 +3241,12 @@
       "address": "Cotonou, Bénin"
     },
     {
-      "id": "spot-hotel-hotel-meljomar",
-      "title": "Hôtel MelJomar",
+      "id": "spot-hotel-glory-palace",
+      "title": "Glory Palace Hotel",
       "category": "hotels",
       "city": "Cotonou",
       "region": "Littoral",
-      "address": "Cotonou, Bénin"
+      "address": "Rue 329B, Agontinkon, Cotonou"
     },
     {
       "id": "spot-hotel-best-western-plus-cotonou",
@@ -3936,7 +3952,7 @@
       "dayRange": "02-09",
       "monthYear": "JANVIER 2027",
       "description": "Les Vodun Days, le premier rendez-vous international autour des arts, de la culture et de la spiritualité Vodun.",
-      "image": "https://visitbeninrepublic.com/wp-content/uploads/2026/01/vodun-days-2026.jpg",
+      "image": "/images/vodun-days-2026.jpg",
       "variant": "featured",
       "url": "https://vodundays.bj/",
       "startDate": "2027-01-02",

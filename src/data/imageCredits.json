@@ -5,11 +5,17 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Royal_Palaces_of_Abomey-133470.jpg"
   },
-  "/images/localized/ouidah-porte-non-retour.jpg": {
-    "author": "Borisghost",
-    "licence": "CC0",
+  "/images/localized/arene-ouidah-2.jpg": {
+    "author": "Chiemelacebelae",
+    "licence": "CC0 1.0",
     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Porte_du_non-retour_au_Benin.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Ar%C3%A8ne_de_Ouidah.jpg"
+  },
+  "/images/localized/arene-ouidah-3.jpg": {
+    "author": "Eureka9090",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Vodun_Days_-_Ar%C3%A8ne_de_Ouidah.jpg"
   },
   "/images/localized/dassa-collines.jpg": {
     "author": "Padonou Dotou",
@@ -17,10 +23,376 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Vue_de_Dassa_depuis_la_colline_de_Kamat%C3%A9.jpg"
   },
+  "/images/localized/gallery-abomey-1.jpg": {
+    "author": "Karalyn Monteil",
+    "licence": "CC BY-SA 3.0 igo",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Palaces_of_Abomey-133492.jpg"
+  },
+  "/images/localized/gallery-abomey-2.jpg": {
+    "author": "Karalyn Monteil",
+    "licence": "CC BY-SA 3.0 igo",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Palaces_of_Abomey-133469.jpg"
+  },
+  "/images/localized/gallery-abomey-3.jpg": {
+    "author": "Joachim Huber",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Abomey_2006_1.jpg"
+  },
+  "/images/localized/gallery-abomey-4.jpg": {
+    "author": "Karalyn Monteil",
+    "licence": "CC BY-SA 3.0 igo",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Palaces_of_Abomey-133476.jpg"
+  },
+  "/images/localized/gallery-amazone-1.jpg": {
+    "author": "Fawaz.tairou",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lever_de_soleil_sur_l%27Esplanade_de_l%27amazone_%C3%A0_Cotonou.jpg"
+  },
+  "/images/localized/gallery-amazone-2.jpg": {
+    "author": "Jack Djossou",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Place_de_l%27Amazone_%C3%A0_Cotonou.jpg"
+  },
+  "/images/localized/gallery-amazone-3.jpg": {
+    "author": "Rutalambert",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Amazone_statue.jpg"
+  },
+  "/images/localized/gallery-amazone-4.jpg": {
+    "author": "Mister Kolson",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_monument_de_l%27Amazone.jpg"
+  },
+  "/images/localized/gallery-arene-ouidah-1.jpg": {
+    "author": "Esso 6260",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Vodun_Days,_cycliste.jpg"
+  },
+  "/images/localized/gallery-arene-ouidah-2.jpg": {
+    "author": "Fermi12",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Vodun_Days_Edition_2024_03.jpg"
+  },
+  "/images/localized/gallery-bouche-roy-1.jpg": {
+    "author": "Minyimin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Barque_motoris%C3%A9e_%C3%A0_la_bouche_du_Roy_sur_le_fleuve_Mono.jpg"
+  },
+  "/images/localized/gallery-bouche-roy-2.jpg": {
+    "author": "Kulttuurinavigaattori",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bouche_du_Roi_in_Grand_Popo_Benin.jpg"
+  },
+  "/images/localized/gallery-bouche-roy-3.jpg": {
+    "author": "BILLA1994",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bouche_du_Roy_vue_de_face.jpg"
+  },
+  "/images/localized/gallery-bouche-roy-4.jpg": {
+    "author": "EGOUNLETY Eudoxie",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fleuve_de_la_Bouche_du_Roy_%C3%A0_Grand-popo_au_B%C3%A9nin.jpg"
+  },
+  "/images/localized/gallery-captifs-1.jpg": {
+    "author": "Gbehlon",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Route_des_esclaves_%C3%A0_Ouidah.jpg"
+  },
+  "/images/localized/gallery-captifs-3.jpg": {
+    "author": "Eric Emeraux",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Monument_fosse_commune_de_la_route_des_esclaves_Ouidah.jpg"
+  },
+  "/images/localized/gallery-captifs-4.jpg": {
+    "author": "Adam Jones, Ph.D.",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lagoon_and_Housing_-_Slave_Route_-_Ouidah_-_Benin.jpg"
+  },
+  "/images/localized/gallery-captifs-5.jpg": {
+    "author": "Hinnou Gontran Serge",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Route_des_esclaves_%C3%A0_Ouidah_au_B%C3%A9nin.jpg"
+  },
+  "/images/localized/gallery-cotonou-1.jpg": {
+    "author": "Adoscam",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:BCEAO_tower_Cotonou,_Benin.jpg"
+  },
+  "/images/localized/gallery-cotonou-2.jpg": {
+    "author": "Yhaou",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:A_street_in_Cotonou,_B%C3%A9nin.jpg"
+  },
+  "/images/localized/gallery-cotonou-3.jpg": {
+    "author": "jbdodane",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cotonou-Benin_(2013).jpg"
+  },
+  "/images/localized/gallery-dassa-1.jpg": {
+    "author": "Ch1pabeck",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Viewpoint_of_Dassa-Zoum%C3%A9_from_the_Coline_des_Princes_(April_2025).jpg"
+  },
+  "/images/localized/gallery-dassa-2.jpg": {
+    "author": "Rachad sanoussi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Collines_de_Dassa.jpg"
+  },
+  "/images/localized/gallery-dassa-3.jpg": {
+    "author": "Bienvenue Tognon",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Grotte_marial_de_Dassa_Zoume.jpg"
+  },
+  "/images/localized/gallery-dassa-4.jpg": {
+    "author": "Oriblast",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Escalade_colline.jpg"
+  },
+  "/images/localized/gallery-ganvie-1.jpg": {
+    "author": "Adoscam",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Habitat_lacustre_du_village_flottant_de_Ganvi%C3%A9_au_B%C3%A9nin_01.jpg"
+  },
+  "/images/localized/gallery-ganvie-2.jpg": {
+    "author": "Adoscam",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Habitat_lacustre_du_village_flottant_de_Ganvi%C3%A9_au_B%C3%A9nin_03.jpg"
+  },
+  "/images/localized/gallery-ganvie-3.jpg": {
+    "author": "Kulttuurinavigaattori",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Houses_on_stilts_in_Ganvie_Benin_Dec_2017.jpg"
+  },
+  "/images/localized/gallery-ganvie-4.jpg": {
+    "author": "Kulttuurinavigaattori",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Market_at_Ganvie_Benin_Dec_2017.jpg"
+  },
+  "/images/localized/gallery-grand-popo-1.jpg": {
+    "author": "Romario COFFI",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_popo_plage,_B%C3%A9nin_02.jpg"
+  },
+  "/images/localized/gallery-grand-popo-2.jpg": {
+    "author": "Kulttuurinavigaattori",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Beach_seiners_in_Grand-Popo_Benin_2.jpg"
+  },
+  "/images/localized/gallery-grand-popo-3.jpg": {
+    "author": "Kulttuurinavigaattori",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Houses_in_Avloh,_Grand-Popo,_Benin.jpg"
+  },
+  "/images/localized/gallery-kpasse-1.jpg": {
+    "author": "Yelouassi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Arbre_de_l%27incarnation_du_roi_KPASSE_LOKO,_fondateur_de_la_ville_historique_et_de_la_for%C3%AAt_sacr%C3%A9_de_KPASSE_OUIDAH_au_B%C3%A9nin.jpg"
+  },
+  "/images/localized/gallery-kpasse-2.jpg": {
+    "author": "Yelouassi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Canaris_utilis%C3%A9s_lors_des_rituels_dans_la_for%C3%AAt_sacr%C3%A9_de_KPASSE_OUIDAH_au_B%C3%A9nin.jpg"
+  },
+  "/images/localized/gallery-kpasse-3.jpg": {
+    "author": "Rachad sanoussi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Case_pour_rituels_de_La_For%C3%AAt_Sacr%C3%A9e_de_Kpass%C3%A8.jpg"
+  },
+  "/images/localized/gallery-kpasse-4.jpg": {
+    "author": "Rachad sanoussi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Beau_paysage_%C3%A0_la_For%C3%AAt_Sacr%C3%A9e_de_Kpass%C3%A8.jpg"
+  },
+  "/images/localized/gallery-mosquee-1.jpg": {
+    "author": "Gildaskiki",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_de_Porto-Novo_au_B%C3%A9nin_01.jpg"
+  },
+  "/images/localized/gallery-mosquee-2.jpg": {
+    "author": "Gildaskiki",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_de_Porto-Novo_au_B%C3%A9nin_02.jpg"
+  },
+  "/images/localized/gallery-mosquee-3.jpg": {
+    "author": "Salamath Ogountola",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Une_vue_de_la_Grande_Mosqu%C3%A9e_de_Porto-Novo.jpg"
+  },
+  "/images/localized/gallery-mosquee-4.jpg": {
+    "author": "Gildaskiki",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_de_Porto-Novo_au_B%C3%A9nin_03.jpg"
+  },
+  "/images/localized/gallery-natitingou-1.jpg": {
+    "author": "Line 1921",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chute_de_Kota_2024.jpg"
+  },
+  "/images/localized/gallery-natitingou-2.jpg": {
+    "author": "Rachad sanoussi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Des_tata_somba_Natitingou.jpg"
+  },
+  "/images/localized/gallery-natitingou-3.jpg": {
+    "author": "Vitoyaovimariusmavy",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Canyon_du_p%C3%A9rim%C3%A8tre_de_reboisement_de_Natitingou_07.jpg"
+  },
+  "/images/localized/gallery-natitingou-4.jpg": {
+    "author": "Rachad sanoussi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Animaux_de_Natitingou.jpg"
+  },
+  "/images/localized/gallery-ouidah-1.jpg": {
+    "author": "Saliousoft",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Les_lieux_touristiques_de_Ouidah_01.jpg"
+  },
+  "/images/localized/gallery-porte-1.jpg": {
+    "author": "YAD AFRICA",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:A_la_porte_de_non_retour_%C3%A0_Ouidah.jpg"
+  },
+  "/images/localized/gallery-porte-2.jpg": {
+    "author": "Ji-Elle",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ouidah-Esplanade_de_la_Porte_du_Non-Retour-C%C3%B4t%C3%A9_oc%C3%A9an_(1).jpg"
+  },
+  "/images/localized/gallery-porte-3.jpg": {
+    "author": "Ji-Elle",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ouidah-Esplanade_de_la_Porte_du_Non-Retour-C%C3%B4t%C3%A9_route_(1).jpg"
+  },
+  "/images/localized/gallery-porto-novo-1.jpg": {
+    "author": "Rachad sanoussi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:La_voie_%C3%A0_Porto-Novo.jpg"
+  },
+  "/images/localized/gallery-porto-novo-2.jpg": {
+    "author": "Marinos2.0",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lac_porto-novo.jpg"
+  },
+  "/images/localized/gallery-porto-novo-3.jpg": {
+    "author": "Thepipha12",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_EPA.jpg"
+  },
+  "/images/localized/gallery-porto-novo-4.jpg": {
+    "author": "Marcelsimavo",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Les_pirogues_%C3%A0_Aguegue_03.jpg"
+  },
+  "/images/localized/gallery-riviere-1.jpg": {
+    "author": "Alacoolwiki",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Embouchure_lagune_Cotonou_2.jpg"
+  },
+  "/images/localized/gallery-riviere-2.jpg": {
+    "author": "jbdodane",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lagune_de_Cotonou.jpg"
+  },
+  "/images/localized/gallery-riviere-3.jpg": {
+    "author": "Alacoolwiki",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Embouchure_lagune_Cotonou_4.jpg"
+  },
+  "/images/localized/gallery-riviere-4.jpg": {
+    "author": "jbdodane",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lagune_de_Cotonou_(2013).jpg"
+  },
+  "/images/localized/gallery-so-ava-1.jpg": {
+    "author": "Léo TARPIN",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Enfants_sur_pilotis.jpg"
+  },
+  "/images/localized/gallery-so-ava-2.jpg": {
+    "author": "Adoscam",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9%C3%A9_de_cit%C3%A9_lacustre_de_la_commune_S%C3%B4-Ava_B%C3%A9nin.jpg"
+  },
+  "/images/localized/gallery-so-ava-3.jpg": {
+    "author": "Adoscam",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Vue_d%27une_de_la_mairie_de_S%C3%B4-Ava_au_B%C3%A9nin.jpg"
+  },
+  "/images/localized/gallery-so-ava-4.jpg": {
+    "author": "Padonou Dotou",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Barques_%C3%A0_S%C3%B4_Ava.jpg"
+  },
   "/images/localized/guelede-danse.jpg": {
     "author": "DEGAN Gabin",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Beninese_culture_-Gu%C3%A8l%C3%A8de_dance.jpg"
+  },
+  "/images/localized/ouidah-porte-non-retour.jpg": {
+    "author": "Borisghost",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Porte_du_non-retour_au_Benin.jpg"
   }
 }

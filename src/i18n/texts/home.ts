@@ -24,7 +24,6 @@ export const homeTexts: Record<string, string> = {
   'Voir la localisation': 'See the location',
 
   // Présentation de la vue « Où aller »
-  'Cap Bénin · Guide de voyage': 'Cap Bénin · Travel guide',
   'Où aller au Bénin ?': 'Where to go in Benin?',
   'Un pays, mille façons de le découvrir.': 'One country, a thousand ways to explore it.',
   'Des expériences à vivre': 'Experiences to live',
@@ -137,10 +136,9 @@ export const homeTexts: Record<string, string> = {
   'Toutes les expériences': 'All experiences',
 
   // Destinations signature
-  'Où aller ?': 'Where to go?',
-  'sept visages.': 'seven faces.',
-  'Chaque ville a sa manière de raconter le Bénin. Suivez la mémoire à Ouidah, la royauté à Abomey, l’océan à Grand-Popo. Le reste, c’est vous qui l’écrivez.':
-    'Each city has its own way of telling Benin’s story. Follow memory in Ouidah, royalty in Abomey, the ocean in Grand-Popo. The rest is yours to write.',
+  'six visages.': 'six faces.',
+  'Chaque ville a sa manière de raconter le Bénin : l’énergie de Cotonou, la mémoire d’Ouidah, la royauté d’Abomey, l’océan de Grand-Popo, le patrimoine de Porto-Novo et les collines de Dassa-Zoumé. Le reste, c’est vous qui l’écrivez.':
+    'Each city has its own way of telling Benin’s story: the energy of Cotonou, the memory of Ouidah, the royalty of Abomey, the ocean of Grand-Popo, the heritage of Porto-Novo and the hills of Dassa-Zoumé. The rest is yours to write.',
   'lieux secrets référencés': 'secret places listed',
 
   // Bande photo
@@ -210,4 +208,27 @@ export const homeTexts: Record<string, string> = {
   // Témoignage initialement rédigé en anglais
   'Les lieux secrets étaient incroyables. De Ganvié à la Pendjari, chaque journée était une nouvelle aventure. Je recommande vivement !':
     'The secret spots were unbelievable. From Ganvié to the Pendjari, every day was a new adventure. Highly recommended!',
+
+  // Page « À propos » (structure inspirée de benintourisme.bj/a-propos/)
+  'Qui sommes-nous': 'Who we are',
+  "Bénin Tourisme, l'Agence Béninoise pour le Développement du Tourisme, révèle la destination, accompagne son essor et invite chaque voyageur à vivre pleinement le Bénin.":
+    'Benin Tourism, the Beninese Agency for Tourism Development, reveals the destination, supports its growth and invites every traveler to fully experience Benin.',
+  'Notre mission': 'Our mission',
+  'Révéler le Bénin et inspirer chaque voyageur': 'Reveal Benin and inspire every traveler',
+  "Bénin Tourisme développe et fait rayonner la destination en valorisant ses patrimoines, en accompagnant les acteurs et en renforçant la qualité de l'offre touristique nationale. Sa mission : révéler un pays d'émotions, faciliter la préparation du séjour et créer les conditions d'expériences authentiques, fluides, responsables et profondément mémorables pour tous les voyageurs.":
+    'Benin Tourism develops and showcases the destination by valuing its heritage, supporting its stakeholders and strengthening the quality of the national tourism offer. Its mission: reveal a country of emotions, facilitate the preparation of the stay and create the conditions for authentic, smooth, responsible and deeply memorable experiences for all travelers.',
+  "Ce portail officiel vous invite à découvrir le Bénin, à préparer votre voyage et à imaginer un séjour qui vous ressemble. Pensé pour les visiteurs internationaux comme pour la diaspora, il s'enrichira de nouvelles inspirations, expériences et informations pour explorer pleinement la destination.":
+    'This official portal invites you to discover Benin, prepare your trip and imagine a stay that suits you. Designed for international visitors as well as the diaspora, it will enrich itself with new inspirations, experiences and information to fully explore the destination.',
+  'Pourquoi choisir le Bénin ?': 'Why choose Benin?',
+  'Hospitalité': 'Hospitality',
+  'Explorez un héritage puissant, porté par des récits, des royaumes et des mémoires uniques.':
+    'Explore a powerful heritage, carried by stories, kingdoms and unique memories.',
+  'Plongez dans une profondeur culturelle rare, vivante dans les traditions, les arts et les savoir-faire.':
+    'Dive into a rare cultural depth, alive in traditions, arts and know-how.',
+  'Découvrez des paysages variés entre littoral, lagunes, forêts et grands espaces.':
+    'Discover varied landscapes between coast, lagoons, forests and wide open spaces.',
+  'Visitez un pays chaleureux où chaque échange donne au séjour une dimension humaine.':
+    'Visit a warm country where every exchange gives the stay a human dimension.',
+  'Le portail officiel du tourisme de la République du Bénin. Découvrez, préparez, voyagez.':
+    'The official tourism portal of the Republic of Benin. Discover, prepare, travel.',
 };

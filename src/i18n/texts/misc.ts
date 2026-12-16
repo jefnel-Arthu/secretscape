@@ -32,6 +32,7 @@ export const miscTexts: Record<string, string> = {
   'Aucun lieu secret ne correspond à vos filtres': 'No secret places match your filters',
   'Essayez d\'élargir votre recherche.': 'Try broadening your search.',
   'Afficher': 'Show',
+  'Afficher ce visuel': 'Show this visual',
   'lieux de plus': 'more places',
   'Retour au planificateur': 'Back to the planner',
   'Photo publiée dans la galerie des souvenirs !': 'Photo posted to the memories gallery!',

@@ -33,6 +33,10 @@ interface SpotDetailModalProps {
   onClose: () => void;
   /** `page` reproduit une page destination du portail officiel, sans surcouche modale. */
   mode?: 'modal' | 'page';
+  /** Visuel choisi depuis une carte (ex. « Où aller ») : prioritaire dans le hero. */
+  heroImage?: string;
+  /** Autres visuels de la même rangée (les villes voisines), pour le défilement auto. */
+  carouselImages?: string[];
   onBack?: () => void;
   /** Action du bouton « Réserver » du hero. */
   onBook?: () => void;
@@ -68,6 +72,8 @@ export const SpotDetailModal: React.FC<SpotDetailModalProps> = ({
   onViewAllPhotos,
   isFavorite,
   mode = 'modal',
+  heroImage,
+  carouselImages,
   onBack,
   onBook,
 }) => {
@@ -120,15 +126,36 @@ export const SpotDetailModal: React.FC<SpotDetailModalProps> = ({
     return { nearby, more };
   }, [spot?.id, allSpots]);
 
-  /** Trois visuels pour le mini carrousel du hero. */
+  /** Photos du lieu uniquement : le visuel cliqué puis sa propre galerie. */
   const heroImages = useMemo(() => {
-    if (!spot) return [];
-    const others = allSpots
-      .filter((item) => item.id !== spot.id && item.imageUrl)
-      .slice(0, 6)
-      .map((item) => item.imageUrl);
-    return Array.from(new Set([spot.imageUrl, ...others]));
-  }, [spot?.id, allSpots]);
+    if (!spot) return [] as string[];
+    const ownGallery = spot.galleryImages ?? [];
+    const sources = heroImage
+      ? [heroImage, ...(carouselImages ?? []), ...ownGallery]
+      : [spot.imageUrl, ...ownGallery];
+    return Array.from(new Set(sources.filter((src): src is string => Boolean(src))));
+  }, [spot?.id, spot?.imageUrl, spot?.galleryImages, heroImage, carouselImages]);
+
+  const heroCount = heroImages.length;
+
+  /** Repart du visuel cliqué à chaque nouvelle fiche. */
+  useEffect(() => {
+    setSlide(0);
+  }, [spot?.id, heroImage]);
+
+  /** Défilement automatique du hero : les autres villes passent d'elles-mêmes. */
+  useEffect(() => {
+    if (mode !== 'page' || heroCount < 2) return undefined;
+    if (typeof window === 'undefined') return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      setSlide((value) => (value + 1) % heroCount);
+    }, 4800);
+
+    return () => window.clearInterval(timer);
+  }, [mode, heroCount, spot?.id, heroImage]);
 
   if (!spot) return null;
 
@@ -207,18 +234,6 @@ export const SpotDetailModal: React.FC<SpotDetailModalProps> = ({
       aria-modal={mode === 'page' ? undefined : true}
       aria-label={tx(spot.title)}
     >
-      {mode === 'page' && (
-        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-4 text-xs text-[#5C5548] sm:px-6">
-          <button type="button" onClick={leave} className="inline-flex items-center gap-1.5 font-bold text-[#11382E] hover:text-[#B07A1E]">
-            <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-            {tx('Retour')}
-          </button>
-          <span className="text-[#B9B2A4]">/</span>
-          <span>{tx('Où aller')}</span>
-          <span className="text-[#B9B2A4]">/</span>
-          <span className="font-semibold text-[#11382E]">{tx(spot.title)}</span>
-        </div>
-      )}
       <div
         className={
           mode === 'page'
@@ -230,9 +245,8 @@ export const SpotDetailModal: React.FC<SpotDetailModalProps> = ({
         {mode === 'page' ? (
           <DestinationHero
             spot={spot}
-            images={[0, 1, 2].map(
-              (offset) => heroImages[(slide + offset) % Math.max(heroImages.length, 1)] || spot.imageUrl
-            )}
+            images={heroImages}
+            slide={slide}
             categoryLabel={`${tx(spot.city).toUpperCase()} — ${tx(categoryInfo.name).toUpperCase()}`}
             title={tx(spot.title)}
             description={tx(
@@ -241,6 +255,9 @@ export const SpotDetailModal: React.FC<SpotDetailModalProps> = ({
             )}
             onPrevious={() => setSlide((value) => (value - 1 + heroImages.length) % heroImages.length)}
             onNext={() => setSlide((value) => (value + 1) % heroImages.length)}
+            onSelectImage={(offset) =>
+              setSlide((value) => (value + offset) % Math.max(heroImages.length, 1))
+            }
             onPrepare={() => scrollToSection('spot-detail-visit')}
             onLocate={() => scrollToSection('spot-detail-location')}
             onBook={onBook}
@@ -560,11 +577,15 @@ const CompassIcon: React.FC = () => (
 type DestinationHeroProps = {
   spot: HiddenSpot;
   images: string[];
+  /** Index de la photo affichée en fond. */
+  slide: number;
   categoryLabel: string;
   title: string;
   description: string;
   onPrevious: () => void;
   onNext: () => void;
+  /** Clic sur une vignette : la faire passer au premier plan. */
+  onSelectImage: (offset: number) => void;
   onPrepare: () => void;
   onLocate: () => void;
   onBook?: () => void;
@@ -576,11 +597,13 @@ type DestinationHeroProps = {
 const DestinationHero: React.FC<DestinationHeroProps> = ({
   spot,
   images,
+  slide,
   categoryLabel,
   title,
   description,
   onPrevious,
   onNext,
+  onSelectImage,
   onPrepare,
   onLocate,
   onBook,
@@ -588,16 +611,26 @@ const DestinationHero: React.FC<DestinationHeroProps> = ({
   isFavorite,
 }) => {
   const { tx } = useLanguage();
+  const count = Math.max(images.length, 1);
+  const current = images[slide % count] || spot.imageUrl;
+  /** Trois vignettes max, en commençant par la photo affichée. */
+  const visible = Array.from({ length: Math.min(3, count) }, (_, offset) => ({
+    src: images[(slide + offset) % count] || spot.imageUrl,
+    offset,
+  }));
+  const gridClass =
+    visible.length === 1 ? 'grid-cols-1' : visible.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
 
   return (
     <div className="relative h-screen min-h-[640px] w-full overflow-hidden bg-[#07130f]">
       <OptimizedImage
-        src={images[0] || spot.imageUrl}
+        src={current}
         alt={title}
         className="absolute inset-0 h-full w-full object-cover"
         decoding="async"
       />
-      <div className="absolute inset-0 bg-black/35" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#07130f]/80 via-[#07130f]/35 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#07130f]/70 to-transparent" />
 
       <div className="relative mx-auto flex h-full max-w-7xl items-center gap-10 px-6 pt-20 sm:px-10 lg:px-16">
         <div className="max-w-[720px] flex-1 text-white">
@@ -633,41 +666,50 @@ const DestinationHero: React.FC<DestinationHeroProps> = ({
           </div>
         </div>
 
-        <div className="hidden shrink-0 grid-cols-3 gap-3 lg:grid">
-          {images.map((src, index) => (
-            <div
-              key={`${src}-${index}`}
-              className="h-[240px] w-[180px] overflow-hidden rounded-[30px] border border-white/20 bg-white/10 backdrop-blur-md"
+        <div className={`hidden shrink-0 gap-3 lg:grid ${gridClass}`}>
+          {visible.map(({ src, offset }) => (
+            <button
+              key={`${src}-${offset}`}
+              type="button"
+              onClick={() => onSelectImage(offset)}
+              title={`${title} — ${offset + 1}`}
+              aria-label={`${title} — ${tx('Afficher ce visuel')}`}
+              aria-current={offset === 0 ? 'true' : undefined}
+              className={`group h-[240px] w-[180px] overflow-hidden rounded-[30px] border bg-white/10 backdrop-blur-md transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                offset === 0 ? 'border-[#FFD400]/80' : 'border-white/20'
+              }`}
             >
               <OptimizedImage
                 src={src}
-                alt={`${title} — ${index + 1}`}
-                className="h-full w-full object-cover"
+                alt={`${title} — ${offset + 1}`}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
-            </div>
+            </button>
           ))}
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-8 flex justify-center gap-3">
-        <button
-          type="button"
-          onClick={onPrevious}
-          aria-label={tx('Précédent')}
-          className="grid h-[60px] w-[60px] place-items-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/30"
-        >
-          <ChevronLeft className="h-6 w-6" />
-        </button>
-        <button
-          type="button"
-          onClick={onNext}
-          aria-label={tx('Suivant')}
-          className="grid h-[60px] w-[60px] place-items-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/30"
-        >
-          <ChevronRight className="h-6 w-6" />
-        </button>
-      </div>
+      {count > 1 && (
+        <div className="absolute inset-x-0 bottom-8 flex justify-center gap-3">
+          <button
+            type="button"
+            onClick={onPrevious}
+            aria-label={tx('Précédent')}
+            className="grid h-[60px] w-[60px] place-items-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/30"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            aria-label={tx('Suivant')}
+            className="grid h-[60px] w-[60px] place-items-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/30"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+        </div>
+      )}
 
       <div className="absolute bottom-8 right-8 flex items-center gap-3">
         <button
