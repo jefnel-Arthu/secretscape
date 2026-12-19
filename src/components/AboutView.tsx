@@ -78,9 +78,9 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
 
       {/* ═══ Section de présentation (deux colonnes) ═══ */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Colonne gauche : 60 % */}
-          <div className="lg:w-3/5 space-y-6">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-16 items-start">
+          {/* Colonne gauche : texte */}
+          <div className="space-y-6">
             <span className="block text-[11px] font-bold uppercase tracking-[0.35em] text-[#B07A1E]">
               {tx('Qui sommes-nous')}
             </span>
@@ -101,7 +101,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
             </p>
           </div>
           {/* Colonne droite : grande photo */}
-          <div className="relative h-[440px] sm:h-[520px] overflow-hidden rounded-3xl shadow-lg">
+          <div className="relative h-[420px] sm:h-[520px] lg:h-[600px] overflow-hidden rounded-3xl shadow-lg md:sticky md:top-24">
             <OptimizedImage
               src="/images/localized/ambiance-et-rencontres-au-benin-8597ad.jpg"
               alt={tx('Ambiance et rencontres au Bénin')}
@@ -115,8 +115,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
 
       {/* ═══ Section alternée 1 : image à gauche, texte à droite ═══ */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="relative h-[440px] sm:h-[520px] overflow-hidden rounded-3xl shadow-lg">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-16 items-start">
+          <div className="relative h-[420px] sm:h-[520px] lg:h-[600px] overflow-hidden rounded-3xl shadow-lg md:sticky md:top-24">
             <OptimizedImage
               src="/images/localized/ambiance-beninoise-1f72ae.jpg"
               alt={tx('Ambiance béninoise')}
@@ -147,7 +147,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
 
       {/* ═══ Section alternée 2 : texte à gauche, image à droite ═══ */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-16 items-start">
           <div className="space-y-6">
             <h2 className="font-display text-3xl sm:text-4xl text-[#11382E] leading-tight">
               {tx('Pourquoi choisir le Bénin ?')}
@@ -167,7 +167,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
               ))}
             </div>
           </div>
-          <div className="relative h-[440px] sm:h-[520px] overflow-hidden rounded-3xl shadow-lg">
+          <div className="relative h-[420px] sm:h-[520px] lg:h-[600px] overflow-hidden rounded-3xl shadow-lg md:sticky md:top-24">
             <OptimizedImage
               src="/images/localized/kpasse-foret.jpg"
               alt={tx('Ambiance et rencontres au Bénin')}
