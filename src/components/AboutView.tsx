@@ -103,8 +103,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
           {/* Colonne droite : grande photo */}
           <div className="relative h-[420px] sm:h-[520px] lg:h-[600px] overflow-hidden rounded-3xl shadow-lg md:sticky md:top-24">
             <OptimizedImage
-              src="/images/localized/ambiance-et-rencontres-au-benin-8597ad.jpg"
-              alt={tx('Ambiance et rencontres au Bénin')}
+              src="/images/localized/cap-benin-section.jpg"
+              alt={tx("Esplanade de l'Amazone à Cotonou")}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover"
