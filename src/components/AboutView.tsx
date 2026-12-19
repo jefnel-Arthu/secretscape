@@ -64,7 +64,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
               </h1>
             </div>
             <p className={`text-white/80 text-base sm:text-lg leading-relaxed max-w-xl transition-all duration-1000 delay-700 ${heroReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              {tx("Bénin Tourisme, l'Agence Béninoise pour le Développement du Tourisme, révèle la destination, accompagne son essor et invite chaque voyageur à vivre pleinement le Bénin.")}
+              {tx("Cap Bénin est un guide de voyage né au Bénin, porté par des guides qui y vivent. Des lieux secrets vérifiés sur le terrain, des itinéraires sur mesure et des rencontres vraies, loin des sentiers recopiés.")}
             </p>
           </div>
         </div>
@@ -85,10 +85,19 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
               {tx('Qui sommes-nous')}
             </span>
             <h2 className="font-display text-3xl sm:text-4xl text-[#11382E] leading-tight">
-              {tx('Qui sommes-nous')}
+              {tx('Le Bénin raconté par ceux qui y vivent')}
             </h2>
             <p className="text-base sm:text-lg leading-relaxed text-stone-700">
-              {tx("Bénin Tourisme, l'Agence Béninoise pour le Développement du Tourisme, révèle la destination, accompagne son essor et invite chaque voyageur à vivre pleinement le Bénin.")}
+              {tx("Cap Bénin est né d'un constat simple : le Bénin se raconte trop souvent en une poignée de lieux connus, alors qu'il déborde d'histoires, d'adresses et de visages qui ne figurent dans aucun guide. Nous avons voulu changer cela. Cap Bénin est un guide de voyage indépendant, imaginé et porté depuis Cotonou par des guides, des passionnés et des habitants qui vivent au quotidien les lieux dont ils parlent.")}
+            </p>
+            <p className="text-base leading-relaxed text-stone-700">
+              {tx("Concrètement, nous parcourons le pays toute l'année — de Cotonou à la Pendjari, de Ouidah à Boukoumbé, des berges du lac Nokoué aux collines de Dassa-Zoumé. Sur le terrain, nous visitons chaque lieu, nous rencontrons ceux qui le font vivre, nous notons les horaires, les tarifs, les saisons, les pistes d'accès et les petits détails qui font la différence entre une visite et une vraie rencontre. Chaque fiche est ensuite datée, relue et corrigée par des habitants : rien n'est recopié d'un site à l'autre.")}
+            </p>
+            <p className="text-base leading-relaxed text-stone-700">
+              {tx("Vous y trouverez des lieux secrets et insolites, des expériences authentiques — une partie de pêche au lever du jour à Ganvié, une promenade en pirogue sur la Rivière Noire, une danse Guèlèdè à Covè, les bains d'argile de Possotomé —, mais aussi des itinéraires modulables, un calendrier de voyage jour par jour et des informations pratiques pour préparer votre séjour sans mauvaise surprise. Que vous veniez pour une semaine, un week-end ou que vous soyez de la diaspora en quête de racines, Cap Bénin s'adapte à votre rythme, à vos envies et à votre budget.")}
+            </p>
+            <p className="text-base leading-relaxed text-stone-700">
+              {tx("Notre façon de voyager est simple et exigeante : petits groupes plutôt que bus de cinquante personnes, guides et artisans rémunérés, familles et ateliers locaux au cœur de l'expérience. Le voyage profite d'abord à ceux qui le racontent. Nous croyons qu'un pays se découvre mieux par la rencontre que par la liste, et que la plus belle des découvertes reste souvent celle qu'on n'avait pas prévue.")}
             </p>
           </div>
           {/* Colonne droite : grande photo */}
@@ -121,13 +130,16 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
               {tx('Notre mission')}
             </h2>
             <h3 className="text-xl sm:text-2xl text-[#11382E]">
-              {tx('Révéler le Bénin et inspirer chaque voyageur')}
+              {tx("Vous emmener là où les guides ne s'arrêtent pas")}
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-stone-700">
-              {tx("Bénin Tourisme développe et fait rayonner la destination en valorisant ses patrimoines, en accompagnant les acteurs et en renforçant la qualité de l'offre touristique nationale. Sa mission : révéler un pays d'émotions, faciliter la préparation du séjour et créer les conditions d'expériences authentiques, fluides, responsables et profondément mémorables pour tous les voyageurs.")}
+              {tx("La mission de Cap Bénin tient en quelques mots : révéler un Bénin vivant, multiple et généreux, loin des circuits balisés, et donner à chaque voyageur les moyens de vivre un séjour qui lui ressemble. Nous ne cherchons pas à cocher des monuments : nous construisons avec vous un carnet de voyage, étape par étape, où chaque journée a du sens et où chaque rencontre laisse une empreinte.")}
+            </p>
+            <p className="text-base leading-relaxed text-stone-700">
+              {tx("Ce travail, nous le faisons avec celles et ceux qui habitent le Bénin : guides locaux, artisans, familles, pêcheurs, restaurateurs, artistes et acteurs culturels. Chaque lieu publié est visité, daté et corrigé par des habitants ; chaque itinéraire se compose à votre rythme, selon vos envies et votre budget, et se réajuste autant de fois que nécessaire. Le voyage profite d'abord à ceux qui le racontent.")}
             </p>
             <p className="text-sm leading-relaxed text-stone-600">
-              {tx("Ce portail officiel vous invite à découvrir le Bénin, à préparer votre voyage et à imaginer un séjour qui vous ressemble. Pensé pour les visiteurs internationaux comme pour la diaspora, il s'enrichira de nouvelles inspirations, expériences et informations pour explorer pleinement la destination.")}
+              {tx("Rien n'est figé : le carnet s'enrichit en continu de nouvelles adresses, de nouvelles expériences et de nouvelles rencontres, grâce aux voyageurs qui nous signalent un lieu, partagent leurs souvenirs ou nous proposent une pépite. C'est cette intelligence collective, ancrée dans le réel, qui fait de Cap Bénin bien plus qu'un guide : un compagnon de route.")}
             </p>
           </div>
         </div>
@@ -170,7 +182,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
       {/* Pied de page */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <p className="text-sm leading-relaxed text-stone-600">
-          {tx('Le portail officiel du tourisme de la République du Bénin. Découvrez, préparez, voyagez.')}
+          {tx('Cap Bénin — les lieux secrets du Bénin, racontés par ceux qui y vivent. Cotonou, Bénin.')}
         </p>
 
         <button
