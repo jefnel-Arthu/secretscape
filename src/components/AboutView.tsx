@@ -81,9 +81,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact }) => 
         <div className="grid grid-cols-2 gap-4 sm:gap-8 md:gap-10 lg:gap-16 items-start">
           {/* Colonne gauche : texte */}
           <div className="space-y-6">
-            <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.35em] text-[#B07A1E]">
-              {tx('Qui sommes-nous')}
-            </span>
             <h2 className="font-display text-xl sm:text-3xl lg:text-4xl text-[#11382E] leading-tight">
               {tx('Le Bénin raconté par ceux qui y vivent')}
             </h2>
